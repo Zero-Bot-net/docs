@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits · ZeroBot Docs</title>
+<meta name="description" content="Every measured limit in one place: what the panel allows, how often, and howbig. Numbers here are the panel&#39;s defaults, measured against the code and, forthe rate limit, against the live configuration.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/reference/limits/">
+<link rel="alternate" type="text/markdown" href="/v1/reference/limits.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/" aria-current="page" class="current">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Limits</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>Every measured limit in one place: what the panel allows, how often, and how
+big. Numbers here are the panel&#39;s defaults, measured against the code and, for
+the rate limit, against the live configuration.</p>
+<h2 id="api-limits">API limits</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client API rate limit</td>
+<td><strong>256 requests/minute per user</strong> (production-measured, 7 Dec 2026)</td>
+</tr>
+<tr>
+<td>Request body</td>
+<td><strong>8 MiB</strong> on most routes, <strong>64 MiB</strong> on file routes</td>
+</tr>
+<tr>
+<td>API keys per account</td>
+<td><strong>25</strong></td>
+</tr>
+<tr>
+<td>Websocket tokens</td>
+<td><strong>5 per minute per server</strong></td>
+</tr>
+<tr>
+<td>Websocket token life</td>
+<td><strong>10 minutes</strong></td>
+</tr>
+<tr>
+<td>Signed upload URL</td>
+<td>valid <strong>15 minutes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Pagination defaults and caps, by list: servers <strong>50</strong>/page (cap 100),
+activity <strong>25</strong>/page (cap 100), backups <strong>20</strong>/page (cap 50).</p>
+<h2 id="per-route-throttles">Per-route throttles</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creating a backup</td>
+<td><strong>1 per 24 hours</strong></td>
+</tr>
+<tr>
+<td>Restoring a backup</td>
+<td>3 per 15 minutes</td>
+</tr>
+<tr>
+<td>Creating a database</td>
+<td>2 per minute</td>
+</tr>
+<tr>
+<td>Subuser writes</td>
+<td>10 per 15 minutes</td>
+</tr>
+<tr>
+<td>Websocket connections</td>
+<td>5 per minute</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-assistant">The Assistant</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message text</td>
+<td>1 to <strong>8000 bytes</strong></td>
+</tr>
+<tr>
+<td>Waiting messages when the agent is away</td>
+<td><strong>10</strong> (the next one gets the queue-full 429)</td>
+</tr>
+<tr>
+<td>Events kept per server</td>
+<td><strong>500</strong></td>
+</tr>
+<tr>
+<td>Events per page</td>
+<td><strong>100</strong></td>
+</tr>
+<tr>
+<td>Long-poll hold</td>
+<td>up to <strong>25 seconds</strong> (only when you ask with <code>wait</code>)</td>
+</tr>
+<tr>
+<td>Agent considered online</td>
+<td>polled within <strong>60 seconds</strong></td>
+</tr>
+<tr>
+<td>Busy flag expiry</td>
+<td><strong>1 hour</strong></td>
+</tr>
+<tr>
+<td>Conversation title</td>
+<td>1 to <strong>80 characters</strong></td>
+</tr>
+<tr>
+<td>Slow-agent notice in the web UI</td>
+<td><strong>45 seconds</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="files-history-and-trash">Files, history and trash</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files shown in the web manager</td>
+<td>first <strong>250</strong> by name — narrow with the filter</td>
+</tr>
+<tr>
+<td>Names listed in a mass-delete confirm</td>
+<td><strong>15</strong> (&#34;and N others&#34; after that)</td>
+</tr>
+<tr>
+<td>Command history in the web console</td>
+<td><strong>32</strong> commands</td>
+</tr>
+<tr>
+<td><code>.env</code> import in the Environment tab</td>
+<td><strong>256 KB</strong></td>
+</tr>
+<tr>
+<td>Backups excluded paths</td>
+<td>up to <strong>100</strong></td>
+</tr>
+<tr>
+<td>Telegram backup files list</td>
+<td>up to <strong>50</strong> files</td>
+</tr>
+<tr>
+<td>Telegram backup part size</td>
+<td><strong>49 MB</strong> (larger backups split into parts)</td>
+</tr>
+<tr>
+<td>Schedule name</td>
+<td>max <strong>191 characters</strong></td>
+</tr>
+<tr>
+<td>Tasks per schedule</td>
+<td><strong>10</strong> (configurable panel-side; over it is a 400)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>The rate limit is per <strong>user</strong>, not per key: two keys share one bucket.</li>
+<li>A throttle 429 (<code>ThrottleRequestsException</code>) and the Assistant&#39;s queue-full
+429 are different errors with different bodies — the
+<a href="/v1/reference/errors/">errors page</a> has both.</li>
+<li>These are the panel&#39;s code defaults. If a number here ever disagrees with
+what the panel answers, the panel is right — tell support and this page
+gets fixed (see <a href="/v1/reference/versioning/">how these docs stay current</a>).</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/api/overview/">The API overview</a></li>
+<li><a href="/v1/api/agent-relay/">The Assistant relay</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

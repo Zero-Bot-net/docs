@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom domains · ZeroBot Docs</title>
+<meta name="description" content="A custom domain lets you open your server through a name you own — for example bots.example.com — instead of the address ZeroBot gives you. You point the name at one of your server&#39;s ports. Once the panel has verified it, your domain opens your app over HTTPS.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/domains/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/domains.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/" aria-current="page" class="current">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Custom domains</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A custom domain lets you open your server through a name you own — for example <code>bots.example.com</code> — instead of the address ZeroBot gives you. You point the name at one of your server&#39;s ports. Once the panel has verified it, your domain opens your app over HTTPS.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use this when an app or bot on your server needs its own address, on a domain you control.</p>
+<p>The feature lives in the <strong>Network</strong> tab of your server, in a box titled <strong>Custom Domains</strong>, below your allocations. The box appears only when custom domains are turned on for your server, or when you are signed in as a root admin (a ZeroBot staff account). If you do not see the box, custom domains are not turned on for your server.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>There are two halves: create DNS records at your DNS manager, then add and verify the domain in the panel. The box itself shows a numbered list, &#34;How to Connect Your Domain&#34;, that walks you through both halves.</p>
+<h3 id="create-the-dns-records">Create the DNS records</h3>
+<p>Go to your domain registrar or DNS manager (the box names Cloudflare and Namecheap as examples) and add:</p>
+<ol>
+<li><strong>A CNAME record</strong> pointing your name at the address shown in the box. A CNAME is a DNS record that points a name at another name.</li>
+<li><strong>A TXT record</strong> named <code>_zerobot</code>, holding your server&#39;s UUID — a long id that identifies your server, shown in the box so you can copy it. A TXT record is a DNS record that holds a short piece of text. This one proves the domain is yours.</li>
+</ol>
+<p>Add the TXT record when your domain sits behind the Cloudflare proxy (the orange cloud). With the proxy on, the CNAME cannot be seen from outside, so the TXT record is what proves the domain is yours. With the proxy off (grey cloud, &#34;DNS Only&#34;) the CNAME alone is enough.</p>
+<p>Example: your domain is <code>bots.example.com</code>, and the box shows the address <code>node.example.net</code> and the UUID <code>a1b2c3d4-0000-4000-8000-000000000001</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Host</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNAME</td>
+<td><code>bots</code></td>
+<td><code>node.example.net</code></td>
+</tr>
+<tr>
+<td>TXT</td>
+<td><code>_zerobot.bots</code></td>
+<td><code>a1b2c3d4-0000-4000-8000-000000000001</code></td>
+</tr>
+</tbody>
+</table>
+<p>The host names above fit a DNS zone for <code>example.com</code>. If your DNS manager treats <code>bots.example.com</code> as its own zone, drop the <code>bots</code> part: the CNAME host is <code>@</code> and the TXT host is <code>_zerobot</code>.</p>
+<p>If the box does not show a CNAME address, it asks for an A record pointing at your server&#39;s allocation IP address instead. An A record points a name at an IP address.</p>
+
+<h3 id="add-the-domain-in-the-panel">Add the domain in the panel</h3>
+<ol>
+<li>Open your server and click the <strong>Network</strong> tab.</li>
+<li>Scroll down to the <strong>Custom Domains</strong> box.</li>
+<li>Type your domain under <strong>Domain Name</strong> (the box suggests <code>e.g., bot1.yourdomain.com</code>).</li>
+<li>Pick a <strong>Target Port</strong>. The list shows the ports your server already has.</li>
+<li>Click <strong>Add Domain</strong>. The button stays greyed out until both fields are filled.</li>
+</ol>
+
+<p>The domain appears as a row with an <strong>Unverified</strong> badge and a &#34;Proxies to Port&#34; line showing the port you picked.</p>
+<h3 id="verify-the-domain">Verify the domain</h3>
+<p>Click <strong>Verify Now</strong> on the row. The panel checks your DNS. When the check passes, the badge turns to <strong>Verified</strong> and the row shows the live DNS status of your domain. As the box puts it: &#34;Once verified, your domain opens your app over HTTPS.&#34;</p>
+
+<h3 id="what-the-status-texts-mean">What the status texts mean</h3>
+<p>Every verified domain shows one of four status texts:</p>
+<ul>
+<li><strong>&#34;DNS OK — resolves to this server.&#34;</strong> — the domain points at your server. Nothing left to do.</li>
+<li><strong>&#34;Behind a proxy (Cloudflare). Keep SSL/TLS on Full.&#34;</strong> — the domain resolves through the Cloudflare proxy. This still works. Keep Cloudflare&#39;s SSL/TLS mode on Full (see below).</li>
+<li><strong>&#34;Resolves to the wrong address — point it at {dns_target}.&#34;</strong> — the domain points somewhere else. Point the CNAME at the address shown in the text.</li>
+<li><strong>&#34;No DNS record — add a CNAME pointing to {dns_target}. Until then this address does not open.&#34;</strong> — no DNS record was found. Add the CNAME; until then this address does not open.</li>
+</ul>
+<p><code>{dns_target}</code> is a placeholder. In the panel it is replaced with the address your domain must point at.</p>
+<h3 id="using-cloudflare">Using Cloudflare?</h3>
+<p>Either proxy status works. In the box&#39;s own words: &#34;Either works. With DNS Only (Grey Cloud) we get your HTTPS certificate for you. With Proxied (Orange Cloud), set SSL/TLS to Full.&#34;</p>
+<p>If you turn on the proxy and the page keeps redirecting, go to Cloudflare, open <strong>SSL/TLS → Overview</strong>, and set the encryption mode to <strong>Full</strong>. <strong>Flexible</strong> sends visitors back and forth between HTTP and HTTPS.</p>
+<h3 id="removing-a-domain">Removing a domain</h3>
+<p>Each domain row has a trash icon. Click it and the domain is removed from your server at once — there is no confirmation dialog. If you want it back, add it again with the same steps.</p>
+<h2 id="examples">Examples</h2>
+<p>The whole flow, using the example records from above:</p>
+<ol>
+<li>At your DNS manager, create the two records: CNAME <code>bots</code> → <code>node.example.net</code>, and TXT <code>_zerobot.bots</code> → <code>a1b2c3d4-0000-4000-8000-000000000001</code>.</li>
+<li>In the panel, open your server → <strong>Network</strong> → <strong>Custom Domains</strong>.</li>
+<li>Domain Name: <code>bots.example.com</code>. Target Port: <code>25565</code>. Click <strong>Add Domain</strong>.</li>
+<li>The row appears as <strong>Unverified</strong>, &#34;Proxies to Port: 25565&#34;.</li>
+<li>Click <strong>Verify Now</strong>. The badge turns to <strong>Verified</strong>.</li>
+<li>The status reads &#34;DNS OK — resolves to this server.&#34; Your app now answers at <code>https://bots.example.com</code>.</li>
+</ol>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The box appears only when custom domains are turned on for your server. Root admins always see it.</li>
+<li>A domain must point at one of your server&#39;s existing ports. You pick the port from the <strong>Target Port</strong> list.</li>
+<li>The TXT record must hold exactly the UUID shown in the box.</li>
+<li>DNS changes can take a few minutes to spread.</li>
+<li>The buttons you see depend on your permissions on the server. If <strong>Verify Now</strong> or the trash icon is missing, you do not have the permission that action needs.</li>
+<li>The panel does all of this through the client API: the <code>network/domains</code> endpoints (list, add, verify, delete).</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p><strong>Verify keeps failing.</strong> DNS changes can take a few minutes. With the Cloudflare proxy on, the CNAME cannot be seen from outside, so the <code>_zerobot</code> TXT record is needed. Check that it holds exactly the value shown in the box, then click <strong>Verify Now</strong> again.</p>
+<p><strong>The status says &#34;Resolves to the wrong address&#34;.</strong> Your domain points somewhere else. Point the CNAME at the address shown in the status text, then verify again.</p>
+<p><strong>The status says &#34;No DNS record&#34;.</strong> The CNAME is missing. Add it, wait a few minutes, then verify again. Until then the address does not open.</p>
+<p><strong>The status says &#34;Behind a proxy (Cloudflare)&#34;.</strong> This is not an error. Keep Cloudflare&#39;s SSL/TLS mode on Full. If pages keep redirecting, set <strong>SSL/TLS → Overview</strong> to <strong>Full</strong>; <strong>Flexible</strong> sends visitors back and forth between HTTP and HTTPS.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/network/">Network</a> — allocations and ports, the other half of the Network tab.</li>
+<li><a href="/v1/api/network/">Network API</a> — list, add, verify and delete domains through the client API.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

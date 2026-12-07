@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tour of the panel · ZeroBot Docs</title>
+<meta name="description" content="A five-minute walk around the panel at panel.zero-bot.net: the top bar, the dashboard with your server list, the account pages, and the tabs inside a server. No steps to follow here — just the map, so every other page in this guide is easy to find.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/get-started/panel-tour/">
+<link rel="alternate" type="text/markdown" href="/v1/get-started/panel-tour.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/" aria-current="page" class="current">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">A tour of the panel</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A five-minute walk around the panel at <a href="https://panel.zero-bot.net/">panel.zero-bot.net</a>: the top bar, the dashboard with your server list, the account pages, and the tabs inside a server. No steps to follow here — just the map, so every other page in this guide is easy to find.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Read this once, right after your first login. It is written for a brand-new customer. Come back to the table at the end any time you forget where something lives.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="the-top-bar">The top bar</h3>
+<p>A dark bar sits at the top of every page. From left to right:</p>
+<ul>
+<li>The <strong>brand name</strong> (the wordmark) — click it to go back to the dashboard.</li>
+<li>A <strong>search box</strong> to find your servers.</li>
+<li>Icon links: <strong>Dashboard</strong>, <strong>Account Settings</strong> (your avatar), and <strong>Sign Out</strong>. Sign Out logs you out and returns you to the dashboard.</li>
+<li>On a phone, the icons become a <strong>hamburger button</strong> and an <strong>avatar button</strong>. Both open the drawer (see below).</li>
+</ul>
+
+<h3 id="the-dashboard-your-server-list">The dashboard: your server list</h3>
+<p>The dashboard is the first page you see. Its address is <code>/</code>, and it lists your servers — one row per server. Click a row to open that server.</p>
+<p>Each row has a <strong>star</strong>. Click it to keep that server at the top of the list (its tooltip reads &#34;Pin to the top&#34;). Click it again to unpin (&#34;Unpin from the top&#34;). You can reorder pinned servers by dragging, or with the arrow buttons. The panel saves your pins and their order to your account, so they follow you to another browser.</p>
+
+
+<h3 id="the-server-view-the-tab-bar">The server view: the tab bar</h3>
+<p>Open a server and the address changes to <code>/server/&lt;server id&gt;</code>. A row of tabs appears under the top bar, always in this order: <strong>Console, Files, Startup, Network, Backups, Assistant, Environment, Settings, Activity</strong>.</p>
+
+<p>One line per tab:</p>
+<ul>
+<li><strong>Console</strong> — start, restart and stop the server, read the live terminal, type commands, and watch CPU, memory, disk and network use. Full guide: <a href="/v1/panel/console/">Console</a>.</li>
+<li><strong>Files</strong> — browse, upload, edit, rename and delete the server&#39;s files. A second row of sub-tabs here reads <strong>Files, History, Trash</strong>. Full guides: <a href="/v1/panel/files/">Files</a>, <a href="/v1/panel/history/">File history</a>, <a href="/v1/panel/trash/">Trash</a>.</li>
+<li><strong>Startup</strong> — the startup command, the Docker image (the software package the server runs on), and the variables the server starts with. Full guide: <a href="/v1/panel/startup/">Startup</a>.</li>
+<li><strong>Network</strong> — the server&#39;s addresses (an allocation is an IP and a port), which one is primary, notes, and custom domains. Full guides: <a href="/v1/panel/network/">Network</a>, <a href="/v1/panel/domains/">Custom domains</a>.</li>
+<li><strong>Backups</strong> — make, download, restore, lock and delete backups; choose what they leave out; send them to Telegram. Full guides: <a href="/v1/panel/backups/">Backups</a>, <a href="/v1/panel/telegram-backups/">Telegram backups</a>.</li>
+<li><strong>Assistant</strong> — an AI assistant that works inside the server with your permissions, and watches the console for trouble. Full guide: <a href="/v1/panel/assistant/">Assistant</a>.</li>
+<li><strong>Environment</strong> — your own variables for this server, like the ones on Vercel or Heroku. Add them one by one, paste a whole <code>.env</code>, or upload one. Full guide: <a href="/v1/panel/environment/">Environment</a>.</li>
+<li><strong>Settings</strong> — rename the server, reinstall it, and read your SFTP details. Full guide: <a href="/v1/panel/settings/">Settings</a>.</li>
+<li><strong>Activity</strong> — the log of what happened on this server. Full guide: <a href="/v1/panel/activity/">Activity</a>.</li>
+</ul>
+<p>Sometimes a warning banner sits above all of this, for example while the server is installing, being moved to another node, or its node is under maintenance. It tells you what is going on, and actions are unavailable until it is done.</p>
+<h3 id="the-account-area">The account area</h3>
+<p>Click your avatar (or the <strong>Account Settings</strong> icon) in the top bar to reach the account pages:</p>
+<ul>
+<li><strong>Overview</strong> at <code>/account</code> — your account&#39;s front page.</li>
+<li><strong>API keys</strong> at <code>/account/api</code> — the keys scripts and bots use to talk to the panel&#39;s client API.</li>
+<li><strong>SSH keys</strong> at <code>/account/ssh</code> — the SSH keys saved on your account.</li>
+<li><strong>Account activity</strong> at <code>/account/activity</code> — the log of what happened on your account.</li>
+<li><strong>Deleted servers</strong> at <code>/account/deleted-servers</code> — only appears when there is something in it.</li>
+</ul>
+<p>There is no way to change your email address inside the panel. Full guide: <a href="/v1/panel/account/">Account</a>.</p>
+<h3 id="the-mobile-drawer">The mobile drawer</h3>
+<p>On a phone, tap the hamburger or your avatar in the top bar. A drawer slides in:</p>
+<ul>
+<li>On a server page it shows a back arrow to the dashboard, the server name, a status pill, and the same tab list as the tab bar.</li>
+<li>Everywhere else it shows your avatar, username and email, and a <strong>Dashboard</strong> link.</li>
+<li>At the bottom: the <strong>Dark mode</strong> switch, an <strong>Account</strong> link, and a red <strong>Sign Out</strong>.</li>
+</ul>
+
+<h3 id="dark-mode">Dark mode</h3>
+<p>The <strong>Dark mode</strong> switch lives in the drawer. Open the drawer and flip it.</p>
+<h2 id="examples">Examples</h2>
+<p>Click paths for the three things new customers look for first:</p>
+<ol>
+<li><strong>Open your server</strong> — click its row on the dashboard. The Console tab opens first.</li>
+<li><strong>Pin a server</strong> — click the star on its row (&#34;Pin to the top&#34;). It stays at the top of the list. Click it again to unpin.</li>
+<li><strong>Find your SFTP details</strong> — open the server, open the <strong>Settings</strong> tab, and copy the address from the SFTP Details box.</li>
+<li><strong>Switch to dark mode</strong> — open the drawer and flip the <strong>Dark mode</strong> switch.</li>
+</ol>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Tabs are permission-gated. You only see a tab when your account may use it on that server.</li>
+<li>Some servers are marked headless in the panel. On those, the <strong>Files</strong> and <strong>Backups</strong> tabs are hidden.</li>
+<li><strong>History</strong> is hidden when file history is not turned on for the server; <strong>Trash</strong> is hidden when the trash is off and empty.</li>
+<li>The <strong>Deleted servers</strong> account page only appears when the list is not empty.</li>
+<li>The <strong>Assistant</strong> tab can be off for a server. Its page then reads &#34;The assistant is not turned on for this server.&#34; and tells you to <a href="https://zero-bot.net/tickets">ask support</a>.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>A tab from these docs is missing</strong> — it is hidden, not broken. Check the list above: headless servers hide Files and Backups, a server without file history hides History, and permissions gate every tab. If the Assistant page says it is not turned on, <a href="https://zero-bot.net/tickets">ask support</a>.</li>
+<li><strong>A red banner across the top says &#34;We&#39;re having some trouble connecting to your server, please wait...&#34;</strong> — the panel lost the live connection to the server. Wait; the banner clears on its own. If it asks you to refresh the page, refresh.</li>
+</ul>
+<h2 id="where-everything-lives">Where everything lives</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you do there</th>
+<th>Full guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>Your server list; pin with the star</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Console tab</td>
+<td>Power, terminal, live stats</td>
+<td><a href="/v1/panel/console/">Console</a></td>
+</tr>
+<tr>
+<td>Files tab</td>
+<td>Browse, upload, edit, delete files</td>
+<td><a href="/v1/panel/files/">Files</a></td>
+</tr>
+<tr>
+<td>History sub-tab</td>
+<td>Snapshots and old versions of files</td>
+<td><a href="/v1/panel/history/">File history</a></td>
+</tr>
+<tr>
+<td>Trash sub-tab</td>
+<td>Deleted files, kept for a while</td>
+<td><a href="/v1/panel/trash/">Trash</a></td>
+</tr>
+<tr>
+<td>Startup tab</td>
+<td>Startup command, Docker image, variables</td>
+<td><a href="/v1/panel/startup/">Startup</a></td>
+</tr>
+<tr>
+<td>Network tab</td>
+<td>Addresses and primary allocation</td>
+<td><a href="/v1/panel/network/">Network</a></td>
+</tr>
+<tr>
+<td>Custom domains box</td>
+<td>Point your own domain at the server</td>
+<td><a href="/v1/panel/domains/">Custom domains</a></td>
+</tr>
+<tr>
+<td>Backups tab</td>
+<td>Make, restore, lock backups</td>
+<td><a href="/v1/panel/backups/">Backups</a></td>
+</tr>
+<tr>
+<td>Telegram backups box</td>
+<td>Send backups to your Telegram bot</td>
+<td><a href="/v1/panel/telegram-backups/">Telegram backups</a></td>
+</tr>
+<tr>
+<td>Assistant tab</td>
+<td>The AI helper inside the server</td>
+<td><a href="/v1/panel/assistant/">Assistant</a></td>
+</tr>
+<tr>
+<td>Environment tab</td>
+<td>Your <code>.env</code>-style variables</td>
+<td><a href="/v1/panel/environment/">Environment</a></td>
+</tr>
+<tr>
+<td>Settings tab</td>
+<td>Rename, reinstall, SFTP details</td>
+<td><a href="/v1/panel/settings/">Settings</a></td>
+</tr>
+<tr>
+<td>Activity tab</td>
+<td>The server&#39;s change log</td>
+<td><a href="/v1/panel/activity/">Activity</a></td>
+</tr>
+<tr>
+<td>Account area</td>
+<td>Overview, API keys, SSH keys, activity</td>
+<td><a href="/v1/panel/account/">Account</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/get-started/first-server/">Your first server</a> — how to buy a server and open the panel.</li>
+<li><a href="/v1/panel/console/">Console</a> — the first tab you will use, in full.</li>
+<li><a href="/v1/panel/account/">Account</a> — the account pages, including API keys and two-factor login.</li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a> — where this panel differs from upstream.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

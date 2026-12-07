@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups · ZeroBot Docs</title>
+<meta name="description" content="The backup part of the client API. Fourteen routes: list backups, get one, make one, put one back, download one, delete one, lock one; set what every backup leaves out; read the automatic-backup status; and control backups sent to your own Telegram bot.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/backups/">
+<link rel="alternate" type="text/markdown" href="/v1/api/backups.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/" aria-current="page" class="current">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Backups</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The backup part of the client API. Fourteen routes: list backups, get one, make one, put one back, download one, delete one, lock one; set what every backup leaves out; read the automatic-backup status; and control backups sent to your own Telegram bot.</p>
+<p>The same things in your browser are on the Backups tab: <a href="/v1/panel/backups/">Backups</a> and <a href="/v1/panel/telegram-backups/">Telegram backups</a>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want to make or check backups from a script, not from the tab.</li>
+<li>You want to read the automatic-backup status from your own tool.</li>
+<li>You want to send backups to your own Telegram bot from another program.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>All routes live under <code>https://panel.zero-bot.net/api/client/servers/{server}</code> and need a client API key: <code>Authorization: Bearer ptlc_…</code>. See <a href="/v1/api/overview/">API overview</a> for keys, the response envelope and the general rate limit.</p>
+<p><code>{server}</code> is your server&#39;s full UUID. The panel also accepts its 8-character short form and its <code>serv_</code> identifier. An unknown one answers 404.</p>
+<p>Most routes check a permission: <code>backup.read</code>, <code>backup.create</code>, <code>backup.restore</code>, <code>backup.delete</code> or <code>backup.download</code>. The owner always passes. A subuser passes only with the permission; a user with no relation to the server gets a 404. The Telegram routes are stricter: only the server&#39;s owner (or an administrator) may call them, so a subuser gets a 403.</p>
+<p>Every example below uses invented values. Put your own key, server and backup ids in.</p>
+<h3 id="list-the-backups">List the backups</h3>
+<p><code>GET /api/client/servers/{server}/backups</code></p>
+<p>Lists the server&#39;s backups. Needs <code>backup.read</code>. The API does not sort the list; order by <code>created_at</code> yourself if you need it.</p>
+<p>Query parameters:</p>
+<ul>
+<li><code>per_page</code> — how many per page. Default <strong>20</strong>, maximum <strong>50</strong>.</li>
+<li><code>page</code> — the page number. The <code>links</code> in the response carry it.</li>
+</ul>
+<pre><code class="language-bash">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups?per_page=20&#34;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;backup&#34;,
+      &#34;attributes&#34;: {
+        &#34;uuid&#34;: &#34;b1a2c3d4-0000-4000-8000-000000000002&#34;,
+        &#34;is_successful&#34;: true,
+        &#34;is_locked&#34;: false,
+        &#34;name&#34;: &#34;before-the-update&#34;,
+        &#34;ignored_files&#34;: [],
+        &#34;checksum&#34;: &#34;a1b2c3d4e5f6a7b8c9d0&#34;,
+        &#34;bytes&#34;: 1048576,
+        &#34;created_at&#34;: &#34;2026-12-07T10:00:00+00:00&#34;,
+        &#34;completed_at&#34;: &#34;2026-12-07T10:01:23+00:00&#34;
+      }
+    },
+    {
+      &#34;object&#34;: &#34;backup&#34;,
+      &#34;attributes&#34;: {
+        &#34;uuid&#34;: &#34;b1a2c3d4-0000-4000-8000-000000000003&#34;,
+        &#34;is_successful&#34;: false,
+        &#34;is_locked&#34;: false,
+        &#34;name&#34;: &#34;Backup at 2026-12-06 10:00:00&#34;,
+        &#34;ignored_files&#34;: [],
+        &#34;checksum&#34;: null,
+        &#34;bytes&#34;: 0,
+        &#34;created_at&#34;: &#34;2026-12-06T10:00:00+00:00&#34;,
+        &#34;completed_at&#34;: &#34;2026-12-06T10:05:00+00:00&#34;
+      }
+    }
+  ],
+  &#34;meta&#34;: {
+    &#34;backup_count&#34;: 1,
+    &#34;pagination&#34;: {
+      &#34;total&#34;: 2,
+      &#34;count&#34;: 2,
+      &#34;per_page&#34;: 20,
+      &#34;current_page&#34;: 1,
+      &#34;total_pages&#34;: 1,
+      &#34;links&#34;: {}
+    }
+  }
+}
+</code></pre>
+<p><code>meta.backup_count</code> is not the page total. It counts every backup that has not failed (still running or finished well). The dashboard holds the server&#39;s backup limit against that number, so with a failed backup <code>total</code> is larger than <code>backup_count</code>.</p>
+<p>A backup still being made has <code>completed_at: null</code> and <code>is_successful: false</code>. A failed one has <code>completed_at</code> set and <code>is_successful: false</code>.</p>
+<h3 id="get-one-backup">Get one backup</h3>
+<p><code>GET /api/client/servers/{server}/backups/{backup}</code></p>
+<p>One backup by its UUID. Needs <code>backup.read</code>. Unknown UUID → 404.</p>
+<pre><code class="language-bash">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups/b1a2c3d4-0000-4000-8000-000000000002&#34;
+</code></pre>
+<p>The response is one <code>backup</code> object with the same attributes as in the list.</p>
+<h3 id="create-a-backup">Create a backup</h3>
+<p><code>POST /api/client/servers/{server}/backups</code></p>
+<p>Starts a new backup. Needs <code>backup.create</code>. <strong>You can make one new backup a day per server.</strong> Asking again too soon answers 429 with a <code>Retry-After</code> header that says how many seconds to wait.</p>
+<p>Body fields, all optional:</p>
+<ul>
+<li><code>name</code> — a name for the backup, at most 191 characters. Empty means the panel names it &#34;Backup at {date time}&#34;.</li>
+<li><code>ignored</code> — files or folders to leave out of this one backup, one per line. The server&#39;s leave-out list (below) applies as well.</li>
+<li><code>is_locked</code> — start the backup locked. It is honoured only when you also have <code>backup.delete</code>.</li>
+</ul>
+<pre><code class="language-bash">curl -X POST -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;name&#34;:&#34;before-the-update&#34;,&#34;ignored&#34;:&#34;logs\ncache&#34;}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups&#34;
+</code></pre>
+<p>The response is the new backup, still running (<code>is_successful: false</code>, <code>completed_at: null</code>, <code>bytes: 0</code>). Poll <code>GET …/backups/{backup}</code> until <code>completed_at</code> is set.</p>
+<p>Errors, with the exact strings:</p>
+<ul>
+<li>429 <code>TooManyRequestsHttpException</code> — &#34;You can make 1 backup every 24 hours. The next one can be made in {time}.&#34; A failed backup does not use up your daily one.</li>
+<li>400 <code>TooManyBackupsException</code> — &#34;Cannot create a new backup, this server has reached its limit of {n} backups.&#34; When you also have <code>backup.delete</code> and an unlocked backup exists, the panel lets one more through and replaces the oldest unlocked one once the new backup has succeeded.</li>
+<li>400 <code>DisplayException</code> — &#34;Backups of this server are made automatically every {interval}.&#34; The panel makes this server&#39;s backups for you; you cannot make one by hand.</li>
+<li>422 <code>ValidationException</code> — a field is invalid, for example a name over 191 characters.</li>
+</ul>
+<h3 id="restore-a-backup">Restore a backup</h3>
+<p><code>POST /api/client/servers/{server}/backups/{backup}/restore</code></p>
+<p>Puts a backup&#39;s files back. Needs <code>backup.restore</code>. The route is limited to <strong>3 calls per 15 minutes per server</strong>; faster calls answer 429 <code>ThrottleRequestsException</code> &#34;Too Many Attempts.&#34;.</p>
+<p>Body field:</p>
+<ul>
+<li><code>truncate</code> — required, <code>true</code> or <code>false</code>. <code>true</code> deletes all files first; <code>false</code> puts the backup back without emptying the server.</li>
+</ul>
+<pre><code class="language-bash">curl -X POST -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;truncate&#34;:false}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups/b1a2c3d4-0000-4000-8000-000000000002/restore&#34;
+</code></pre>
+<p>Success answers <code>204 No Content</code>. While the restore runs, the server is in the state <code>restoring_backup</code>; another restore call answers 400 until it ends.</p>
+<p>Errors, with the exact strings:</p>
+<ul>
+<li>400 <code>BadRequestHttpException</code> — &#34;This server is not currently in a state that allows for a backup to be restored.&#34; The server is suspended, installing or already restoring.</li>
+<li>400 <code>BadRequestHttpException</code> — &#34;This backup cannot be restored at this time: not completed or failed.&#34;</li>
+<li>409 <code>DisplayException</code> — &#34;A backup of this server is being made. Restore once it has finished.&#34;</li>
+</ul>
+<h3 id="download-a-backup">Download a backup</h3>
+<p><code>GET /api/client/servers/{server}/backups/{backup}/download</code></p>
+<p>Returns a signed URL (a link that works for a short time) for the backup file. Needs <code>backup.download</code>. On the node&#39;s own storage the link works for <strong>15 minutes</strong>. Download the file with a plain GET; no key is needed for the link itself.</p>
+<pre><code class="language-bash">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups/b1a2c3d4-0000-4000-8000-000000000002/download&#34;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;signed_url&#34;,
+  &#34;attributes&#34;: {
+    &#34;url&#34;: &#34;https://…/download/backup?token=…&#34;
+  }
+}
+</code></pre>
+<h3 id="delete-a-backup">Delete a backup</h3>
+<p><code>DELETE /api/client/servers/{server}/backups/{backup}</code></p>
+<p>Deletes a backup for good. Needs <code>backup.delete</code>. Success answers <code>204 No Content</code>.</p>
+<pre><code class="language-bash">curl -X DELETE -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups/b1a2c3d4-0000-4000-8000-000000000002&#34;
+</code></pre>
+<p>Errors, with the exact strings:</p>
+<ul>
+<li>409 <code>DisplayException</code> — &#34;This backup is still being made. It can be deleted once it has finished or failed.&#34;</li>
+<li>400 <code>BackupLockedException</code> — &#34;Cannot delete a backup that is marked as locked.&#34; Unlock it first.</li>
+</ul>
+<h3 id="lock-or-unlock-a-backup">Lock or unlock a backup</h3>
+<p><code>POST /api/client/servers/{server}/backups/{backup}/lock</code></p>
+<p>Toggles the lock: an unlocked backup becomes locked, a locked one unlocked. Needs <code>backup.delete</code>. A locked backup is not deleted to make room and cannot be deleted until you unlock it. The response is the updated backup.</p>
+<pre><code class="language-bash">curl -X POST -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups/b1a2c3d4-0000-4000-8000-000000000002/lock&#34;
+</code></pre>
+<h3 id="what-backups-leave-out">What backups leave out</h3>
+<p>Two routes for the server&#39;s leave-out list: paths that every backup, every scheduled backup and every Telegram send skips.</p>
+<p><code>GET /api/client/servers/{server}/backup-excludes</code> — reads the list. Needs <code>backup.read</code>.</p>
+<pre><code class="language-bash">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backup-excludes&#34;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;backup_excludes&#34;,
+  &#34;attributes&#34;: {
+    &#34;paths&#34;: [&#34;.cache&#34;, &#34;.local&#34;, &#34;venv&#34;, &#34;node_modules&#34;],
+    &#34;is_default&#34;: true
+  }
+}
+</code></pre>
+<p><code>is_default</code> is <code>true</code> while you have saved no list; the panel then uses its own default: <code>.cache</code>, <code>.local</code>, <code>venv</code>, <code>node_modules</code>. A saved list, also an empty one, replaces the default — an empty list backs everything up.</p>
+<p><code>PUT /api/client/servers/{server}/backup-excludes</code> — saves the list. Needs <code>backup.create</code>.</p>
+<p>Body field:</p>
+<ul>
+<li><code>paths</code> — required, an array of at most <strong>100 paths</strong>, each at most 255 characters, relative to the server&#39;s root.</li>
+</ul>
+<pre><code class="language-bash">curl -X PUT -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;paths&#34;:[&#34;.cache&#34;,&#34;logs&#34;,&#34;tmp&#34;]}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backup-excludes&#34;
+</code></pre>
+<p>The response is the saved list with <code>is_default: false</code>.</p>
+<p>A list that leaves out every file and folder at the server&#39;s root is refused: 422 <code>ValidationException</code> — &#34;This leaves out every file and folder on the server, so every backup and Telegram send would be empty. Tick only what backups do not need, such as node_modules, logs or caches.&#34;</p>
+<h3 id="automatic-backup-status">Automatic backup status</h3>
+<p><code>GET /api/client/servers/{server}/auto-backups</code></p>
+<p>One route, read-only. It says whether the panel makes this server&#39;s backups by itself, and how it is going. Needs <code>backup.read</code>. There is no client route to turn automatic backups on or off; an administrator sets that.</p>
+<pre><code class="language-bash">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/auto-backups&#34;
+</code></pre>
+<p>When they are off, the whole answer is:</p>
+<pre><code class="language-json">{ &#34;object&#34;: &#34;auto_backups&#34;, &#34;attributes&#34;: { &#34;enabled&#34;: false } }
+</code></pre>
+<p>When they are on:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;auto_backups&#34;,
+  &#34;attributes&#34;: {
+    &#34;enabled&#34;: true,
+    &#34;interval_minutes&#34;: 1440,
+    &#34;quota_bytes&#34;: 5368709120,
+    &#34;used_bytes&#34;: 1048576,
+    &#34;next_run_at&#34;: &#34;2026-12-08T10:00:00Z&#34;,
+    &#34;last_run_at&#34;: &#34;2026-12-07T10:00:00Z&#34;,
+    &#34;last_error&#34;: &#34;&#34;
+  }
+}
+</code></pre>
+<p><code>quota_bytes</code> is how much the server&#39;s backups may take together; when they do not fit, the oldest unlocked ones go. <code>last_error</code> is the text of the last failure, empty when there was none. A server with automatic backups answers <code>POST …/backups</code> with the 400 above.</p>
+<h3 id="telegram-backups">Telegram backups</h3>
+<p>Three routes for the settings of backups sent to your own Telegram bot. <strong>Owner (or administrator) only</strong> — a subuser gets 403 <code>AccessDeniedHttpException</code> &#34;Only the server&#39;s owner can change where its backups are sent.&#34;. When the feature is off on the panel, <code>GET</code> still answers 200 with <code>&#34;available&#34;: false</code> and empty <code>intervals</code>; the write routes answer 400 <code>DisplayException</code> &#34;Telegram backups are not available on this panel.&#34;.</p>
+<p><code>GET /api/client/servers/{server}/telegram-backup</code> — reads the settings.</p>
+<pre><code class="language-bash">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/telegram-backup&#34;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;telegram_backup&#34;,
+  &#34;attributes&#34;: {
+    &#34;available&#34;: true,
+    &#34;configured&#34;: true,
+    &#34;enabled&#34;: true,
+    &#34;chat_id&#34;: &#34;123456789&#34;,
+    &#34;token_hint&#34;: &#34;…CDEF&#34;,
+    &#34;interval_minutes&#34;: 1440,
+    &#34;files&#34;: [&#34;data.sqlite&#34;],
+    &#34;next_run_at&#34;: &#34;2026-12-08T10:00:00+00:00&#34;,
+    &#34;running&#34;: false,
+    &#34;last_run_at&#34;: &#34;2026-12-07T10:00:00+00:00&#34;,
+    &#34;last_ok&#34;: true,
+    &#34;last_bytes&#34;: 204800,
+    &#34;last_parts&#34;: 1,
+    &#34;last_error&#34;: null,
+    &#34;intervals&#34;: [360, 720, 1440, 4320, 10080],
+    &#34;max_bytes&#34;: 524288000
+  }
+}
+</code></pre>
+<p><code>token_hint</code> is the last characters of your bot token; the panel stores the token encrypted and never returns it. <code>intervals</code> is the list <code>interval_minutes</code> accepts. <code>max_bytes</code> is the largest archive sent; a bigger one is stopped on the node. <code>files</code>, when not empty, sends only those paths instead of the whole server; the leave-out list above applies either way. After too many failed sends in a row the panel turns the sends off and writes the reason into <code>last_error</code>.</p>
+<p><code>PUT /api/client/servers/{server}/telegram-backup</code> — saves the settings. Body fields:</p>
+<ul>
+<li><code>bot_token</code> — your bot&#39;s token from @BotFather, optional on later saves. It must look like <code>123456789:AA…</code>.</li>
+<li><code>chat_id</code> — required, your Telegram user id, a number. @userinfobot tells you yours.</li>
+<li><code>interval_minutes</code> — required, one of the offered intervals (read them from <code>intervals</code> above).</li>
+<li><code>files</code> — optional, an array of at most 50 paths to send.</li>
+<li><code>enabled</code> — optional, <code>true</code> or <code>false</code>. Missing means <code>true</code>.</li>
+</ul>
+<pre><code class="language-bash">curl -X PUT -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;bot_token&#34;:&#34;123456789:AAExample-token_0123456789-ABCDEF&#34;,&#34;chat_id&#34;:123456789,&#34;interval_minutes&#34;:1440,&#34;files&#34;:[&#34;data.sqlite&#34;],&#34;enabled&#34;:true}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/telegram-backup&#34;
+</code></pre>
+<p>A new token or a new chat id is checked against Telegram right away, with a message to the chat. A refused check answers 422 <code>DisplayException</code> with the reason, for example &#34;The bot cannot message you yet: open the bot in Telegram, press Start, then save again.&#34; or &#34;Telegram does not accept the bot token. Check it with @BotFather.&#34;. Success answers 200 with the saved view.</p>
+<p><code>DELETE /api/client/servers/{server}/telegram-backup</code> — removes the settings. Answers <code>204 No Content</code>.</p>
+<h3 id="send-a-telegram-backup-now">Send a Telegram backup now</h3>
+<p><code>POST /api/client/servers/{server}/telegram-backup/send</code></p>
+<p>Starts a Telegram send at once, without waiting for the interval. Owner only.</p>
+<pre><code class="language-bash">curl -X POST -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/telegram-backup/send&#34;
+</code></pre>
+<p>Success answers 200 with the updated view, <code>&#34;running&#34;: true</code>. The states, with the exact strings:</p>
+<ul>
+<li>400 <code>DisplayException</code> — &#34;Set up Telegram backups first.&#34;</li>
+<li>409 <code>DisplayException</code> — &#34;A backup is being sent to Telegram right now.&#34;</li>
+<li>429 <code>TooManyRequestsHttpException</code> — &#34;You can send again in {time}.&#34; How long you must wait is in the message.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<p>Make a backup from a script and wait for it:</p>
+<pre><code class="language-js">const base = &#34;https://panel.zero-bot.net/api/client&#34;;
+const key = &#34;ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34;;
+const server = &#34;a1b2c3d4-0000-4000-8000-000000000001&#34;;
+
+async function api(path, options = {}) {
+  const res = await fetch(`${base}${path}`, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${key}`,
+      &#34;Content-Type&#34;: &#34;application/json&#34;,
+      ...options.headers,
+    },
+  });
+  if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
+  return res.json();
+}
+
+// One new backup a day per server.
+const { attributes } = await api(`/servers/${server}/backups`, {
+  method: &#34;POST&#34;,
+  body: JSON.stringify({ name: &#34;before-the-update&#34; }),
+});
+
+// Poll until it has finished.
+let backup;
+do {
+  await new Promise((r) =&gt; setTimeout(r, 5000));
+  backup = (await api(`/servers/${server}/backups/${attributes.uuid}`)).attributes;
+} while (backup.completed_at === null);
+
+if (!backup.is_successful) throw new Error(&#34;the backup failed&#34;);
+
+// Download it through the signed URL.
+const { attributes: link } = await api(
+  `/servers/${server}/backups/${attributes.uuid}/download`
+);
+console.log(link.url); // fetch this URL within 15 minutes
+</code></pre>
+<p>The same in a shell, one step at a time:</p>
+<pre><code class="language-bash"># make it (once a day)
+curl -X POST -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  -H &#34;Content-Type: application/json&#34; -d &#39;{&#34;name&#34;:&#34;before-the-update&#34;}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups&#34;
+
+# get the download link once it has finished
+curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5fA1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/backups/b1a2c3d4-0000-4000-8000-000000000002/download&#34;
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li><strong>One new backup a day per server.</strong> The response tells you when the next one can be made. A failed backup does not count.</li>
+<li>Restore is limited to <strong>3 calls per 15 minutes per server</strong>.</li>
+<li>List: <code>per_page</code> default <strong>20</strong>, maximum <strong>50</strong>.</li>
+<li>Backup name: at most <strong>191 characters</strong>.</li>
+<li>Leave-out list: at most <strong>100 paths</strong>, each at most 255 characters.</li>
+<li>Telegram <code>files</code>: at most <strong>50</strong> paths. The largest archive sent is in <code>max_bytes</code> (<strong>500 MB</strong> by default).</li>
+<li>A locked backup cannot be deleted until you unlock it.</li>
+<li>A server whose backups the panel makes answers <code>POST …/backups</code> with 400.</li>
+<li>The download link works for <strong>15 minutes</strong> on the node&#39;s own storage.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>Every error uses the standard body, <code>{&#34;errors&#34;: [{&#34;code&#34;, &#34;status&#34;, &#34;detail&#34;}]}</code>. See <a href="/v1/reference/errors/">Errors</a>.</p>
+<p>The two 429s are different things:</p>
+<ul>
+<li><strong>429 <code>TooManyRequestsHttpException</code></strong> — you hit the once-a-day backup rule. The message says when the next one can be made, and <code>Retry-After</code> holds the seconds to wait.</li>
+<li><strong>429 <code>ThrottleRequestsException</code> &#34;Too Many Attempts.&#34;</strong> — you called one route too fast (for example more than 3 restores in 15 minutes).</li>
+</ul>
+<p>Other verified cases:</p>
+<ul>
+<li><strong>400 <code>TooManyBackupsException</code></strong> — &#34;Cannot create a new backup, this server has reached its limit of {n} backups.&#34; Delete one, or ask support for a bigger limit.</li>
+<li><strong>400 <code>BackupLockedException</code></strong> — &#34;Cannot delete a backup that is marked as locked.&#34; Unlock it first, then delete.</li>
+<li><strong>400 <code>DisplayException</code></strong> — &#34;Backups of this server are made automatically every {interval}.&#34; You cannot make a backup by hand on a server the panel backs up.</li>
+<li><strong>409 <code>DisplayException</code></strong> — &#34;This backup is still being made. It can be deleted once it has finished or failed.&#34; Wait, then delete.</li>
+<li><strong>409 <code>DisplayException</code></strong> — &#34;A backup of this server is being made. Restore once it has finished.&#34;</li>
+<li><strong>400 <code>BadRequestHttpException</code></strong> — &#34;This server is not currently in a state that allows for a backup to be restored.&#34; The server is suspended, installing or already restoring.</li>
+<li><strong>422 <code>ValidationException</code></strong> — a field is missing or invalid. The body&#39;s <code>meta</code> names the field.</li>
+<li><strong>404 <code>NotFoundHttpException</code></strong> — unknown server or backup id.</li>
+<li><strong>403 <code>AccessDeniedHttpException</code></strong> — you lack the permission (subuser), or you are not the owner on a Telegram route.</li>
+</ul>
+<p>Telegram save, 422 <code>DisplayException</code>, with the exact strings:</p>
+<ul>
+<li>&#34;Enter your bot&#39;s token from @BotFather.&#34;</li>
+<li>&#34;That is not a bot token: it looks like 123456789:AA… and comes from @BotFather.&#34;</li>
+<li>&#34;Enter your Telegram user id (a number; @userinfobot tells you yours).&#34;</li>
+<li>&#34;Choose one of the intervals offered.&#34;</li>
+<li>&#34;The bot cannot message you yet: open the bot in Telegram, press Start, then save again.&#34;</li>
+<li>&#34;You have blocked the bot in Telegram: unblock it, then save again.&#34;</li>
+<li>&#34;Telegram does not accept the bot token. Check it with @BotFather.&#34;</li>
+</ul>
+<p><code>total</code> in the backups list being larger than <code>backup_count</code> is not an error: a failed backup counts in one and not the other.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/backups/">Backups</a> — the same surface in the panel&#39;s UI.</li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a> — the Telegram settings in the UI.</li>
+<li><a href="/v1/api/overview/">API overview</a> — keys, the response envelope, pagination, rate limits.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the error body every route returns.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every measured number in one table.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

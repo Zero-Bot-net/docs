@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trials · ZeroBot Docs</title>
+<meta name="description" content="What a ZeroBot trial is, how to ask for one, and how to keep the server when the trial ends.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/billing/trial/">
+<link rel="alternate" type="text/markdown" href="/v1/billing/trial.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/" aria-current="page" class="current">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Trials</h1>
+<p>What a ZeroBot trial is, how to ask for one, and how to keep the server when the trial ends.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>A trial is a working server, granted to your account for a short time. It runs like any other server. Nothing is charged when a trial is granted. A trial is 24 hours by default, sometimes longer.</p>
+<p>There is no self-serve trial. You cannot sign up for one on the site. We sometimes grant trials on request; <a href="https://zero-bot.net/tickets">ask support</a>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want to try a server before you pay for one. <a href="https://zero-bot.net/tickets">Ask support</a>. A trial may be granted; it is not promised.</li>
+<li>Your trial was granted and you got a notification that it is ready. This page tells you what happens next.</li>
+<li>Your trial is ending and you want to keep the server. You claim it (see below).</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li><strong><a href="https://zero-bot.net/tickets">Ask support</a>.</strong> There is no trial button and no signup form. Our team grants trials on request.</li>
+<li><strong>The team grants the trial.</strong> A server is created for your account. No money moves.</li>
+<li><strong>You get a notification when the trial is ready.</strong> The server appears in your account and runs like any server.</li>
+<li><strong>Use it.</strong> The trial runs for its granted length — 24 hours by default, at most 14 days.</li>
+<li><strong>The trial does not renew.</strong> To keep the server, you claim it. A dialog in the <a href="https://zero-bot.net/">billing dashboard</a> at zero-bot.net shows you a quote: the price of one billing cycle. (TODO-VERIFY: the exact place and labels of the trial quote and claim dialog in the billing UI.)</li>
+<li><strong>Claim the server.</strong> Claiming charges one cycle from your wallet. The paid term starts at the moment you claim — the trial&#39;s leftover hours are not added on top. The server becomes a normal paid server.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p><strong>Ask for a trial</strong></p>
+<ol>
+<li><a href="https://zero-bot.net/tickets">Contact support</a> and ask for a trial. Say which plan you want to try.</li>
+<li>If the team grants it, you get a notification when the trial is ready.</li>
+<li>Open the server and use it like any server.</li>
+</ol>
+<p><strong>Keep the trial server</strong></p>
+<ol>
+<li>Open the trial server. (TODO-VERIFY: the button or menu that opens the claim dialog.)</li>
+<li>Read the quote. It shows the price of one billing cycle.</li>
+<li>Claim the server. One cycle is charged from your wallet.</li>
+<li>Your paid term starts at the moment you claim. The server is now a normal server.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>A trial is granted by our team, on request. There is no self-serve trial.</li>
+<li>Length: 24 hours by default, at most 14 days.</li>
+<li>One live trial per account. A second trial is not granted while your first one is still live.</li>
+<li>Nothing is charged when a trial is granted.</li>
+<li>Trials never renew. Renewing a trial is refused; claiming is the way to keep it.</li>
+<li>A trial server cannot be cloned.</li>
+<li>Claiming charges one billing cycle from your wallet. The paid term starts at the moment you claim.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>The claim was refused: &#34;The price to keep this server is now …&#34;</strong> The live price went up after the quote was shown to you. You were not charged. Check the new price and confirm again.</li>
+<li><strong>Renewal refused: &#34;This is a free trial. Claim it to keep it.&#34;</strong> Trials are never renewed. Claim the server instead (see above).</li>
+<li><strong>I asked for a trial and did not get one.</strong> Trials are sometimes granted on request. They are not promised to everyone who asks.</li>
+<li><strong>What happens to a trial I never claim?</strong> TODO-VERIFY: the suspension and deletion timing for an unclaimed trial after its hours run out.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/billing/payments/">Payments</a> — top up your wallet before you claim</li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a> — how normal paid servers renew</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

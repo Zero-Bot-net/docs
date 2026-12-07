@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans · ZeroBot Docs</title>
+<meta name="description" content="How server plans are priced: the price depends on the location, you pay in cycles, and a longer commitment can earn a discount capped at 10%. The store always shows the live price.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/billing/plans/">
+<link rel="alternate" type="text/markdown" href="/v1/billing/plans.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/" aria-current="page" class="current">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Plans</h1>
+<p>How server plans are priced: the price depends on the location, you pay in cycles, and a longer commitment can earn a discount capped at 10%. The store always shows the live price.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>A plan is a server size you rent. It sets what your server gets — CPU, memory (RAM) and disk — and the price of one billing cycle (a block of time you pay for, like a month). The same plan can cost differently at different locations.</p>
+<p>Prices are in Bangladeshi taka (৳, BDT).</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Read this before you buy, so the numbers at checkout make sense. To buy a server from start to finish, follow <a href="/v1/get-started/first-server/">Your first server</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Four things build the total you pay:</p>
+<ol>
+<li>
+<p><strong>The cycle.</strong> You pay in blocks of time called cycles. A plan&#39;s price is quoted for one cycle. Six lengths are sold — the table below lists them.</p>
+</li>
+<li>
+<p><strong>The location.</strong> You pick a location when you buy. Each location has its own price for the same plan. A location can also carry a small extra charge, called a surcharge, so one location can simply cost more than another. The store shows what each location costs and whether it is in stock.</p>
+</li>
+<li>
+<p><strong>Discounts.</strong> Committing for a longer duration can earn a discount. It is capped at 10% — no commitment ever takes more than that off.</p>
+</li>
+<li>
+<p><strong>A re-check at buy time.</strong> The total you saw is checked again when you buy. If the price changed, the purchase is refused and you are not charged.</p>
+</li>
+</ol>
+<p>In one line: what you pay is the plan&#39;s price at your location, times the cycles you pay for, minus any discount, plus the location&#39;s surcharge if it has one. (TODO-VERIFY: whether the price a location shows in the store already includes that location&#39;s surcharge.)</p>
+<h2 id="the-six-cycles">The six cycles</h2>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>How long it lasts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly</td>
+<td>1 week</td>
+</tr>
+<tr>
+<td>15 Days</td>
+<td>15 days</td>
+</tr>
+<tr>
+<td>Monthly</td>
+<td>1 month</td>
+</tr>
+<tr>
+<td>3 Months</td>
+<td>3 months</td>
+</tr>
+<tr>
+<td>6 Months</td>
+<td>6 months</td>
+</tr>
+<tr>
+<td>1 Year</td>
+<td>1 year</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-store-shows">What the store shows</h2>
+<p>Open the store at <a href="https://zero-bot.net/store">zero-bot.net/store</a> — <code>/pricing</code> opens the same page.</p>
+<p>The store shows what each location costs and whether it is in stock. It also lists each plan&#39;s resources, so compare plans there before you buy. Locations that are retired or in maintenance are not listed.</p>
+<p>Without an account you see the plan list, and each plan&#39;s price range — the lowest and highest price one cycle costs across the locations that sell the plan. To see the per-location prices and stock, sign in.</p>
+<p>If a plan is out of stock at a location, you can pre-order it: an admin deploys it later, and you can cancel the pre-order and get your money back.</p>
+<h2 id="prices-today">Prices today</h2>
+<p>Plans start from ৳100 per month. That is where pricing starts today — not a price list. Prices are per location and can change; the live prices are always what the store shows.</p>
+<h2 id="examples">Examples</h2>
+<p><strong>Compare locations before you buy</strong></p>
+<ol>
+<li>Sign in at <a href="https://zero-bot.net/login">zero-bot.net/login</a>.</li>
+<li>Open the <a href="https://zero-bot.net/store">store</a>. <a href="https://zero-bot.net/pricing">Pricing</a> opens the same page.</li>
+<li>Open a plan.</li>
+<li>Read the location list: what each location costs, and whether it is in stock. (TODO-VERIFY: the exact labels the store uses for the location list and stock.)</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Prices are in BDT (Bangladeshi taka).</li>
+<li>The same plan can cost differently at different locations, and a location can carry a surcharge.</li>
+<li>Six cycles are sold: 1 week, 15 days, 1 month, 3 months, 6 months, 1 year.</li>
+<li>A discount for committing longer is capped at 10%.</li>
+<li>Plans start from ৳100 per month. The store shows the live prices; this page does not freeze a price list.</li>
+<li>The total you confirm is checked again when you buy. If the price changed, the purchase is refused and you are not charged.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p><strong>Your purchase was refused because the price changed.</strong> The total is re-checked when you buy. If it changed, you are not charged. Start over: the store now shows the new price.</p>
+<p><strong>A location you remember is not in the store.</strong> The store does not list locations that are retired or in maintenance. Pick another location.</p>
+<p><strong>A price on this page does not match the store.</strong> The store wins. It shows the live price for each location; this page does not freeze a price list.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

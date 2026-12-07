@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliates · ZeroBot Docs</title>
+<meta name="description" content="The affiliate program: share your link, and when someone you brought in adds funds to their wallet, you earn credit. Credit, not cash — it lands in your wallet and pays for your own services.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/billing/affiliate/">
+<link rel="alternate" type="text/markdown" href="/v1/billing/affiliate.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/" aria-current="page" class="current">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Affiliates</h1>
+<p>The affiliate program: share your link, and when someone you brought in adds funds to their wallet, you earn credit. Credit, not cash — it lands in your wallet and pays for your own services.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>You get an affiliate link. When someone you brought in — a referral — recharges their wallet, you earn part of that recharge as real credit in your own wallet. <a href="https://zero-bot.net/earn-with-us/affiliates">The site&#39;s affiliate page</a> states the promise in one line: &#34;5% commission on every credit recharge made by your referrals… instantly as real credits. No limits. No expiration.&#34;</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You know people who may want a server here, and you would like credit for bringing them in.</li>
+<li>You already shared your link and want to see what it earned you.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li><strong>Your code is your account name.</strong> There is nothing to generate or turn on. Your affiliate code is your username.</li>
+<li><strong>Build your link.</strong> Take any page of the site and add <code>?aff=</code> plus your code to the URL. Example: <code>https://zero-bot.net/?aff=yourname</code>.</li>
+<li><strong>Share it.</strong> When someone opens the site through your link, the site captures your code from the <code>?aff=</code> part. The capture works on any page of the site, not just the front page. (TODO-VERIFY: how long the site remembers a captured code before the visitor creates an account — the fact sheet does not say.)</li>
+<li><strong>They add funds.</strong> When someone you brought in recharges their wallet, you earn 5% of that recharge.</li>
+<li><strong>It keeps counting.</strong> The commission is lifetime: your referrals&#39; recharges keep earning for you. No limits, no expiration.</li>
+<li><strong>Check your numbers.</strong> Open the <a href="https://zero-bot.net/earn-with-us/affiliates">Affiliates page</a> in your account to see your stats and your rewards. (TODO-VERIFY: the exact URL path of the Affiliates page in the app — the fact sheet cites the page, not its route.)</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p><strong>See your affiliate stats</strong></p>
+<ol>
+<li>Sign in to your <a href="https://zero-bot.net/login">account</a>.</li>
+<li>Open the <a href="https://zero-bot.net/earn-with-us/affiliates">Affiliates page</a>.</li>
+<li>Read your stats there: what your referrals recharged, and the rewards you earned.</li>
+</ol>
+
+<p><strong>Your link</strong></p>
+<pre><code class="language-text">https://zero-bot.net/?aff=yourname
+</code></pre>
+<p>Replace <code>yourname</code> with your own account name. The <code>?aff=</code> part works on any page of the site, so you can link straight to the plan or page you want to show.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The commission is 5% of a referral&#39;s credit recharge.</li>
+<li>You earn credit, not cash. It lands as real credit in your wallet.</li>
+<li>&#34;No limits. No expiration.&#34; There is no cap on what you can earn, and it does not expire.</li>
+<li>Your affiliate code is your username.</li>
+<li>The commission is on credit recharges — when your referral adds funds to their wallet.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>I shared my link but see no reward.</strong> The commission is earned on credit recharges, so nothing shows until a referral actually adds funds to their wallet. Check that your code was in the link and spelled right — the code is your account name. Then check your stats on the Affiliates page.</li>
+<li><strong>I want my earnings as cash.</strong> This program pays credit, not cash. What you earn is real credit in your wallet.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/billing/payments/">Payments</a> — how wallet recharges work, and what a top-up costs</li>
+<li><a href="/v1/billing/plans/">Plans</a> — what your credit can buy</li>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a> — the big picture</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

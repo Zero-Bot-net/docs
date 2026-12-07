@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files · ZeroBot Docs</title>
+<meta name="description" content="The Files tab is your server&#39;s file manager. It shows the files inside your server&#39;s container, and you can browse, upload, edit, rename, move, archive, download and delete them.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/files/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/files.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/" aria-current="page" class="current">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Files</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The Files tab is your server&#39;s file manager. It shows the files inside your server&#39;s container, and you can browse, upload, edit, rename, move, archive, download and delete them.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use it whenever you touch your server&#39;s files: upload a plugin or a world, edit a config, fix a permission, or clean up old files. Above the list sit three sub-tabs: <strong>Files</strong>, <strong>History</strong> and <strong>Trash</strong>. This page is about Files.</p>
+<p>Some server types are headless — they hold no files of their own. Their Files tab is hidden.</p>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="browse">Browse</h3>
+<ol>
+<li>Open your server and click the <strong>Files</strong> tab.</li>
+<li>Click a directory name to enter it. Click a file&#39;s name to open it in the editor.</li>
+<li>Use the breadcrumbs above the list to jump back.</li>
+</ol>
+<p>When a directory holds more than 10 files, a filter box appears above the list. Type part of a name to narrow the list down.</p>
+<p>When more than 250 files match, the list shows only the first 250 rows, with a note at the top:</p>
+<blockquote>
+<p>{N} files match. Showing the first 250 by name; use the filter above to narrow it down.</p>
+</blockquote>
+<p>{N} is the number of files that match your filter. Use the filter box to narrow it down.</p>
+<p>An empty directory shows: This directory seems to be empty.</p>
+
+<h3 id="upload">Upload</h3>
+<ol>
+<li>Go to the directory that should receive the files.</li>
+<li>Click <strong>Upload</strong> and pick files. You can pick several at once. Or drag files from your computer onto the page — an overlay appears that reads &#34;Drag and drop files to upload.&#34;</li>
+<li>The files upload into the directory you are viewing. The <strong>File Uploads</strong> dialog shows progress for each file. Click <strong>Cancel Uploads</strong> to stop.</li>
+</ol>
+<p>Folders cannot be uploaded. Dropping one gives the error &#34;Folder uploads are not supported.&#34; Pack the folder into an archive on your computer, upload that archive, then use <strong>Unarchive</strong> on it.</p>
+
+<h3 id="create-a-directory-or-a-file">Create a directory or a file</h3>
+<ul>
+<li><strong>Create Directory</strong>: type a name. The dialog shows where it will land: &#34;This directory will be created as /home/container/{name}&#34;.</li>
+<li><strong>New File</strong>: an empty editor opens. Write your text, click <strong>Create File</strong>, and type the name in the dialog. The dialog&#39;s hint reads &#34;Enter the name that this file should be saved as.&#34;</li>
+</ul>
+<p>Both buttons need the <code>file.create</code> permission. Without it you do not see them.</p>
+<h3 id="edit-a-file">Edit a file</h3>
+<ol>
+<li>Click the file&#39;s name. The editor opens.</li>
+<li>Pick a language from the select at the top. The editor highlights your code for that language.</li>
+<li>Click <strong>Save</strong> (this needs the <code>file.update</code> permission).</li>
+</ol>
+<p>When the file you edit is named <code>.pteroignore</code>, a note appears above the editor:</p>
+<blockquote>
+<p>You&#39;re editing a .pteroignore file. Any files or directories listed in here will be excluded from backups. Wildcards are supported by using an asterisk (*). You can negate a prior rule by prepending an exclamation point (!).</p>
+</blockquote>
+<p>This file drives what your backups skip. See <a href="/v1/panel/backups/">Backups</a>.</p>
+<h3 id="the-row-menu">The row menu</h3>
+<p>Right-click a row, or click its ⋮ button, for actions. Items you lack the permission for are not shown.</p>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>What it does</th>
+<th>Permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rename</td>
+<td>Changes the name, in the same directory.</td>
+<td><code>file.update</code></td>
+</tr>
+<tr>
+<td>Move</td>
+<td>Moves it elsewhere. The dialog&#39;s hint reads &#34;Enter the new name and directory of this file or folder, relative to the current directory.&#34; and it previews &#34;New location: /home/container/{path}&#34;.</td>
+<td><code>file.update</code></td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>Sets the file mode — the permissions number, like 644. Field &#34;File Mode&#34;, button <strong>Update</strong>.</td>
+<td><code>file.update</code></td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>Copies a file under a new name. Files only.</td>
+<td><code>file.create</code></td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>Packs the file or directory into an archive.</td>
+<td><code>file.archive</code></td>
+</tr>
+<tr>
+<td>Unarchive</td>
+<td>Unpacks an archive. Shows only on archives.</td>
+<td><code>file.create</code></td>
+</tr>
+<tr>
+<td>Download</td>
+<td>Downloads the file to your computer. Files only.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Deletes it. See below.</td>
+<td><code>file.delete</code></td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="delete-and-the-trash">Delete and the trash</h3>
+<p>The trash is a per-server setting, and it changes what delete does:</p>
+<ul>
+<li><strong>Trash on.</strong> The dialog is titled &#34;Delete File&#34; (or &#34;Delete Directory&#34;) and asks &#34;Delete {name}?&#34;. The button reads <strong>Move to Trash</strong>, and the note says: &#34;It goes into the Trash, where it can be restored for a while.&#34; Tick the checkbox &#34;Delete permanently (skip the Trash)&#34; and the note changes to &#34;It is deleted at once and cannot be recovered.&#34; — the button then reads <strong>Delete</strong>.</li>
+<li><strong>Trash off.</strong> The note reads &#34;This is a permanent action and cannot be undone.&#34; The button reads <strong>Delete</strong>. There is no undo.</li>
+</ul>
+<p>Deleted by mistake, trash on? Restore it from the <a href="/v1/panel/trash/">Trash</a>.</p>
+
+<h3 id="mass-actions">Mass actions</h3>
+<ol>
+<li>Tick the checkbox on several rows. A bar appears above the list.</li>
+<li>Pick <strong>Move</strong>, <strong>Archive</strong> or <strong>Delete</strong> to act on all of them at once.</li>
+<li>The mass delete dialog is titled &#34;Delete Files&#34; and asks &#34;Are you sure you want to delete {N} files?&#34; It lists the first 15 names, then &#34;and {N} others&#34; when there are more. The same trash note and permanent checkbox appear; the button reads <strong>Move to Trash</strong> (trash on) or <strong>Delete</strong>.</li>
+</ol>
+<p>The checkbox beside the breadcrumbs selects everything in the current view.</p>
+<h2 id="examples">Examples</h2>
+<ul>
+<li><strong>Upload a plugin.</strong> Files → click into the <code>plugins</code> directory → drag the <code>.jar</code> file onto the page → wait for the progress dialog to clear.</li>
+<li><strong>Exclude a folder from backups.</strong> Files → <strong>New File</strong> → click <strong>Create File</strong>, name it <code>.pteroignore</code> → write a rule like <code>cache/</code> → <strong>Create File</strong>. Backups now skip <code>cache/</code>.</li>
+<li><strong>Move a file into a folder.</strong> Right-click the file → <strong>Move</strong> → type <code>folder-name/file.yml</code> → <strong>Move</strong>. The dialog previews &#34;New location: /home/container/folder-name/file.yml&#34;.</li>
+<li><strong>Fix permissions.</strong> Right-click the file → <strong>Permissions</strong> → type <code>644</code> → <strong>Update</strong>.</li>
+</ul>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The list shows at most 250 rows. Use the filter box.</li>
+<li>The filter box appears only when the directory has more than 10 files.</li>
+<li>Folder uploads are not supported.</li>
+<li>The mass-delete dialog lists at most 15 names; the rest become &#34;and N others&#34;.</li>
+<li>Buttons and menu items are hidden when you lack the permission for them: upload, create and copy need <code>file.create</code>; rename, move, permissions and save need <code>file.update</code>; archive needs <code>file.archive</code>; delete needs <code>file.delete</code>.</li>
+<li>Delete is permanent when the trash is off. See <a href="/v1/panel/trash/">Trash</a>.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&#34;Folder uploads are not supported.&#34;</td>
+<td>You dropped a folder.</td>
+<td>Upload files one by one, or upload an archive and use <strong>Unarchive</strong>.</td>
+</tr>
+<tr>
+<td>The list reads: No file name contains &#34;…&#34;.</td>
+<td>The filter matches nothing.</td>
+<td>Clear the filter box.</td>
+</tr>
+<tr>
+<td>Some menu items are missing.</td>
+<td>You lack that permission on this server.</td>
+<td>Ask the server&#39;s owner.</td>
+</tr>
+<tr>
+<td>The delete button reads <strong>Move to Trash</strong> on one server and <strong>Delete</strong> on another.</td>
+<td>The trash setting differs per server.</td>
+<td>See <a href="/v1/panel/trash/">Trash</a>.</td>
+</tr>
+<tr>
+<td>No Files tab at all.</td>
+<td>The server type is headless — it holds no files.</td>
+<td>Nothing to manage there.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/history/">File history</a> — old versions of a file, and how to restore them.</li>
+<li><a href="/v1/panel/trash/">Trash</a> — what the trash keeps, and how to restore or empty it.</li>
+<li><a href="/v1/panel/backups/">Backups</a> — how backups work, and what <code>.pteroignore</code> excludes from them.</li>
+<li><a href="/v1/api/files/">Files in the client API</a> — the same file actions over HTTP.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

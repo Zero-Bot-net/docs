@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power and console · ZeroBot Docs</title>
+<meta name="description" content="Two endpoints in the client API that control your server from your own code: one sends a power action, the other sends a console command.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/power-and-console/">
+<link rel="alternate" type="text/markdown" href="/v1/api/power-and-console.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/" aria-current="page" class="current">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Power and console</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>Two endpoints in the client API that control your server from your own code: one sends a power action, the other sends a console command.</p>
+<pre><code>POST /api/client/servers/{server}/power
+POST /api/client/servers/{server}/command
+</code></pre>
+<p>One honest note before the details: the web panel does not use these two endpoints itself. The panel&#39;s console page sends its power actions and its console commands over a live websocket instead. These two HTTP endpoints are for scripts, bots and custom clients. For the panel&#39;s own streaming way, read <a href="/v1/api/websocket/">WebSocket</a>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use these endpoints when you want to:</p>
+<ul>
+<li>start, stop, restart or kill your server from a script;</li>
+<li>send a console command without opening the panel;</li>
+<li>build a bot or tool that manages your server over HTTP.</li>
+</ul>
+<p>You need a client API key (a <code>ptlc_</code> key). See <a href="/v1/api/overview/">Client API overview</a> for how to make one.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Both endpoints sit under <code>/api/client/servers/{server}</code>, where <code>{server}</code> is your server&#39;s UUID. To find the UUID, list your servers with the <a href="/v1/api/servers/">servers endpoint</a>.</p>
+<p>Send every call with an <code>Authorization</code> header that carries your key, like any other client API call. The rules are on the <a href="/v1/api/overview/">Client API overview</a> page.</p>
+<h3 id="post-apiclientserversserverpower">POST /api/client/servers/{server}/power</h3>
+<p>Sends one power action to your server.</p>
+<p>The body carries one field, <code>signal</code>, with one of four values: <code>start</code>, <code>stop</code>, <code>restart</code> or <code>kill</code>.</p>
+<p><strong>Example request</strong> (the key and the UUID are invented examples):</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/power&#39; \
+  -H &#39;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;signal&#34;:&#34;start&#34;}&#39;
+</code></pre>
+<p><strong>Response.</strong> TODO-VERIFY: the fact sheets behind this page do not record what this endpoint answers on success, so no response is shown. Run the call against your own server to check.</p>
+<p><strong>State rules.</strong> TODO-VERIFY: the fact sheets do not record what the panel answers when the action does not fit the server&#39;s current state — for example, what <code>stop</code> answers on a server that is already offline. The panel has a state-conflict error, <code>ServerStateConflictException</code>, and when it appears on this endpoint is not recorded either. Do not rely on any state rule here until this is verified.</p>
+<h3 id="post-apiclientserversservercommand">POST /api/client/servers/{server}/command</h3>
+<p>Sends one console command to your server.</p>
+<p>The body carries one field, <code>command</code>, holding the command you want to send.</p>
+<p><strong>Example request</strong> (the key and the UUID are invented examples):</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/command&#39; \
+  -H &#39;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;command&#34;:&#34;say hello&#34;}&#39;
+</code></pre>
+<p><strong>Response.</strong> TODO-VERIFY: the fact sheets do not record this endpoint&#39;s success answer either. Run the call against your own server to check.</p>
+<p><strong>State rules.</strong> TODO-VERIFY: the fact sheets do not record whether your server must be online for a command to be accepted, or what is answered when it is not.</p>
+<h2 id="examples">Examples</h2>
+<p>The same two calls in JavaScript, with the same invented key and UUID:</p>
+<pre><code class="language-js">const base = &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001&#34;;
+const key = &#34;ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34;;
+
+await fetch(`${base}/power`, {
+  method: &#34;POST&#34;,
+  headers: { Authorization: `Bearer ${key}`, &#34;Content-Type&#34;: &#34;application/json&#34; },
+  body: JSON.stringify({ signal: &#34;restart&#34; }),
+});
+
+await fetch(`${base}/command`, {
+  method: &#34;POST&#34;,
+  headers: { Authorization: `Bearer ${key}`, &#34;Content-Type&#34;: &#34;application/json&#34; },
+  body: JSON.stringify({ command: &#34;say hello&#34; }),
+});
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>These two endpoints are API-only: the web panel never calls them. Its console page sends the same actions over its websocket, as the <code>set state</code> and <code>send command</code> messages.</li>
+<li>The client API allows 256 requests per minute, per user, measured on the production panel. These two calls share that budget with every other client API call.</li>
+<li>Request bodies are capped at 8 MiB on general routes. Both calls here are far under it.</li>
+<li>The server&#39;s owner can always call both. A subuser needs the matching permission for the action; without it the call is refused.</li>
+<li>An application key (<code>ptla_</code>) is never accepted on a client route.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>Every error is one JSON body: <code>{&#34;errors&#34;:[{code, status, detail}]}</code>. See <a href="/v1/reference/errors/">Errors</a> for the full list.</p>
+<ul>
+<li><code>AuthenticationException</code> (401) — the <code>Authorization</code> header is missing, or the key is wrong.</li>
+<li><code>TwoFactorAuthRequiredException</code> (400) — your account has two-factor auth on, and the key does not skip it.</li>
+<li><code>AccessDeniedHttpException</code> (403) — a <code>ptla_</code> application key was used, or a subuser lacks the permission for the action.</li>
+<li><code>NotFoundHttpException</code> (404) — there is no such server on your account. A user with no relation to the server also gets 404.</li>
+<li><code>ValidationException</code> — the body failed validation. When the answer is 422, it also carries <code>meta.source_field</code> and <code>meta.rule</code>, naming the field.</li>
+<li><code>ThrottleRequestsException</code> (429) — too many calls. The detail is &#34;Too Many Attempts.&#34;.</li>
+<li><code>ServerStateConflictException</code> and <code>DaemonConnectionException</code> exist as error codes in the panel. When they appear on these two endpoints is not recorded — see the TODO-VERIFY notes above.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/websocket/">WebSocket</a> — the live connection the panel itself uses for power and commands.</li>
+<li><a href="/v1/api/overview/">Client API overview</a> — keys, auth, the response envelope and the rate limit.</li>
+<li><a href="/v1/api/servers/">Servers</a> — list your servers and find the UUID for <code>{server}</code>.</li>
+<li><a href="/v1/panel/console/">Console</a> — the panel&#39;s console page, where the same actions appear as buttons.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body and every exception string.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

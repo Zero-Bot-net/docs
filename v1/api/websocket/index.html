@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebSocket · ZeroBot Docs</title>
+<meta name="description" content="The websocket is a live, two-way connection between your program and the machine your server runs on (its node). Over it, your server&#39;s console output and resource stats arrive as they happen, and you send power actions and console commands without polling the API.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/websocket/">
+<link rel="alternate" type="text/markdown" href="/v1/api/websocket.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/" aria-current="page" class="current">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">WebSocket</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The websocket is a live, two-way connection between your program and the machine your server runs on (its <em>node</em>). Over it, your server&#39;s console output and resource stats arrive as they happen, and you send power actions and console commands without polling the API.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use the websocket when you want to:</p>
+<ul>
+<li>watch your server&#39;s console output live, as it prints;</li>
+<li>read your server&#39;s live stats (CPU, memory, network);</li>
+<li>send a power action or a console command and see its result at once;</li>
+<li>build a bot, dashboard or mobile app that behaves like the panel&#39;s own console page.</li>
+</ul>
+<p>The panel&#39;s own console page works this way too: it sends its power actions and its console commands over this socket, not through the HTTP power and command endpoints.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Connecting takes two steps. First you ask the panel for a short-lived token, then you open the socket with it.</p>
+<p>The token endpoint is a normal client API call:</p>
+<pre><code>GET /api/client/servers/{server}/websocket
+</code></pre>
+<p>Authenticate the same way as every other client API call: an <code>Authorization</code> header with your <code>ptlc_</code> client key. The rules are on the <a href="/v1/api/overview/">API overview</a> page.</p>
+<ol>
+<li>
+<p><strong>Ask for the token.</strong> Call the endpoint above. The panel answers with a token and the address of the socket, both inside <code>data</code>:</p>
+<pre><code class="language-json">{&#34;data&#34;:{&#34;token&#34;:&#34;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…&#34;,&#34;socket&#34;:&#34;wss://node.example.com/api/servers/a1b2c3d4-0000-4000-8000-000000000001/ws&#34;}}
+</code></pre>
+<p>The values are invented; yours will differ.</p>
+<p>Two things to note about this answer:</p>
+<ul>
+<li>It is the one client API answer that is <strong>not</strong> wrapped in the usual <code>object</code> and <code>attributes</code> envelope. It has only <code>data</code>.</li>
+<li><code>socket</code> is the node&#39;s address with <code>https://</code> replaced by <code>wss://</code> (or <code>http://</code> by <code>ws://</code>), followed by <code>/api/servers/&lt;server uuid&gt;/ws</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Open the socket.</strong> Connect a websocket client to the address in <code>socket</code>, then present the token on that connection to authenticate. The first message that carries the token is not recorded in the fact sheets yet — the panel&#39;s own SPA client (the dashboard&#39;s code) is the reference for it. TODO-VERIFY: the exact handshake message that presents the token.</p>
+</li>
+</ol>
+<h3 id="the-token">The token</h3>
+<p>The token is a JWT signed with HS256. It:</p>
+<ul>
+<li>names exactly one server (the <code>server_uuid</code> claim);</li>
+<li>carries your permissions for that server (the <code>permissions</code> claim), so the node knows what you may do;</li>
+<li>is signed with a key of the node your server runs on, so it only works for that node;</li>
+<li>carries an issuer (<code>iss</code>), the panel&#39;s own address;</li>
+<li>carries an identifier (<code>jti</code>), a hash of your user ID and the server&#39;s UUID;</li>
+<li>is valid for <strong>10 minutes</strong> from the moment the panel mints it.</li>
+</ul>
+<p>When a token expires, request a new one the same way and connect again.</p>
+<h3 id="the-messages">The messages</h3>
+<p>What travels on the socket, as the panel&#39;s own single-page client uses it:</p>
+<ul>
+<li>You send <strong><code>set state</code></strong> for a power action.</li>
+<li>You send <strong><code>send command</code></strong> to type into your server&#39;s console.</li>
+<li>You receive your server&#39;s console output and its live stats.</li>
+</ul>
+<p>Those two send names come from the panel&#39;s own client code. The exact fields each message carries, and the exact names and fields of the messages the node sends back, are not recorded in the fact sheets — the panel&#39;s own SPA client carries them. TODO-VERIFY: the full message catalogue (names and fields, in both directions).</p>
+<h2 id="examples">Examples</h2>
+<p><strong>Ask for a token with curl</strong></p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/websocket&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The server UUID and the key are invented; put yours in. The answer is the <code>{&#34;data&#34;:{&#34;token&#34;:…,&#34;socket&#34;:…}}</code> body from step 1 above.</p>
+<p><strong>Connect in JavaScript</strong></p>
+<pre><code class="language-js">// 1. Ask for the token.
+const res = await fetch(
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/websocket&#34;,
+  { headers: { Authorization: &#34;Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; } }
+);
+const { data } = await res.json();
+
+// 2. Open the socket at the address the panel gave you.
+const socket = new WebSocket(data.socket);
+socket.addEventListener(&#34;message&#34;, (event) =&gt; {
+  console.log(&#34;from the server:&#34;, event.data);
+});
+
+// 3. Present data.token on the socket to authenticate.
+// TODO-VERIFY: the exact first message that carries the token.
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>A token is valid for <strong>10 minutes</strong>. Mint a new one for each new connection; do not cache it for longer.</li>
+<li>The panel allows <strong>5 token requests per minute for the same server</strong>. The count is per server, not per account: five opens of one server&#39;s console inside one minute is the limit, whoever opened them. The sixth request inside that minute is refused.</li>
+<li>Every answer from this endpoint carries <code>X-RateLimit-Limit</code> and <code>X-RateLimit-Remaining</code> headers. A refused one also carries <code>Retry-After</code> (seconds to wait) and <code>X-RateLimit-Reset</code>.</li>
+<li>Your account needs the <code>websocket.connect</code> permission for the server. Subusers always receive it; it cannot be left out.</li>
+<li><code>set state</code> and <code>send command</code> are the panel&#39;s own names for the two sends. Do not assume other message names without checking the panel&#39;s SPA client. TODO-VERIFY: the exact payload fields these two sends carry.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>In the order a request meets them:</p>
+<ul>
+<li>
+<p><strong>401</strong> — your client key is missing or not valid.</p>
+</li>
+<li>
+<p><strong>404</strong> — <code>The requested resource does not exist on this server.</code> The server does not exist, or your account has no relation to it. The panel does not tell those two apart.</p>
+</li>
+<li>
+<p><strong>403</strong> — <code>You do not have permission to connect to this server&#39;s websocket.</code> Your account lacks the <code>websocket.connect</code> permission for this server.</p>
+</li>
+<li>
+<p><strong>409</strong> — the server is in a state that cannot take actions right now. The detail tells you which one:</p>
+<ul>
+<li><code>This server is currently suspended and the functionality requested is unavailable.</code></li>
+<li><code>The node of this server is currently under maintenance and the functionality requested is unavailable.</code></li>
+<li><code>This server has not yet completed its installation process, please try again later.</code></li>
+<li><code>This server is currently restoring from a backup, please try again later.</code></li>
+<li><code>This server is currently being transferred to a new machine, please try again later.</code></li>
+</ul>
+</li>
+<li>
+<p><strong>429</strong> — five token requests for this server already happened this minute. The exact body:</p>
+<pre><code class="language-json">{
+    &#34;errors&#34;: [
+        {
+            &#34;code&#34;: &#34;ThrottleRequestsException&#34;,
+            &#34;status&#34;: &#34;429&#34;,
+            &#34;detail&#34;: &#34;Too Many Attempts.&#34;
+        }
+    ]
+}
+</code></pre>
+<p>Note that <code>status</code> is a string (<code>&#34;429&#34;</code>), not a number. A client that compares it to the number <code>429</code> will never match. Wait for the seconds in the <code>Retry-After</code> header, then try again.</p>
+</li>
+</ul>
+<p><strong>I get 429 on my first request.</strong> The limit is shared by everyone connecting to the same server. Someone else — or the panel page you left open — may have used the five already. Wait for <code>Retry-After</code> and try again.</p>
+<p><strong>My token is refused on connect.</strong> Tokens live 10 minutes. If yours is older, mint a new one.</p>
+<p><strong>I can connect, but nothing arrives.</strong> Check that your account has the <code>websocket.connect</code> permission for the server, and that your server is not suspended, installing, restoring or moving: those states answer 409 at the token step, so no connection can open until the state ends.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">API overview</a> — client keys, the <code>Authorization</code> header, and the rate limit that covers every client API call.</li>
+<li><a href="/v1/api/power-and-console/">Power and console</a> — the same power and console actions as plain HTTP calls.</li>
+<li><a href="/v1/panel/console/">Console</a> — the panel page that runs on this socket.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

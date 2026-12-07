@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first server · ZeroBot Docs</title>
+<meta name="description" content="How to go from an empty account to a running server: add funds to your wallet, pick a plan, buy, open the panel, and press Start.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/get-started/first-server/">
+<link rel="alternate" type="text/markdown" href="/v1/get-started/first-server.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/" aria-current="page" class="current">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Your first server</h1>
+<p>How to go from an empty account to a running server: add funds to your wallet, pick a plan, buy, open the panel, and press Start.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>The whole purchase path in one page. You pay from a wallet, the server is created for you, and you manage it at <a href="https://panel.zero-bot.net/">panel.zero-bot.net</a>. No second account, no second password.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use this page when you have a ZeroBot account and no servers yet. If you do not have an account, start with <a href="/v1/get-started/create-account/">Create an account</a>.</p>
+<p>Want to look before you pay? We sometimes grant trials on request; <a href="https://zero-bot.net/tickets">ask support</a>. There is no self-serve trial.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>
+<p><strong><a href="https://zero-bot.net/recharge">Add funds</a>.</strong> Servers are paid from your wallet, so top it up first. Pick an amount of at least ৳10. A 2% gateway fee is added, and you see the fee and the total before you pay. You pay through the EPS gateway, with bKash, Nagad or Rocket. When you return from the payment page, the site asks the gateway whether the payment went through — it never takes the browser&#39;s word for it — and the money lands in your wallet a short time after the payment is confirmed. A manual check can add time. (TODO-VERIFY: the exact wallet top-up menu label in the billing UI.)</p>
+</li>
+<li>
+<p><strong>Pick a plan.</strong> Open the <a href="https://zero-bot.net/store">store</a> — <a href="https://zero-bot.net/pricing">pricing</a> opens the same page. Plans start from ৳100 a month. You also pick a billing cycle: a week, 15 days, a month, three months, six months, or a year. Longer cycles can carry a discount, capped at 10%.</p>
+</li>
+<li>
+<p><strong>Buy.</strong> Confirm your plan, location, server type and cycle at checkout. The total you saw is checked again when you buy: if it changed, the purchase is refused and you are not charged. The price leaves your wallet, a panel account is created for you if you do not have one, and the system picks a node with room. The server appears in your server list in the billing dashboard, and you get a &#34;server deployed&#34; email. If creation fails, the order is rolled back and your wallet is refunded. (TODO-VERIFY: exact checkout field labels and button text.)</p>
+</li>
+<li>
+<p><strong>Open the panel.</strong> Your server is managed at <a href="https://panel.zero-bot.net/">panel.zero-bot.net</a>. From your billing dashboard, use the panel button and you are signed in automatically — this is SSO, one sign-in that carries you into the panel, with no second password. The panel opens on your server list, and your new server is in it. (TODO-VERIFY: the exact button label in the billing UI.)</p>
+</li>
+<li>
+<p><strong>Start it.</strong> Open the server, go to the Console tab, and press Start. The terminal shows the server booting. See <a href="/v1/panel/console/">Console</a> for power, terminal and stats.</p>
+</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p><strong>Add funds</strong></p>
+<ol>
+<li>Sign in at <a href="https://zero-bot.net/login">zero-bot.net/login</a>.</li>
+<li>Open your <a href="https://zero-bot.net/recharge">wallet</a> and choose to top up. (TODO-VERIFY: menu label.)</li>
+<li>Enter the amount — at least ৳10.</li>
+<li>Check the 2% fee and the total shown before you pay.</li>
+<li>Pay with bKash, Nagad or Rocket through EPS.</li>
+<li>Return to the payment page. The wallet updates after the gateway confirms.</li>
+</ol>
+
+<p><strong>Buy a server</strong></p>
+<ol>
+<li>Open the <a href="https://zero-bot.net/store">store</a>. <a href="https://zero-bot.net/pricing">Pricing</a> opens the same page.</li>
+<li>Pick a plan, a location, a server type and a billing cycle.</li>
+<li>Confirm at checkout and buy.</li>
+<li>The server appears in your server list. A &#34;server deployed&#34; email arrives.</li>
+</ol>
+
+
+<p><strong>Open the panel and start the server</strong></p>
+<ol>
+<li>In the billing dashboard, use the panel button (SSO).</li>
+<li><a href="https://panel.zero-bot.net/">panel.zero-bot.net</a> opens with you signed in.</li>
+<li>Open the server and press Start on the Console tab.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<p>Costs, in one place:</p>
+<ul>
+<li>Plans: from ৳100/mo.</li>
+<li>Wallet top-up: at least ৳10.</li>
+<li>Top-up fee: 2% of the amount, shown before you pay.</li>
+<li>The store states no other fee: the 2% top-up fee is the only extra it names.</li>
+<li>Currency: BDT (৳).</li>
+<li>Duration discounts on longer cycles are capped at 10%.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>The purchase was refused because the total changed.</strong> The total is re-checked when you buy. Nothing is charged. Reload the checkout and try again.</li>
+<li><strong>The purchase was refused for not enough credit.</strong> Your wallet could not cover the total. Top up, then buy again.</li>
+<li><strong>The wallet did not update after you paid.</strong> Go back to the payment page: it asks the gateway again. A manual verification can add time.</li>
+<li><strong>The server did not appear after buying.</strong> If creation failed, the order was rolled back and your wallet refunded. Refresh your server list. If it is still missing, open a <a href="https://zero-bot.net/tickets">support ticket</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/billing/plans/">Plans</a> — the catalog, locations and cycles</li>
+<li><a href="/v1/billing/payments/">Payments</a> — the wallet, EPS and the 2% fee in detail</li>
+<li><a href="/v1/panel/console/">Console</a> — power, terminal and stats</li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a> — activation, refunds, expiry</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

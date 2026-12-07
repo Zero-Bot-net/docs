@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments · ZeroBot Docs</title>
+<meta name="description" content="How to put money into your ZeroBot wallet, what a top-up costs, and when the credit is ready to use.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/billing/payments/">
+<link rel="alternate" type="text/markdown" href="/v1/billing/payments.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/" aria-current="page" class="current">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Payments</h1>
+<p>How to put money into your ZeroBot wallet, what a top-up costs, and when the credit is ready to use.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>Your wallet is the credit in your ZeroBot account. You add money once, it lands as credit, and you pay for your servers from it. Top-ups go through the EPS payment gateway: you pay with bKash, Nagad or Rocket, in BDT. A 2% gateway fee is added to every top-up, and you see it before you pay.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You are about to buy a server and your wallet is empty. The whole path — top up, pick a plan, buy — is on <a href="/v1/get-started/first-server/">Your first server</a>.</li>
+<li>A renewal is coming up and your wallet is short. Renewals are covered on <a href="/v1/billing/invoices/">Invoices and renewals</a>.</li>
+<li>You want to check what you have paid. Your payment history is also on <a href="/v1/billing/invoices/">Invoices and renewals</a>.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li><strong>Open the wallet.</strong> In the <a href="https://zero-bot.net/">billing dashboard</a>, open your <a href="https://zero-bot.net/recharge">wallet</a> and choose to top up. (TODO-VERIFY: the exact wallet and top-up menu labels in the billing UI.)</li>
+<li><strong>Enter the amount.</strong> At least ৳10. Top-ups are in BDT (৳) only.</li>
+<li><strong>Check the fee.</strong> A 2% gateway fee is added. The fee and the total are shown before you pay.</li>
+<li><strong>Pay.</strong> You are redirected to the payment page. Pay with bKash, Nagad or Rocket through the EPS gateway. The methods you see are the ones enabled for your account.</li>
+<li><strong>Come back.</strong> When you return from the payment page, the site does not take the browser&#39;s word for it: it asks the gateway directly whether the payment went through. The gateway also tells the site on its own when a payment lands, and that settles it too.</li>
+<li><strong>Wait for the credit.</strong> The credit does not land the moment you pay. It lands after the payment is confirmed — automatically, usually within a short time. A manual verification can add time.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p><strong>Add funds</strong></p>
+<ol>
+<li>Sign in at <a href="https://zero-bot.net/login">zero-bot.net/login</a>.</li>
+<li>Open your <a href="https://zero-bot.net/recharge">wallet</a> and choose to top up. (TODO-VERIFY: menu label.)</li>
+<li>Enter the amount — at least ৳10.</li>
+<li>Check the 2% fee and the total shown before you pay.</li>
+<li>Pay with bKash, Nagad or Rocket through EPS.</li>
+<li>Return to the site. Your wallet is credited after the gateway confirms the payment.</li>
+</ol>
+
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Minimum top-up: ৳10.</li>
+<li>Top-up fee: 2% of the amount, added to the top-up and shown before you pay.</li>
+<li>Currency: BDT (৳). Top-ups are in BDT only.</li>
+<li>Payment methods: bKash, Nagad and Rocket, through the EPS gateway. What you see is what is enabled for your account.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>The wallet did not update after I paid.</strong> The credit lands after the payment is confirmed, usually within a short time. Go back to the payment page on the site: it asks the gateway again. A manual verification can add time. If the money is still missing after that, <a href="https://zero-bot.net/tickets">contact support</a>.</li>
+<li><strong>My top-up was refused.</strong> The minimum is ৳10. Enter ৳10 or more and try again.</li>
+<li><strong>My usual payment method is not shown.</strong> The methods you see are the ones enabled for your account. Use another one, and check again later.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/get-started/first-server/">Your first server</a> — top up, pick a plan, buy, start</li>
+<li><a href="/v1/billing/plans/">Plans</a> — the catalog, locations and billing cycles</li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a> — your payment history, invoices and renewals</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

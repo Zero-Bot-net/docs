@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash · ZeroBot Docs</title>
+<meta name="description" content="The trash API manages the deleted files of one server. It has six endpoints: a status call, a list call, a contents call, a restore call, a delete call and an empty call. All six live under /api/client/servers/{server}.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/trash/">
+<link rel="alternate" type="text/markdown" href="/v1/api/trash.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/" aria-current="page" class="current">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Trash</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The trash API manages the deleted files of one server. It has six endpoints: a status call, a list call, a contents call, a restore call, a delete call and an empty call. All six live under <code>/api/client/servers/{server}</code>.</p>
+<p>The trash holds what was deleted or overwritten in the file manager or over SFTP. SFTP is a way to copy files to your server outside the panel. The panel&#39;s Trash page describes it like this:</p>
+<blockquote>
+<p>&#34;What was deleted or overwritten in the file manager or over SFTP, kept on the server for a while. The file manager does not show it, so it cannot be deleted by accident.&#34;</p>
+</blockquote>
+<p>To do the same things by clicking, use the <a href="/v1/panel/trash/">Trash page in the panel</a>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use these endpoints when you manage your server from a script or an app and want to:</p>
+<ul>
+<li>check whether the trash is on, and how full it is;</li>
+<li>bring back a file that was deleted or overwritten by mistake;</li>
+<li>delete one trash entry, or empty the whole trash.</li>
+</ul>
+<p>You need a client API key (a <code>ptlc_</code> key) and the server&#39;s id. See <a href="/v1/api/overview/">Client API overview</a> for keys, the base URL and the rate limit.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Every call in this page uses the same base path:</p>
+<pre><code>https://panel.zero-bot.net/api/client/servers/{server}
+</code></pre>
+<p>Replace <code>{server}</code> with your server&#39;s id. Put your key in the Authorization header. The key below is invented:</p>
+<pre><code>Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk
+</code></pre>
+<p>Every response uses the standard client API envelope. Errors use the standard error body. Both are explained in <a href="/v1/api/overview/">Client API overview</a>.</p>
+<p><strong>TODO-VERIFY — bodies and fields.</strong> Verified on this page: the six routes, their methods, what each one does, and how the trash itself behaves. Not yet verified: the query parameters of <code>GET /trash/contents</code>; the body of <code>POST /trash/restore</code> (how it picks all, folder, single or copy); the body of <code>POST /trash/delete</code>; whether <code>POST /trash/empty</code> takes a body; and the response fields of all six calls. No field names are shown below for that reason.</p>
+<h3 id="get-trash--status">GET /trash — status</h3>
+<p>Tells you whether the trash is turned on for the server, and how full it is. The panel&#39;s Trash page shows the same answer as a usage bar: the amount in use against the cap.</p>
+<p>When the trash is off, the panel says &#34;The trash is not turned on for this server.&#34; and &#34;Deleted files are gone at once.&#34;</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/trash&#34;
+</code></pre>
+<p>Response: the standard envelope. The exact fields are not documented yet — see the note above. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="get-trashlist--the-entries">GET /trash/list — the entries</h3>
+<p>Lists the entries in the trash. Each entry carries one reason, in the panel&#39;s words: <strong>Deleted</strong>, <strong>Before it was overwritten</strong>, <strong>Before a backup restore</strong>, <strong>Before a reinstall</strong>, or <strong>Kept</strong>.</p>
+<p>Only files deleted or overwritten by hand land here — in the file manager or over SFTP. A change the server itself makes is not in the trash. Those changes are in <a href="/v1/api/file-history/">file history</a>.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/trash/list&#34;
+</code></pre>
+<p>Response: a list in the standard envelope. The entry fields are not documented yet — see the note above. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="get-trashcontents--inside-one-entry">GET /trash/contents — inside one entry</h3>
+<p>Shows the files inside one entry. In the panel, an entry opens into a small browser: <strong>Up</strong> goes one level up, and every file has <strong>View</strong>, <strong>Copy</strong>, <strong>Restore</strong> and <strong>Delete</strong>.</p>
+<p>The query parameters that pick the entry — and the folder inside it — are not documented yet. See the note above.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/trash/contents&#34;
+</code></pre>
+<p>Response: not documented yet. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="post-trashrestore--bring-files-back">POST /trash/restore — bring files back</h3>
+<p>Brings files back from the trash. The panel offers four shapes:</p>
+<ul>
+<li><strong>Restore all</strong> — everything in an entry.</li>
+<li><strong>Restore folder</strong> — one folder inside an entry.</li>
+<li><strong>As copies</strong> — the files come back as copies.</li>
+<li><strong>Restore</strong> — one file.</li>
+</ul>
+<p>The body fields that pick between the four are not documented yet. See the note above. No example body is shown for that reason.</p>
+<pre><code class="language-bash">curl -sS -X POST \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/trash/restore&#34;
+</code></pre>
+<p>Response: not documented yet. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="post-trashdelete--delete-one-entry">POST /trash/delete — delete one entry</h3>
+<p>Deletes one trash entry, for good. In the panel this is the <strong>Delete entry</strong> button. The body fields that pick the entry are not documented yet. See the note above.</p>
+<pre><code class="language-bash">curl -sS -X POST \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/trash/delete&#34;
+</code></pre>
+<p>Response: not documented yet. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="post-trashempty--empty-everything">POST /trash/empty — empty everything</h3>
+<p>Deletes everything in the trash, for good. The panel asks before doing this:</p>
+<blockquote>
+<p>&#34;Everything in the trash is deleted for good. This cannot be undone.&#34;</p>
+</blockquote>
+<p>The API call does the same in one step. It does not ask. Whether it takes a body is not documented yet. See the note above.</p>
+<pre><code class="language-bash">curl -sS -X POST \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/trash/empty&#34;
+</code></pre>
+<p>Response: not documented yet. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="bring-a-deleted-file-back-step-by-step">Bring a deleted file back, step by step</h3>
+<ol>
+<li>Call <code>GET /trash</code>. If the trash is off, there is nothing to restore — deletes were permanent.</li>
+<li>Call <code>GET /trash/list</code>. Pick the entry by its reason. For a file you deleted, the reason is <strong>Deleted</strong>.</li>
+<li>Call <code>GET /trash/contents</code> and find the file inside the entry.</li>
+<li>Call <code>POST /trash/restore</code>. In the panel, the same action is the per-file <strong>Restore</strong> button.</li>
+</ol>
+<h3 id="the-status-and-the-list-in-javascript">The status and the list in JavaScript</h3>
+<pre><code class="language-js">const base =
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001&#34;;
+const key = &#34;ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34;;
+
+for (const path of [&#34;/trash&#34;, &#34;/trash/list&#34;]) {
+  const res = await fetch(base + path, {
+    headers: { Authorization: &#34;Bearer &#34; + key },
+  });
+  console.log(path, res.status);
+  console.log(await res.text());
+}
+</code></pre>
+<p>Both values are invented. The script prints the raw JSON, because the field names are not documented yet.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Entries are kept for a number of days. The panel shows the number: &#34;Kept for {keepDays} day(s).&#34;</li>
+<li>The trash counts towards the server&#39;s disk. It takes at most half of it.</li>
+<li>When the server&#39;s own files need the room, the trash gives way. The oldest entries go first.</li>
+<li>Emptying the trash deletes everything for good. It cannot be undone.</li>
+<li>With the trash off, a delete is permanent.</li>
+<li>The client API allows 256 requests per minute per user. See <a href="/v1/api/overview/">Client API overview</a>.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>The status says the trash is off.</strong> Deletes are permanent then. The panel&#39;s words: &#34;Deleted files are gone at once.&#34; There is nothing to list or restore.</li>
+<li><strong>The trash is off, but entries are still in it.</strong> The panel keeps its Trash tab while the trash is off but not empty. Old entries can still be there. Restore or delete them as usual.</li>
+<li><strong>An entry is gone before its days were up.</strong> The trash gives way when the server&#39;s own files need the room. The panel says: &#34;the oldest goes first.&#34;</li>
+<li><strong>You look for a change the server itself made.</strong> It is not in the trash. The panel says: &#34;Changes the server makes itself are in History, not here.&#34; Use <a href="/v1/api/file-history/">file history</a>.</li>
+<li><strong>Any other error.</strong> Errors use the standard client API body: <code>{&#34;errors&#34;: [{code, status, detail}]}</code>. Read it in <a href="/v1/api/overview/">Client API overview</a> or <a href="/v1/reference/errors/">Errors</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/trash/">Trash in the panel</a> — the same feature by clicking.</li>
+<li><a href="/v1/api/overview/">Client API overview</a> — keys, the base URL, the envelope, the rate limit, the error body.</li>
+<li><a href="/v1/api/files/">Files API</a> — what you delete or overwrite there is what lands in the trash.</li>
+<li><a href="/v1/api/file-history/">File history API</a> — where the server&#39;s own changes are kept.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body in detail.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

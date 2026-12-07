@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · ZeroBot Docs</title>
+<meta name="description" content="The Settings tab holds the small, server-level things: the server&#39;s name and description, the SFTP connection details, a debug information block, and the reinstall button.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/settings/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/settings.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/" aria-current="page" class="current">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Settings</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The <strong>Settings</strong> tab holds the small, server-level things: the server&#39;s name and description, the SFTP connection details, a debug information block, and the reinstall button.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want a clearer name or a short description for your server, so you can tell it apart in the dashboard.</li>
+<li>Your server&#39;s first install went wrong, and you want to run the install script again.</li>
+<li>You want to move many files in or out of the server with an SFTP app on your computer. (On this platform SFTP may not connect — read the caveat under Errors and troubleshooting.)</li>
+<li>You are writing to support and need to quote which node your server runs on, and its Server ID.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Open your server in the panel, then open the <strong>Settings</strong> tab. The page has two columns. On the left: the <strong>SFTP Details</strong> box and the <strong>Debug Information</strong> box. On the right: the <strong>Change Server Details</strong> box and the <strong>Reinstall Server</strong> box.</p>
+<p>Which boxes you see depends on what your account may do on this server. The SFTP box needs the SFTP permission, the rename box needs the rename permission, and the reinstall box needs the reinstall permission. The <strong>Debug Information</strong> box always shows.</p>
+<h3 id="renaming-the-server">Renaming the server</h3>
+<ol>
+<li>Find the <strong>Change Server Details</strong> box.</li>
+<li>Type the name into <strong>Server Name</strong>. The name is required — it cannot be empty.</li>
+<li>Type a description into <strong>Server Description</strong>. The description is optional.</li>
+<li>Press <strong>Save</strong>.</li>
+</ol>
+<p>When the save works, the name in the page header changes right away. There is no success message. If the save fails, a red error message appears on the page.</p>
+<h3 id="reinstalling-the-server">Reinstalling the server</h3>
+<p>Reinstalling stops your server and runs the installation script again — the same script that first set the server up. In plain words: the files on the server are handed back to that script, and it may delete or change them. Back up anything you want to keep first. The box says it in its own words:</p>
+<blockquote>
+<p>Reinstalling your server will stop it, and then re-run the installation script that initially set it up. Some files may be deleted or modified during this process, please back up your data before continuing.</p>
+</blockquote>
+<ol>
+<li>Press the red <strong>Reinstall Server</strong> button.</li>
+<li>A dialog opens, titled &#34;Confirm server reinstallation&#34;. It asks: &#34;Your server will be stopped and some files may be deleted or modified during this process, are you sure you wish to continue?&#34;</li>
+<li>Press <strong>Yes, reinstall server</strong>. That exact button starts the reinstall. Nothing happens before you press it.</li>
+<li>The page confirms: &#34;Your server has begun the reinstallation process.&#34;</li>
+</ol>
+<p>When reinstall is the right move:</p>
+<ul>
+<li>The first install broke and the server never came up cleanly. Reinstall runs the install script again from the start.</li>
+<li>A startup variable had a wrong value when the server was installed, so the files the install built are wrong too.</li>
+</ul>
+<p>If you only want to change how your server starts — the startup command, the Docker image, a variable — you do not need a reinstall. Edit the <strong>Startup</strong> tab instead: <a href="/v1/panel/startup/">/v1/panel/startup/</a>.</p>
+<h3 id="sftp-details">SFTP details</h3>
+<p>The <strong>SFTP Details</strong> box shows what an SFTP app on your computer needs to reach your server&#39;s files:</p>
+<ul>
+<li><strong>Server Address</strong> — the address in the form <code>sftp://{ip}:{port}</code>.</li>
+<li><strong>Username</strong> — your panel username with the server id after it: <code>{username}.{server id}</code>.</li>
+<li>The password — the box notes: &#34;Your SFTP password is the same as the password you use to access this panel.&#34;</li>
+</ul>
+<p>Both the address and the username copy when you click them.</p>
+<p>To connect, put those three things into your SFTP app: the address as the host, the username as the user, and your panel password as the password. Or use the <strong>Command</strong> line the box gives:</p>
+<pre><code>sftp -P {port} {username}.{id}@{ip}
+</code></pre>
+<p>With invented values filled in, that command looks like <code>sftp -P 2022 ash.a1b2c3d4-0000-4000-8000-000000000001@10.0.0.1</code>.</p>
+<p>The <strong>Launch SFTP</strong> button opens the address as a link (<code>sftp://…</code>). It only works if an app that handles <code>sftp://</code> links — FileZilla or WinSCP — is installed on your computer. The box&#39;s own help text says: &#34;Launch SFTP opens FileZilla or WinSCP if one is installed. If nothing opens, run this command in a terminal, or enter the address, port, username and password above in your SFTP app.&#34;</p>
+<p>Before you rely on SFTP, read the caveat under Errors and troubleshooting. On this platform the connection may not work at all.</p>
+<h3 id="debug-information">Debug information</h3>
+<p>The <strong>Debug Information</strong> box always shows. It holds two facts about your server:</p>
+<ul>
+<li><strong>Node</strong> — the name of the node, the machine your server runs on.</li>
+<li><strong>Server ID</strong> — the server&#39;s id, a UUID.</li>
+</ul>
+<p>Both copy when you click them. This is the box to quote when you write to <a href="https://zero-bot.net/tickets">support</a> about this server: click each field, paste both into your message, and support knows exactly which machine and which server you mean.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="rename-a-server-and-give-it-a-description">Rename a server and give it a description</h3>
+<ol>
+<li>Open your server, then the <strong>Settings</strong> tab.</li>
+<li>In <strong>Change Server Details</strong>, type the name — for example <code>My Discord bot</code>.</li>
+<li>Type a short description — for example <code>Main bot, renewal on the 1st</code>.</li>
+<li>Press <strong>Save</strong>. The header at the top of the page now shows the new name.</li>
+</ol>
+
+<h3 id="reinstall-a-broken-install">Reinstall a broken install</h3>
+<ol>
+<li>Back up what you want to keep first (see Backups).</li>
+<li>Open <strong>Settings</strong> and press the red <strong>Reinstall Server</strong> button.</li>
+<li>In the dialog, press <strong>Yes, reinstall server</strong>.</li>
+<li>The page says: &#34;Your server has begun the reinstallation process.&#34;</li>
+</ol>
+
+
+<h3 id="find-your-sftp-details">Find your SFTP details</h3>
+<ol>
+<li>Open <strong>Settings</strong>.</li>
+<li>In <strong>SFTP Details</strong>, click <strong>Server Address</strong> to copy it.</li>
+<li>Click <strong>Username</strong> to copy it.</li>
+<li>In your SFTP app, enter the address as the host, the username, and your panel password.</li>
+</ol>
+
+<h3 id="quote-your-server-to-support">Quote your server to support</h3>
+<ol>
+<li>Open <strong>Settings</strong>.</li>
+<li>In <strong>Debug Information</strong>, click <strong>Node</strong> to copy the node name.</li>
+<li>Click <strong>Server ID</strong> to copy the server id.</li>
+<li>Paste both into your message.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The server name is required — at least 1 character. The description is optional.</li>
+<li>Reinstalling can delete or change files on the server. There is no undo, so back up first.</li>
+<li>A reinstall stops the server while it runs.</li>
+<li>Nothing else lives on this tab. There is no SFTP key management, no Docker image picker (that is on the <strong>Startup</strong> tab), and no subuser management.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<h3 id="pressing-launch-sftp-does-nothing">Pressing Launch SFTP does nothing</h3>
+<p>No app that handles <code>sftp://</code> links is installed on your computer. Run the command line from the box in a terminal instead, or enter the address, port, username and password by hand in your SFTP app.</p>
+<h3 id="sftp-will-not-connect">SFTP will not connect</h3>
+<p>This is the important caveat on this platform. The panel shows SFTP details for your server as if SFTP were ready to use. It may not be.</p>
+<p>A platform audit found SFTP unreachable through the current hostnames: every node sits behind the Cloudflare proxy, the proxy does not pass the SFTP port (2022), and the port it does pass (2053) speaks HTTPS, not SSH. So your SFTP app may accept the address and then fail to connect. The audit&#39;s honest answer: use the panel&#39;s file manager for files up to <strong>100 MB</strong> (the proxy&#39;s upload cap), and use Pull for anything bigger — see <a href="/v1/panel/files/">/v1/panel/files/</a>.</p>
+<p>TODO-VERIFY: whether the SFTP address shown in the panel connects for your server. The two sources for this page disagree here — the panel&#39;s own interface presents SFTP as a working feature, while the platform audit says the SFTP port is unreachable through the proxy. No live connection test was run for this page. Until one is, treat SFTP as not available and use the file manager.</p>
+<h3 id="a-rename-save-fails">A rename save fails</h3>
+<p>If the panel refuses the rename, a red error message appears on the page. Check that the name is not empty — the form does not accept an empty name — and try again.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/startup/">/v1/panel/startup/</a> — the startup command, the Docker image and the startup variables. Change these instead of reinstalling when only the start is wrong.</li>
+<li><a href="/v1/panel/files/">/v1/panel/files/</a> — the file manager. Move files in and out through the panel instead of SFTP.</li>
+<li><a href="/v1/panel/backups/">/v1/panel/backups/</a> — make a backup before you reinstall.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

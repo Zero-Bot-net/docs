@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices and renewals · ZeroBot Docs</title>
+<meta name="description" content="How to read a charge on your wallet, cancel a pending one, renew a server before its term ends, and what happens when a server is not renewed.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/billing/invoices/">
+<link rel="alternate" type="text/markdown" href="/v1/billing/invoices.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/" aria-current="page" class="current">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Invoices and renewals</h1>
+<p>How to read a charge on your wallet, cancel a pending one, renew a server before its term ends, and what happens when a server is not renewed.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>An invoice is a record of a wallet charge. Every invoice is in Bangladeshi taka (৳). You can read each one, and you can cancel one while it is still PENDING. This page also covers renewals: paying from the same wallet for another cycle of your server.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want to check what was charged to your wallet.</li>
+<li>You started a top-up and no longer want it while it is still pending.</li>
+<li>Your server&#39;s paid term is ending and you want to keep the server.</li>
+<li>You no longer want a server and want to know what happens at the end of the term.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>
+<p><strong>Read your invoices.</strong> Your billing history lists your invoices. Open one to see its details. Amounts are in ৳ (BDT). (TODO-VERIFY: the exact menu label for the invoice list in the billing UI.)</p>
+</li>
+<li>
+<p><strong>Cancel a pending invoice.</strong> You can cancel an invoice only while it is PENDING. Open the invoice and choose cancel. (TODO-VERIFY: the exact cancel control label on the invoice page.)</p>
+</li>
+<li>
+<p><strong>Renew a server.</strong> Renewing pays from your wallet for another cycle of the server. You pick the cycle length from the same choices as at purchase: a week, 15 days, a month, three months, six months, or a year. Trials are never offered a renewal — see <a href="/v1/billing/trial/">Trials</a>. If the node your server runs on is retiring, renewal is refused; open a <a href="https://zero-bot.net/tickets">support ticket</a> to ask about your options. (TODO-VERIFY: the exact renew control in the billing UI.)</p>
+</li>
+<li>
+<p><strong>Turn auto-renew on or off.</strong> Auto-renew is a per-server toggle. When it is on, the panel pays the next cycle from your wallet automatically when the term ends. When it is off, nothing is charged automatically. (TODO-VERIFY: the exact toggle label, and what happens when the wallet cannot cover an automatic renewal.)</p>
+</li>
+</ol>
+<h2 id="when-a-server-expires">When a server expires</h2>
+<p>The public FAQ says it in one line:</p>
+<blockquote>
+<p>&#34;Expired services may be suspended or removed if not renewed within the required time.&#34;</p>
+</blockquote>
+<p>In plain words: a server you do not renew is not kept for you. It may be suspended (the service stops), and it may then be removed. If you plan to let a server expire, take a copy of your files first — see <a href="/v1/panel/backups/">Backups</a>. (TODO-VERIFY: no published number for &#34;the required time&#34;; how long an expired server is kept is not in the sources.)</p>
+<h2 id="examples">Examples</h2>
+<p><strong>Read an invoice</strong></p>
+<ol>
+<li>Sign in at <a href="https://zero-bot.net/login">zero-bot.net/login</a>.</li>
+<li>Open your <a href="https://zero-bot.net/billing/invoices">invoices page</a>.</li>
+<li>Open the invoice you want to check.</li>
+</ol>
+
+<p><strong>Cancel a pending invoice</strong></p>
+<ol>
+<li>Open the PENDING invoice you want to stop.</li>
+<li>Choose cancel.</li>
+</ol>
+
+<p><strong>Renew a server</strong></p>
+<ol>
+<li>Open the server in your billing dashboard.</li>
+<li>Choose renew.</li>
+<li>Pick a cycle length — the same choices as at purchase.</li>
+<li>Confirm. The cycle is paid from your wallet.</li>
+</ol>
+
+<p><strong>Turn auto-renew on</strong></p>
+<ol>
+<li>Open the server in your billing dashboard.</li>
+<li>Turn on auto-renew.</li>
+<li>When the term ends, the panel pays the next cycle from your wallet automatically.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Currency: every invoice is in BDT (৳).</li>
+<li>Cancel: PENDING invoices only.</li>
+<li>Renewal cycles: a week, 15 days, a month, three months, six months, a year — the same ladder as at purchase.</li>
+<li>Trials are never offered a renewal.</li>
+<li>Renewal is refused while the node is retiring.</li>
+<li>Servers managed by a reseller are renewed at list price, with no coupon. See <a href="/v1/billing/reseller/">Resellers</a>.</li>
+</ul>
+<h3 id="refunds">Refunds</h3>
+<p>The refund policy, in the public FAQ&#39;s exact words:</p>
+<blockquote>
+<p>&#34;Payments for digital services are generally non-refundable unless specifically approved under certain service conditions.&#34;</p>
+</blockquote>
+<p>There is no self-serve refund request in the billing app. If you believe your case qualifies, contact support through Telegram or a <a href="https://zero-bot.net/tickets">support ticket</a>.</p>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>Cancel was not offered for an invoice.</strong> Cancel works only on PENDING invoices. An invoice that is not pending has nothing left to cancel.</li>
+<li><strong>Renewal was refused.</strong> Two reasons are verified: the node is retiring, or the server is a trial. For a retiring node, open a <a href="https://zero-bot.net/tickets">support ticket</a> to ask about your options. A trial is never renewed — see <a href="/v1/billing/trial/">Trials</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/billing/payments/">Payments</a> — the wallet, top-ups and the 2% fee</li>
+<li><a href="/v1/billing/plans/">Plans</a> — plans, locations and cycle prices</li>
+<li><a href="/v1/get-started/first-server/">Your first server</a> — the purchase path that renewals mirror</li>
+<li><a href="/v1/billing/trial/">Trials</a> — trials are never renewed; how a trial is kept instead</li>
+<li><a href="/v1/billing/reseller/">Resellers</a> — renewals for reseller-managed servers</li>
+<li><a href="/v1/reference/faq/">FAQ</a> — the full FAQ, including refunds and expiry</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

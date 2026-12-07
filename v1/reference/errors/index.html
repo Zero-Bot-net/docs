@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors · ZeroBot Docs</title>
+<meta name="description" content="How the panel says no. Every API in these docs shares one error shape, so youlearn it once.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/reference/errors/">
+<link rel="alternate" type="text/markdown" href="/v1/reference/errors.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/" aria-current="page" class="current">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Errors</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>How the panel says no. Every API in these docs shares one error shape, so you
+learn it once.</p>
+<h2 id="the-error-body">The error body</h2>
+<pre><code class="language-json">{
+  &#34;errors&#34;: [
+    {
+      &#34;code&#34;: &#34;ValidationException&#34;,
+      &#34;status&#34;: &#34;422&#34;,
+      &#34;detail&#34;: &#34;The given data was invalid.&#34;,
+      &#34;meta&#34;: { &#34;source_field&#34;: &#34;text&#34;, &#34;rule&#34;: &#34;max:8000&#34; }
+    }
+  ]
+}
+</code></pre>
+<p>The <code>meta.source_field</code> and <code>meta.rule</code> appear on 422s to name the field and
+the rule that failed.</p>
+<h2 id="the-standard-codes">The standard codes</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Code string</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td><code>TwoFactorAuthRequiredException</code></td>
+<td>Two-factor authentication is required on your account and this route insists on it.</td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>ValidationException</code></td>
+<td>A validation rule failed; see <code>meta.source_field</code>.</td>
+</tr>
+<tr>
+<td>401</td>
+<td><code>AuthenticationException</code></td>
+<td>No key, or a bad key.</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>AccessDeniedHttpException</code></td>
+<td>You can see the server but lack the permission.</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>NotFoundHttpException</code></td>
+<td>The resource does not exist — or is not visible to your account.</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>ConflictHttpException</code> / <code>ServerStateConflictException</code></td>
+<td>The action conflicts with the server&#39;s current state.</td>
+</tr>
+<tr>
+<td>419</td>
+<td><code>AuthenticationException</code></td>
+<td>The session expired (web sessions).</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>ValidationException</code></td>
+<td>Same as 400&#39;s; 422 is the validation-specific status.</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>ThrottleRequestsException</code></td>
+<td>Too many requests. Detail: &#34;Too Many Attempts.&#34;</td>
+</tr>
+<tr>
+<td>500</td>
+<td><code>Exception</code></td>
+<td>Something broke on the panel&#39;s side.</td>
+</tr>
+<tr>
+<td>502</td>
+<td><code>DaemonConnectionException</code></td>
+<td>The panel could not reach the server&#39;s node.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="special-cases-worth-knowing">Special cases worth knowing</h2>
+<p><strong>403 vs 404.</strong> A server you have no relation to answers <strong>404</strong> — as far as
+your key can tell, it does not exist. A <strong>403</strong> means the panel knows you can
+see the server but the permission check failed. Same rule everywhere in this
+API.</p>
+<p><strong>Two 429s.</strong> The shared rate limit answers
+<code>{&#34;errors&#34;:[{&#34;code&#34;:&#34;ThrottleRequestsException&#34;,&#34;status&#34;:&#34;429&#34;,&#34;detail&#34;:&#34;Too Many Attempts.&#34;}]}</code>.
+The Assistant&#39;s queue answers a different body:
+<code>{&#34;error&#34;:&#34;queue full&#34;}</code> — see
+<a href="/v1/api/agent-relay/">the agent relay</a>.</p>
+<p><strong>The headless 403.</strong> On a headless server, file-ish routes answer 403 with
+the code <code>headless</code> and the detail &#34;Files are not available on this server.&#34;</p>
+<p><strong>The product-server 403.</strong> Changing a hosted-product server&#39;s reinstall or
+Docker image answers 403 with the code <code>product_server</code> and the detail &#34;This
+server runs a hosted product; that setting is managed for it.&#34;</p>
+<p><strong>The agent-offline 409.</strong> The Assistant&#39;s approve, when the agent has not
+polled within its 24-hour session window, answers
+<code>{&#34;error&#34;:&#34;agent offline&#34;}</code>.</p>
+<h2 id="reading-a-422-fast">Reading a 422 fast</h2>
+<p>Look at <code>errors[0].meta.source_field</code> first — it names the exact body field,
+and <code>rule</code> tells you which rule broke (<code>required</code>, <code>max:8000</code>, <code>in:...</code>).
+Fix that field and retry.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a> — the numbers behind the throttles</li>
+<li><a href="/v1/api/overview/">The API overview</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resellers · ZeroBot Docs</title>
+<meta name="description" content="The reseller program: run a hosting shop under your own brand on ZeroBot&#39;s machines. Who can join, what you manage, and how to call the reseller API.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/billing/reseller/">
+<link rel="alternate" type="text/markdown" href="/v1/billing/reseller.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/" aria-current="page" class="current">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Resellers</h1>
+<p>The reseller program: run a hosting shop under your own brand on ZeroBot&#39;s machines. Who can join, what you manage, and how to call the reseller API.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>The reseller program lets you sell hosting under your own brand. Your domain, your brand, your customers — we run the machines. Your customers see your name, not ours. You manage everything from your own dashboard, or through an API.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want to sell hosting without buying or running servers yourself.</li>
+<li>You want your customers to see your brand and your domain, not ours.</li>
+<li>You want to manage your customers and their servers from one place, by hand or by API.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li><strong>Get invited.</strong> The program is by invitation only. There is no signup page. Open a <a href="https://zero-bot.net/tickets">support ticket</a> and ask; the team decides. Once you are in, your dashboard is at <a href="https://zero-bot.net/reseller">zero-bot.net/reseller</a>.</li>
+<li><strong>Set your brand.</strong> In your dashboard, set the brand your customers see. Whoever opens your domain sees your brand, not ours.</li>
+<li><strong>Set your panel domain.</strong> You set the domain your panel runs on, you verify it, and you can remove it again.</li>
+<li><strong>Bring in customers.</strong> Your shop has no open signup. Customers do not register themselves — you add them or invite them. You can also sign a customer straight into the panel.</li>
+<li><strong>Manage their servers.</strong> Create a server, renew it, turn auto-renew on or off, delete it, and open its panel access.</li>
+<li><strong>See what you sell.</strong> The catalog you sell from: plans, nests and eggs (the kinds of server you can offer), and the nodes (locations) they run on.</li>
+<li><strong>Make API keys.</strong> Create reseller API keys in your dashboard for anything you want to automate. They start with <code>zbr_</code>.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p><strong>Create an API key</strong></p>
+<ol>
+<li>Sign in to your reseller dashboard.</li>
+<li>Open the API keys page. (TODO-VERIFY: the exact menu labels of the reseller dashboard pages.)</li>
+<li>Create a key. It starts with <code>zbr_</code>.</li>
+<li>Copy it and keep it secret. Keys are managed from the dashboard only.</li>
+</ol>
+
+<p><strong>Call the reseller API</strong></p>
+<p>Every call carries your key in the <code>Authorization</code> header:</p>
+<pre><code class="language-sh"># Replace &lt;endpoint&gt; with a path from the OpenAPI reference below.
+curl -H &#34;Authorization: Bearer zbr_00000000000000000000000000000000&#34; \
+  https://zero-bot.net/api/reseller/&lt;endpoint&gt;
+</code></pre>
+<p>The API lives at <code>https://zero-bot.net/api/reseller</code>. For the exact endpoints, use the machine-readable reference: an OpenAPI 3.1 document — a file that describes every endpoint in a form tools can read — at <code>GET /api/reseller-docs/openapi.json</code>. It is reachable by resellers. (TODO-VERIFY: whether that document endpoint accepts the Bearer key or only a signed-in dashboard session.)</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The program is by invitation only. The team decides who joins.</li>
+<li>Your shop has no open signup. Your customers do not register themselves; you add or invite them.</li>
+<li>On renewals you pay the list price; coupons do not apply.</li>
+<li>Reseller API keys start with <code>zbr_</code> and are managed from the dashboard only.</li>
+<li>The OpenAPI reference is for resellers only.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>I cannot find the reseller signup page.</strong> There isn&#39;t one. The program is by invitation only — open a <a href="https://zero-bot.net/tickets">support ticket</a> and ask, and the team decides.</li>
+<li><strong>My customers cannot register on my shop.</strong> That is expected. Your shop has no open signup. Add or invite them from your dashboard instead.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a> — the catalog: plans, locations and billing cycles</li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a> — how renewals work</li>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a> — the big picture</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

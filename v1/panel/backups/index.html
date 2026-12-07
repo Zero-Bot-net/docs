@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups · ZeroBot Docs</title>
+<meta name="description" content="A backup is a saved copy of your server&#39;s files. The Backups tab lists every backup of your server. From there you make new ones, download them, put one back, or delete them.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/backups/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/backups.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/" aria-current="page" class="current">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Backups</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A backup is a saved copy of your server&#39;s files. The Backups tab lists every backup of your server. From there you make new ones, download them, put one back, or delete them.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>Make a backup before you change or delete files. The panel says the same: &#34;No successful backup yet. Create one before you change or delete files.&#34;</li>
+<li>If your server uses automatic mode, the panel makes backups for you. You use this tab to check on them, download them, lock them, or put one back.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="the-two-modes">The two modes</h3>
+<p>Your server is set to one of two modes by the panel or by support. There is no switch on this page.</p>
+<ul>
+<li><strong>Manual mode.</strong> You make each backup yourself.</li>
+<li><strong>Automatic mode.</strong> The panel makes backups for you on a schedule. The create row is hidden, so you cannot make one by hand.</li>
+</ul>
+<p>The top of the page tells you when your last good backup was made: &#34;Last successful backup: {relative time}.&#34; Before the first one, manual mode shows &#34;No successful backup yet. Create one before you change or delete files.&#34; and automatic mode shows &#34;No successful backup yet. The first one is made automatically.&#34; The line is not shown when the backup limit is 0.</p>
+<p>The page can also show a <strong>Telegram backups</strong> box when the panel reports it is available for your server. That box has its own page: <a href="/v1/panel/telegram-backups/">Telegram backups</a>.</p>
+<h3 id="reading-a-backup-row">Reading a backup row</h3>
+<p>Each row shows:</p>
+<ul>
+<li>a yellow lock icon when the backup is locked, an archive box icon when it is not, and a small spinner while the backup is still running;</li>
+<li>a red <strong>Failed</strong> pill when the backup finished without success;</li>
+<li>the backup&#39;s size beside its name, and a checksum (a short code computed from the backup) under it, when it succeeded;</li>
+<li>&#34;Created {relative time}&#34; — hover it to see the exact time.</li>
+</ul>
+<p>While a backup runs, its row has no ⋮ menu. The row updates on its own when the backup finishes.</p>
+<h3 id="manual-mode">Manual mode</h3>
+<p>The page shows: &#34;{n} of {limit} backups kept. A new one can be made once a day.&#34;</p>
+<ul>
+<li>You can make <strong>one new backup a day</strong>.</li>
+<li>At the limit, the line ends with &#34;; it replaces the oldest unlocked backup.&#34; A new backup then replaces your oldest unlocked one. Lock a backup to keep it.</li>
+<li>With no backups yet, the page shows &#34;It looks like there are no backups currently stored for this server.&#34;</li>
+<li>If your server&#39;s limit is 0, the page shows &#34;Backups cannot be created for this server because the backup limit is set to 0.&#34; and there is no Create backup button.</li>
+</ul>
+<h3 id="automatic-mode">Automatic mode</h3>
+<p>A status box replaces the create line. It shows:</p>
+<ul>
+<li>&#34;Backups of this server are made automatically {every N}.&#34; — the panel writes &#34;every day&#34;, &#34;every 3 days&#34;, &#34;every hour&#34;, &#34;every 6 hours&#34; or &#34;every 30 minutes&#34;, with your server&#39;s real interval.</li>
+<li>&#34;{used} of {quota} used; when a new backup does not fit, the oldest unlocked backups are deleted. Lock a backup to keep it.&#34;</li>
+<li>&#34;Next backup {relative time}.&#34; — or &#34;The next backup starts within a minute.&#34; when the next run is overdue.</li>
+<li>The last error, in red, when a try failed.</li>
+</ul>
+<p>There is no count limit in this mode. The limit is space instead: when a new backup does not fit, the oldest unlocked backups are deleted to make room.</p>
+<h3 id="creating-a-backup">Creating a backup</h3>
+<p>Manual mode only. The button appears when the limit is greater than 0 and you have the permission to create backups.</p>
+<ol>
+<li>Press <strong>Create backup</strong>. The &#34;Create server backup&#34; modal opens.</li>
+<li>Fill in what you need:
+<ul>
+<li><strong>Backup name</strong> (optional) — the name used to reference this backup. At most 191 characters.</li>
+<li><strong>Ignored Files &amp; Directories</strong> (optional) — files or folders to leave out of this one backup. Wildcards (patterns that match many names) work. Prefix a path with <code>!</code> to negate a rule. Leave it blank to use the <code>.pteroignore</code> file in the root of your server directory, if present — see <a href="/v1/panel/files/">Files</a>.</li>
+<li><strong>Locked</strong> (shown only if you may delete backups) — the backup cannot be deleted until you unlock it.</li>
+</ul>
+</li>
+<li>Press <strong>Start backup</strong>.</li>
+</ol>
+<p>The new row shows a spinner while the backup runs, then updates on its own.</p>
+<h3 id="restoring-a-backup">Restoring a backup</h3>
+<ol>
+<li>Open the ⋮ menu on a backup and press <strong>Restore</strong>.</li>
+<li>Read the dialog: &#34;Your server will be stopped. You will not be able to control the power state, access the file manager, or create additional backups until completed.&#34;</li>
+<li>Choose how to restore:
+<ul>
+<li>Leave &#34;Delete all files before restoring backup.&#34; unticked — the backup is restored without deleting all files first.</li>
+<li>Tick it — all files are deleted before the backup is put back.</li>
+</ul>
+</li>
+<li>Press <strong>Restore</strong>.</li>
+</ol>
+<p>During the restore, your server is in the <code>restoring_backup</code> state. It is stopped, and you cannot control the power, open the file manager, or create backups until the restore completes.</p>
+<h3 id="locking-and-unlocking">Locking and unlocking</h3>
+<p>Lock a backup to keep it. A locked backup is not deleted when the quota fills up in automatic mode, and is not replaced when you make a new backup at the limit in manual mode.</p>
+<ol>
+<li>Open the ⋮ menu and press <strong>Lock</strong>. Locking needs no confirmation.</li>
+<li>To unlock, press <strong>Unlock</strong> and confirm. The dialog says: &#34;This backup will no longer be protected from automated or accidental deletions.&#34;</li>
+</ol>
+<p>A locked backup shows a yellow lock icon. Its Delete menu item is hidden until you unlock it.</p>
+<h3 id="downloading-a-backup">Downloading a backup</h3>
+<ol>
+<li>Open the ⋮ menu on a backup and press <strong>Download</strong>.</li>
+<li>Your browser opens the download.</li>
+</ol>
+<p>The ⋮ menu appears only on backups that succeeded.</p>
+<h3 id="deleting-a-backup">Deleting a backup</h3>
+<ol>
+<li>Open the ⋮ menu on a backup and press <strong>Delete</strong>.</li>
+<li>Read the dialog: &#34;This is a permanent operation. The backup cannot be recovered once deleted.&#34;</li>
+<li>Press <strong>Continue</strong>.</li>
+</ol>
+<p>A failed backup has no ⋮ menu. Its row shows a trash icon that opens the same delete dialog.</p>
+<h3 id="what-backups-leave-out">What backups leave out</h3>
+<p>The &#34;What backups leave out&#34; box (shown when you can create backups) sets what every backup skips:</p>
+<ul>
+<li>A tick means <strong>not backed up</strong>. Tick only what your backups do not need — things that can be made again, like dependencies, logs and caches. Tick paths are left out of every backup and every Telegram send, so backups are smaller and quicker.</li>
+<li>The panel starts you with a default list: <code>.cache</code>, <code>.local</code>, <code>venv</code>, <code>node_modules</code> are left out from the start. Untick one and save to back it up. Your own list takes over the first time you save.</li>
+<li>Folders from this list that are found at the root appear as &#34;Leave out {name}&#34; buttons under &#34;Found here:&#34;: <code>node_modules</code>, <code>.npm</code>, <code>.cache</code>, <code>cache</code>, <code>__pycache__</code>, <code>.venv</code>, <code>venv</code>, <code>logs</code>, <code>tmp</code>.</li>
+<li>The box also shows your server&#39;s folders as a tree. Open a folder and tick what you want left out. Tick a folder and everything inside it is left out too — rows under a ticked parent show as ticked and cannot be changed. Remove the parent first (press its × on a chip).</li>
+<li>Picked paths show as chips under &#34;Left out ({n} of at most 100):&#34;. Press a chip&#39;s × to back that path up again. The hard limit is 100 paths.</li>
+<li>If every file and folder is ticked, a red warning shows: &#34;Every file and folder is ticked, so every backup and Telegram send would be empty. Untick what you want backed up.&#34; <strong>Save</strong> stays disabled until you untick something, and the panel refuses such a list anyway.</li>
+<li>Press <strong>Save</strong>. The box confirms: &#34;Saved. New backups leave these out.&#34; <strong>Undo changes</strong> (shown only when something changed) goes back to the saved list.</li>
+</ul>
+<p>To send only some files to Telegram instead, list them in the Telegram box on this page: <a href="/v1/panel/telegram-backups/">Telegram backups</a>.</p>
+<h2 id="examples">Examples</h2>
+<p>Make your first backup (manual mode):</p>
+<ol>
+<li>Open your server and go to the <strong>Backups</strong> tab.</li>
+<li>Press <strong>Create backup</strong>.</li>
+<li>Type a name, for example <code>before-the-update</code>.</li>
+<li>Press <strong>Start backup</strong>.</li>
+</ol>
+
+<p>Put a backup back without deleting files first:</p>
+<ol>
+<li>On the <strong>Backups</strong> tab, open the ⋮ menu on the backup.</li>
+<li>Press <strong>Restore</strong>.</li>
+<li>Leave &#34;Delete all files before restoring backup.&#34; unticked.</li>
+<li>Press <strong>Restore</strong> and wait for it to finish.</li>
+</ol>
+
+<p>Keep a backup you still need:</p>
+<ol>
+<li><strong>Backups</strong> → ⋮ → <strong>Lock</strong>. The row gets a yellow lock icon.</li>
+</ol>
+<p>Leave a cache folder out of every backup:</p>
+<ol>
+<li><strong>Backups</strong> → &#34;What backups leave out&#34;.</li>
+<li>Tick the folder.</li>
+<li>Press <strong>Save</strong>.</li>
+</ol>
+
+
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Backup name: optional, at most <strong>191 characters</strong>.</li>
+<li>Manual mode: <strong>one new backup a day</strong>. At the limit, a new backup <strong>replaces the oldest unlocked backup</strong>.</li>
+<li>A server can have a backup limit of <strong>0</strong>. Then no backups can be created.</li>
+<li>Automatic mode: <strong>no count limit</strong>. The limit is space (a quota). When a new backup does not fit, the <strong>oldest unlocked</strong> backups are deleted.</li>
+<li>The excludes list: at most <strong>100 paths</strong>. The default list leaves out <code>.cache</code>, <code>.local</code>, <code>venv</code>, <code>node_modules</code>.</li>
+<li>The ⋮ menu is hidden while a backup runs, and appears only on backups that succeeded.</li>
+<li>Which menu items you see depends on your permissions on the server. Download, Restore, Lock/Unlock and Delete are separate permissions.</li>
+<li>A locked backup cannot be deleted until you unlock it.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>No Create backup button in automatic mode</strong> — by design. You cannot make a backup by hand when the panel makes them for you.</li>
+<li><strong>&#34;Backups cannot be created for this server because the backup limit is set to 0.&#34;</strong> — your server&#39;s limit is 0. Ask support if you need backups.</li>
+<li><strong>A red Failed pill</strong> — the backup did not finish with success. Its only action is delete (the trash icon). Make a new backup.</li>
+<li><strong>A red error line in the automatic-mode box</strong> — the last automatic backup failed. The line shows the last error.</li>
+<li><strong>&#34;This folder could not be read.&#34;</strong> in the excludes tree — the panel could not list that folder.</li>
+<li><strong>&#34;Every file and folder is ticked, so every backup and Telegram send would be empty. Untick what you want backed up.&#34;</strong> — untick at least one thing. Save is disabled until then.</li>
+<li><strong>&#34;Looks like we&#39;ve run out of backups to show you, try going back a page.&#34;</strong> — you went past the last page. Go back one page.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/files/">Files</a> — the file manager, and the <code>.pteroignore</code> file your backups can use.</li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a> — send your server&#39;s files to your own Telegram bot on a schedule.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

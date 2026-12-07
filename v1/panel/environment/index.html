@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment · ZeroBot Docs</title>
+<meta name="description" content="The Environment tab holds your own variables for a server — like the ones on Vercel or Heroku. Your bot reads them while it runs (process.env in Node.js, os.environ in Python, os.Getenv in Go), so tokens and other secrets live here, not in your code.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/environment/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/environment.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/" aria-current="page" class="current">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Environment</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The <strong>Environment</strong> tab holds your own variables for a server — like the ones on Vercel or Heroku. Your bot reads them while it runs (<code>process.env</code> in Node.js, <code>os.environ</code> in Python, <code>os.Getenv</code> in Go), so tokens and other secrets live here, not in your code.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>Your bot needs a token or a secret. Put it here instead of your code, so it never sits in a file someone could read or copy.</li>
+<li>You want to change a setting (a command prefix, a mode) without editing the bot&#39;s code.</li>
+<li>You already have a <code>.env</code> file on your computer and want to load it in one step.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Open your server in the panel, then open the <strong>Environment</strong> tab. The box is titled &#34;Environment variables&#34;. With no variables yet, the page says &#34;No variables yet.&#34; and, if you can edit, &#34;Add one, paste a .env, or upload a file.&#34;</p>
+<p>If your account can view the server but not edit it, the table is read-only: the add, paste, upload and save controls are not shown at all.</p>
+<h3 id="reading-the-table">Reading the table</h3>
+<p>Each row is one variable:</p>
+<ul>
+<li><strong>Key</strong> — the name (placeholder <code>KEY</code>).</li>
+<li><strong>Value</strong> — the value (placeholder <code>value</code>). Values are masked, shown as dots, so no one can read them over your shoulder.</li>
+<li>The eye button on a row shows or hides that one value (&#34;Show value&#34; / &#34;Hide value&#34;).</li>
+<li>The &#34;Show all&#34; link above the table shows every value at once, and becomes &#34;Hide all&#34;.</li>
+<li>The &#34;Remove this variable&#34; button on a row takes that row out of the table.</li>
+</ul>
+<p>The counter at the bottom right shows how many variables you have of your server&#39;s limit, plus &#34;unsaved changes&#34; after any change.</p>
+<h3 id="editing-one-variable">Editing one variable</h3>
+<ol>
+<li>Press <strong>Add variable</strong>. A new row appears.</li>
+<li>Type the name in the Key box and the value in the Value box.</li>
+<li>Remove rows you do not want with their remove buttons.</li>
+<li>Press <strong>Save</strong>. It stays greyed out until something has changed.</li>
+</ol>
+<p>Saving sends the whole list, and the panel replaces the old list with it. So remember: <strong>a variable you removed from the table is removed from the server when you save.</strong> Keep a variable&#39;s row if you want to keep the variable.</p>
+<p>After saving, the page says: &#34;Saved. The server uses these variables the next time it starts.&#34; Restart the server to apply the change.</p>
+<h3 id="importing-a-env-file">Importing a .env file</h3>
+<p>There are three ways in, and all three do the same thing. The panel parses your text — reads it and splits it into variables — and adds those rows to the table. <strong>An import saves nothing.</strong> Rows that come from an import are stored only when you press <strong>Save</strong>.</p>
+<p>If an imported name already exists in the table, the imported value replaces the old one.</p>
+<ol>
+<li>
+<p><strong>Paste into a name box.</strong> Copy your whole <code>.env</code> and paste it into any row&#39;s Key box. Pasting several lines, or text that contains <code>=</code>, opens the import.</p>
+</li>
+<li>
+<p><strong>The &#34;Paste .env&#34; box.</strong> Press <strong>Paste .env</strong>. A text box opens with this placeholder:</p>
+<pre><code># paste a .env here
+DISCORD_TOKEN=your-token-here
+PREFIX=!
+</code></pre>
+<p>Paste your text, then press <strong>Add to the table</strong> (or <strong>Cancel</strong> to close the box).</p>
+</li>
+<li>
+<p><strong>Upload .env.</strong> Press <strong>Upload .env</strong> and choose a file (<code>.env</code> or <code>.txt</code>). The file must be at most <strong>256 KB</strong>.</p>
+</li>
+</ol>
+<p>After an import, the page tells you how many variables it added and reminds you: they are saved when you press Save.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="add-a-discord-token">Add a Discord token</h3>
+<ol>
+<li>Open your server, then the <strong>Environment</strong> tab.</li>
+<li>Press <strong>Add variable</strong>.</li>
+<li>Key: <code>DISCORD_TOKEN</code>. Value: your token.</li>
+<li>Press <strong>Save</strong>.</li>
+<li>Restart the server. Your bot now reads <code>process.env.DISCORD_TOKEN</code>.</li>
+</ol>
+
+<h3 id="import-an-existing-env">Import an existing .env</h3>
+<ol>
+<li>Open the <strong>Environment</strong> tab.</li>
+<li>Press <strong>Upload .env</strong> and pick your <code>.env</code> file.</li>
+<li>The file&#39;s variables appear as rows, and the page confirms how many were added.</li>
+<li>Check the rows, then press <strong>Save</strong>.</li>
+<li>Restart the server.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>An uploaded <code>.env</code> file must be at most <strong>256 KB</strong>. Bigger files are refused.</li>
+<li>Each server has a variable limit, set by the panel. The counter shows it, and <strong>Add variable</strong> is greyed out at the limit.</li>
+<li>A name may use letters, digits and <code>_</code> only, must not start with a digit, and may be at most <strong>64 characters</strong>. Every name must be unique.</li>
+<li>Some names are taken already: the variables the server gets from the Startup tab, and the panel&#39;s own ones such as <code>STARTUP</code>, cannot be set here.</li>
+<li>Save replaces the whole list at once. The panel either accepts all of it or refuses all of it — a refused save changes nothing.</li>
+<li>Changes apply the next time the server starts.</li>
+</ul>
+<h3 id="the-hidden-values-are-not-a-lock">The hidden values are not a lock</h3>
+<p>Values are hidden until you show them, but everyone who can open this tab can show them. The masking protects your screen, not the values. Treat every value here as readable by anyone who can open the tab.</p>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>The page checks each row while you type. A red message under a row names the problem:</p>
+<ul>
+<li>&#34;Give this value a name.&#34; — the row needs a name.</li>
+<li>&#34;Use letters, digits and _, and do not start with a digit.&#34;</li>
+<li>&#34;The name is longer than 64 characters.&#34;</li>
+<li>&#34;This name is used more than once.&#34;</li>
+</ul>
+<p>If any row has a problem, Save is refused: &#34;Nothing was saved.&#34; plus the problem. Fix the red rows, then save again. These checks run in the page; the panel has the final say and can still refuse the whole list.</p>
+<p>Import problems:</p>
+<ul>
+<li>&#34;{file} is too large to be an environment file.&#34; — the file is over 256 KB.</li>
+<li>&#34;Could not read {file}.&#34; — the file could not be read.</li>
+<li>&#34;{source} has no variables in it.&#34; — the pasted or uploaded text held no variables.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/startup/">/v1/panel/startup/</a> — the server&#39;s own startup variables live on the Startup tab; those names cannot be set here.</li>
+<li><a href="/v1/panel/console/">/v1/panel/console/</a> — restart the server there; new variables apply on the next start.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

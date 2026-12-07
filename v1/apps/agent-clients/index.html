@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building your own Assistant client · ZeroBot Docs</title>
+<meta name="description" content="The panel&#39;s Assistant is a chat that runs over plain HTTP. You can build your own program on top of it: send a message, poll for the assistant&#39;s replies and steps as events, draw them, and answer approval requests for its risky actions. This page is the concept guide. The full route reference — ever…">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/apps/agent-clients/">
+<link rel="alternate" type="text/markdown" href="/v1/apps/agent-clients.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/" aria-current="page" class="current">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Building your own Assistant client</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The panel&#39;s <a href="/v1/panel/assistant/">Assistant</a> is a chat that runs over plain HTTP. You can build your own program on top of it: send a message, poll for the assistant&#39;s replies and steps as events, draw them, and answer approval requests for its risky actions. This page is the concept guide. The full route reference — every field of every response, every status code — is on one page: <a href="/v1/api/agent-relay/">Agent relay API</a>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want your own front end for the Assistant: a terminal command, a small desktop window, a bot in your group chat, a mobile app.</li>
+<li>The <a href="/v1/apps/android/">WaifuHost Android app</a> is one of these clients, already built. It shows what the routes carry.</li>
+<li>You only want to chat? Use the panel&#39;s <a href="/v1/panel/assistant/">Assistant tab</a>. No code needed.</li>
+</ul>
+<p>One rule shapes everything: the relay speaks for the <strong>server&#39;s owner</strong>. The key your client holds is the owner&#39;s own client key, and only the owner or a root admin may use these routes. There is no permission that shares them with anyone else.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>There is no push and no WebSocket for the chat. A client is a small loop: check status, send a message, poll for events, draw them, answer approvals. Eight routes make up the whole surface, all under <code>/api/client/servers/{server}/agent</code>: status, send, events, approve, deny, and three conversation routes (list, rename, delete). Each one&#39;s fields are documented once on <a href="/v1/api/agent-relay/">Agent relay API</a>; this page does not repeat them.</p>
+<h3 id="the-auth-shape">The auth shape</h3>
+<ul>
+<li>Send a normal client key, the same one every other client route takes: <code>Authorization: Bearer ptlc_...</code>. Make one on <a href="/v1/panel/account/">Your panel account</a> page; the rules are on <a href="/v1/api/overview/">API overview</a>.</li>
+<li>A signed-in web session works too. That is what the panel&#39;s own Assistant tab uses.</li>
+<li>Application keys (<code>ptla_</code>) do not work on client routes.</li>
+<li>No subuser permission opens the relay. A subuser — someone who can see the server but is not the owner — gets <code>403</code>. A user who cannot see the server at all gets <code>404</code>.</li>
+<li>The panel binds <code>{server}</code> to your key before any handler runs. Your client cannot reach a server the key does not own, whatever id it sends.</li>
+</ul>
+<h3 id="turning-the-assistant-on-is-not-your-clients-job">Turning the Assistant on is not your client&#39;s job</h3>
+<p>There is no enable route in the client API, and your client should not look for one. The switch lives on our side — the admin area, or the billing app when you buy the server. If every relay route answers <code>404</code>, the Assistant is off for that server: ask support. Product servers cannot have it at all.</p>
+<h3 id="the-polling-rhythm-that-fits">The polling rhythm that fits</h3>
+<p>The events route is a long poll. Hold it with an explicit wait:</p>
+<pre><code>GET /agent/events?after=&lt;the last seq you have&gt;&amp;wait=25
+</code></pre>
+<p>New events come back when they happen; otherwise the call returns after 25 seconds and you poll again. Keep one poll in flight at a time — each held poll is one request out of your budget.</p>
+<p>The budget in plain words: every client route together — the relay and all your other API calls — allows <strong>256 requests per minute for your user</strong>, and that is the production number. A <code>wait=25</code> poll plus your normal calls fits easily. Sub-second polling does not: it burns the budget and your client collects <code>429</code>s. When the limit trips, the <code>429</code> carries the panel&#39;s standard throttle body, not the relay&#39;s <code>{&#34;error&#34;:&#34;queue full&#34;}</code>. Two different meanings — check the body before you retry. <a href="/v1/api/agent-relay/">Agent relay API</a> documents both.</p>
+<h3 id="the-approval-flow-from-your-side">The approval flow, from your side</h3>
+<p>Five tools can change or remove data, and the agent may not run them without a yes: <code>delete_files</code>, <code>restore_backup</code>, <code>delete_backup</code>, <code>set_environment</code>, <code>kill</code>. When one is pending, a <code>confirm</code> event arrives with the tool name and its arguments.</p>
+<ol>
+<li>Draw the card exactly as the event shows it: the <code>tool</code> and its <code>args</code>.</li>
+<li>Your user says yes → <code>POST /agent/approve</code>, echoing <code>tool</code> and <code>args</code> exactly as the event carried them.</li>
+<li>Your user says no → <code>POST /agent/deny</code>. The agent reads the refusal on its next poll. (The panel&#39;s own web tab does not make this call — its Deny only hides the card. A client you build should make it.)</li>
+</ol>
+<p>Then the part that surprises people: <strong>you never receive the nonce.</strong> On your yes, the panel mints a one-time nonce and hands it to the agent only. It appears in no response and in no event. The agent carries it on the one destructive call it unlocks; it lives five minutes and works once. Your client&#39;s whole part in an approval is the honest display before it and the <code>approve</code> call after it.</p>
+<h3 id="what-your-client-must-never-do">What your client must never do</h3>
+<ul>
+<li><strong>Never call the agent&#39;s own routes.</strong> <code>/agent/link</code> and <code>/agent/console</code> belong to the in-container agent, not to clients. They are a separate half of the relay, and nothing you build should touch them.</li>
+<li><strong>Never expect an agent token.</strong> <code>pgag_</code> tokens are minted by the panel when the Assistant is enabled and injected inside the server&#39;s container. You never hold one, and one never works on the client routes.</li>
+<li><strong>Never approve automatically.</strong> <code>approve</code> is a human yes to a destructive action. Call it only when the person using your client has read the card and said yes — not from a timer, a rule, a script or a retry. Never approve <code>args</code> you did not show.</li>
+<li><strong>Never build an enable call.</strong> There is none in the client API. Ask support instead.</li>
+</ul>
+<h3 id="the-smallest-possible-client">The smallest possible client</h3>
+<p>Five steps. Each names the route; every field of every answer is on <a href="/v1/api/agent-relay/">Agent relay API</a>.</p>
+<ol>
+<li><strong>Status.</strong> Call <code>GET /agent</code> before anything else. It answers <code>enabled</code>, <code>online</code>, <code>conv</code> and <code>busy</code>. <code>online</code> means the agent has polled within the last 60 seconds. Offline usually means one thing: the agent runs inside your server, and the server is stopped.</li>
+<li><strong>Send.</strong> <code>POST /agent/messages</code> with <code>{ &#34;text&#34;: &#34;...&#34; }</code>. Keep the <code>id</code> it returns. <code>queued: true</code> is not an error: the agent has not polled in 60 seconds, and the message waits — at most 10 may wait.</li>
+<li><strong>Poll.</strong> <code>GET /agent/events?after=&lt;last seq&gt;&amp;wait=25</code>. Events arrive oldest first, at most 100 per call. Remember the last <code>seq</code> and poll again. For a first paint, <code>?tail=100</code> returns the newest events at once.</li>
+<li><strong>Render.</strong> Six event types: <code>user</code> (your own message, on the id the send returned), <code>tool</code> (a step the assistant ran — the <code>tool</code>, its <code>args</code>, its <code>result</code>), <code>confirm</code> (an approval card), <code>final</code> (the turn&#39;s answer), <code>error</code> (the turn failed), <code>note</code> (show its <code>text</code> as a plain line). A turn ends at <code>final</code> or <code>error</code>; until then <code>GET /agent</code> answers with <code>busy</code> set. Group events by their <code>conv</code> into conversations.</li>
+<li><strong>Approve or deny.</strong> When a <code>confirm</code> event arrives, show it and wait for the person. Yes → <code>POST /agent/approve</code> with the same <code>tool</code> and <code>args</code>. No → <code>POST /agent/deny</code>.</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p>One turn in a terminal-style client. The names, ids and text below are invented; the route names and event types are real.</p>
+<pre><code class="language-text">$ assistant-cli --server a1b2c3d4
+status   enabled=true online=true busy=null
+you      delete old.txt from the root folder
+step     list_files   args={&#34;path&#34;:&#34;/&#34;}            result: old.txt, logs/, config.yml
+confirm  delete_files args={&#34;root&#34;:&#34;/&#34;,&#34;files&#34;:[&#34;old.txt&#34;]}
+         this can change or remove data. approve? (y/n): y
+step     delete_files args={&#34;root&#34;:&#34;/&#34;,&#34;files&#34;:[&#34;old.txt&#34;]}   result: done
+final    Deleted old.txt from the root folder.
+</code></pre>
+<p>Ready-made curl and JavaScript for the same loop — status, send, listen, approve — are in the Examples section of <a href="/v1/api/agent-relay/">Agent relay API</a>.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li><strong>256 requests per minute</strong> for your user, shared by every client route together. A <code>wait=25</code> poll plus normal calls fits easily; sub-second polling does not.</li>
+<li>A message is 1–8000 characters. The relay keeps <strong>500 events</strong> per server and returns at most <strong>100</strong> per events call. An explicit <code>wait</code> is clamped to <strong>25 seconds</strong>.</li>
+<li>Up to <strong>10</strong> messages may wait in the offline queue; the 11th is refused with <code>429 {&#34;error&#34;:&#34;queue full&#34;}</code>.</li>
+<li><code>busy</code> clears on the turn&#39;s <code>final</code> or <code>error</code> event, or after <strong>1 hour</strong>.</li>
+<li>A conversation title is 1–80 characters.</li>
+<li>Only the server&#39;s owner or a root admin may call these routes. No subuser permission opens them.</li>
+<li>The approve nonce lives <strong>5 minutes</strong> and works once — and you never see it.</li>
+</ul>
+<p>Every number here, with its route and status code, is in <a href="/v1/api/agent-relay/">Agent relay API</a> and in the <a href="/v1/reference/limits/">Limits</a> table.</p>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>Every route answers <code>404</code>.</strong> The Assistant is off for that server, or the account cannot see the server. Ask support; enabling is not a client-API call.</li>
+<li><strong><code>403</code>.</strong> The key belongs to a subuser, is an application key (<code>ptla_</code>), or is an agent token. Use the owner&#39;s client key, a root admin&#39;s, or a web session.</li>
+<li><strong><code>approve</code> answers <code>409 &#34;agent offline&#34;</code>.</strong> The agent has not polled in 24 hours. It runs inside your server — start the server, then approve again.</li>
+<li><strong><code>queued: true</code> on a send.</strong> Not an error. The agent has not polled in 60 seconds; the message waits for its first poll.</li>
+<li><strong><code>429</code> with <code>{&#34;error&#34;:&#34;queue full&#34;}</code>.</strong> The agent is offline and 10 messages already wait. <strong><code>429</code> with any other body.</strong> The 256-per-minute throttle. Slow down.</li>
+<li><strong>Gaps in <code>seq</code>.</strong> Normal. Only the last 500 events are kept, and the counter keeps counting.</li>
+</ul>
+<p>The full error table, with both <code>429</code> bodies, is on <a href="/v1/api/agent-relay/">Agent relay API</a>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/agent-relay/">Agent relay API</a> — the full reference: every route, field and error body.</li>
+<li><a href="/v1/panel/assistant/">Assistant</a> — the same chat in the panel, no code.</li>
+<li><a href="/v1/apps/android/">The WaifuHost app</a> — an Android client built on these routes.</li>
+<li><a href="/v1/api/overview/">API overview</a> — client keys, the auth header, the shared rate limit.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every measured number in one table.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

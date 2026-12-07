@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subusers · ZeroBot Docs</title>
+<meta name="description" content="A subuser is another person who has limited access to one of your servers. You pick the person by email address, pick what they may do on that server, and can change or take back their access at any time. They never see your password, and they never become the server&#39;s owner.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/subusers/">
+<link rel="alternate" type="text/markdown" href="/v1/api/subusers.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/" aria-current="page" class="current">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Subusers</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A subuser is another person who has limited access to one of your servers. You pick the person by email address, pick what they may do on that server, and can change or take back their access at any time. They never see your password, and they never become the server&#39;s owner.</p>
+<p>One honest note first: <strong>the web panel has no Users tab in this fork.</strong> That tab is gone from the panel&#39;s web interface, so there is no page where you add or edit subusers. Managing subusers is API-only today: you make the calls below with a <code>ptlc_</code> client key. If you have never used the client API, read the <a href="/v1/api/overview/">API overview</a> first.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want a friend, a staff member or a script to work on one server without getting your whole account.</li>
+<li>You want each helper to have only as much as their job needs — no more.</li>
+<li>You want to be able to take the access back with one call.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Every subuser is a real ZeroBot account. When you add one, the panel looks the email address up. An address that already has an account is used as it is. An address with no account gets one created first, and that new account is then added to your server. Nobody shares your login.</p>
+<p>On the API, a subuser is just another caller. The panel checks every call they make against the permissions you gave them for that server:</p>
+<ul>
+<li>a call they lack the permission for gets a <strong>403</strong>;</li>
+<li>an account with no relation to the server at all gets a <strong>404</strong>.</li>
+</ul>
+<p>The full rule, and how <code>ptlc_</code> client keys work, is on the <a href="/v1/api/overview/">API overview</a> page.</p>
+<p><strong>The <code>permissions</code> field.</strong> Permissions are an array of dot-names, like <code>websocket.connect</code>. Three rules apply to every add and every update:</p>
+<ol>
+<li>The panel adds <code>websocket.connect</code> itself. The person always gets it, whatever you send, so you never need to send it.</li>
+<li>A name the panel does not recognize is dropped, silently. Nothing errors; the name is just not granted.</li>
+<li>You can only grant what you yourself hold on that server. The server&#39;s owner — and a root admin (a panel-wide administrator account) — can grant anything. Anyone else can only pass on permissions from their own set, and going above it is refused with a 403.</li>
+</ol>
+<p>The panel publishes the full list of names you can send: call <code>GET /api/client/permissions</code> and read the answer.</p>
+<p>The usual flow:</p>
+<ol>
+<li>Add the person with the add call.</li>
+<li>Read their <code>uuid</code> from the answer.</li>
+<li>Change what they may do with the update call, any time.</li>
+<li>Remove them with the delete call when they are done.</li>
+</ol>
+<h3 id="list-the-subusers">List the subusers</h3>
+<pre><code>GET /api/client/servers/{server}/users
+</code></pre>
+<p>Returns every subuser on the server. It takes no parameters. The answer is the standard list envelope with one item per subuser, and this list has no pagination block — every subuser is in it.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/users&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The server UUID and the key are invented; put yours in. Every item carries the subuser record — the same keys every endpoint on this page returns:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>the person&#39;s user UUID; use it in the <code>{user}</code> place when you update or remove them</td>
+</tr>
+<tr>
+<td><code>identifier</code></td>
+<td>a short <code>user_…</code> identifier built from that UUID</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>their username</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>their email address</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>their avatar image address</td>
+</tr>
+<tr>
+<td><code>2fa_enabled</code></td>
+<td>whether their account has two-factor authentication on</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>a timestamp for the person&#39;s account</td>
+</tr>
+<tr>
+<td><code>permissions</code></td>
+<td>the permissions they hold on this server, an array</td>
+</tr>
+</tbody>
+</table>
+<p>Errors:</p>
+<ul>
+<li><strong>403</strong> — your key works, but you lack the permission this call needs.</li>
+<li><strong>404</strong> — your account has no relation to the server.</li>
+</ul>
+<h3 id="add-a-subuser">Add a subuser</h3>
+<pre><code>POST /api/client/servers/{server}/users
+</code></pre>
+<p>Body (JSON), two required fields:</p>
+<ul>
+<li><code>email</code> — the person&#39;s address. Must be a valid email address, at most 191 characters.</li>
+<li><code>permissions</code> — an array; every entry a string.</li>
+</ul>
+<p>The panel then looks the address up. Three things can happen:</p>
+<ul>
+<li>No account has that address yet — the panel creates the account, then adds it to your server, and the call succeeds normally.</li>
+<li>The address is the server owner&#39;s own — <strong>400</strong> <code>UserIsServerOwnerException</code>, <code>You cannot add the server owner as a subuser for this server.</code></li>
+<li>The address already belongs to a subuser of this server — <strong>400</strong> <code>ServerSubuserExistsException</code>, <code>A user with that email address is already assigned as a subuser for this server.</code></li>
+</ul>
+<p>This call is limited per server: <strong>10 adds per 15 minutes</strong>. The window belongs to the server, not to your account — everyone adding subusers to it shares the one count. The 11th add inside the window gets a 429.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/users&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;email&#34;:&#34;friend@example.com&#34;,&#34;permissions&#34;:[&#34;websocket.connect&#34;]}&#39;
+</code></pre>
+<p>On success the panel answers with the new record:</p>
+<pre><code class="language-json">{
+    &#34;object&#34;: &#34;server_subuser&#34;,
+    &#34;attributes&#34;: {
+        &#34;uuid&#34;: &#34;a1b2c3d4-0000-4000-8000-000000000002&#34;,
+        &#34;identifier&#34;: &#34;user_ugzmhvaaabaabaaaaaaaaaaaai======&#34;,
+        &#34;username&#34;: &#34;friend&#34;,
+        &#34;email&#34;: &#34;friend@example.com&#34;,
+        &#34;image&#34;: &#34;https://gravatar.com/avatar/8d5aacd5c17b0b3d3187a52c421dad25&#34;,
+        &#34;2fa_enabled&#34;: false,
+        &#34;created_at&#34;: &#34;2026-12-07T12:00:00+00:00&#34;,
+        &#34;permissions&#34;: [&#34;websocket.connect&#34;]
+    }
+}
+</code></pre>
+<p>All the values are invented; yours will differ.</p>
+<p>Errors:</p>
+<ul>
+<li><strong>400</strong> — the two cases above, with their exact strings.</li>
+<li><strong>403</strong> — you tried to grant above your own set: <code>HttpForbiddenException</code>, <code>Cannot assign permissions to a subuser that your account does not actively possess.</code> Owners and root admins never see this one.</li>
+<li><strong>422</strong> — a body problem: a missing field, <code>permissions</code> not an array, an entry not a string. Each error names the field and the rule it failed (see <a href="/v1/reference/errors/">Errors</a>).</li>
+<li><strong>429</strong> — the 10-per-15-minutes window for this server is used up.</li>
+</ul>
+<h3 id="update-a-subuser">Update a subuser</h3>
+<pre><code>POST /api/client/servers/{server}/users/{user}
+</code></pre>
+<p><code>{user}</code> is the person&#39;s user UUID — the <code>uuid</code> from the list. Only their permissions can be changed:</p>
+<ul>
+<li><code>permissions</code> — required, an array, every entry a string. The same three rules as add apply: <code>websocket.connect</code> is added for you, unknown names are dropped, and you cannot go above your own set.</li>
+</ul>
+<p>Note the method: the update is a <strong>POST</strong>, not a PATCH or a PUT.</p>
+<p>The panel compares the set you send with the stored one. Nothing changed → nothing is written, and nothing below happens. Something changed → the panel stores the new permissions <strong>and revokes the person&#39;s SFTP access to that server</strong>. SFTP is how file programs connect to the server, so an update that changes anything always cuts that connection too.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/users/a1b2c3d4-0000-4000-8000-000000000002&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;permissions&#34;:[&#34;websocket.connect&#34;]}&#39;
+</code></pre>
+<p>The answer is the updated record, the same shape as the add&#39;s.</p>
+<p>Errors:</p>
+<ul>
+<li><strong>404</strong> — no subuser with that UUID on this server: <code>NotFoundHttpException</code>, <code>The requested resource could not be found on the server.</code></li>
+<li><strong>403</strong> — the same escalation error as add, with the same string.</li>
+<li><strong>422</strong> — a body problem, as with add.</li>
+</ul>
+<h3 id="remove-a-subuser">Remove a subuser</h3>
+<pre><code>DELETE /api/client/servers/{server}/users/{user}
+</code></pre>
+<p>Deletes the person from the server and revokes their SFTP access to it. The answer is <strong>204 No Content</strong> — an empty body, because there is no record left to return.</p>
+<pre><code class="language-sh">curl -X DELETE &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/users/a1b2c3d4-0000-4000-8000-000000000002&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>Errors:</p>
+<ul>
+<li><strong>404</strong> — no subuser with that UUID on this server.</li>
+<li><strong>403</strong> — you lack the permission this call needs.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<p>The whole round-trip in JavaScript — list who has access, add one, change them, remove them. Every value is invented:</p>
+<pre><code class="language-js">const server = &#34;a1b2c3d4-0000-4000-8000-000000000001&#34;;
+const base = `https://panel.zero-bot.net/api/client/servers/${server}/users`;
+const headers = {
+  Authorization: &#34;Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34;,
+  &#34;Content-Type&#34;: &#34;application/json&#34;,
+};
+
+// 1. Who already has access?
+const list = await (await fetch(base, { headers })).json();
+for (const item of list.data) {
+  console.log(item.attributes.email, &#34;→&#34;, item.attributes.permissions);
+}
+
+// 2. Add a subuser. Check add.ok: a failed call answers with the
+//    error body from the errors section below.
+const add = await fetch(base, {
+  method: &#34;POST&#34;,
+  headers,
+  body: JSON.stringify({ email: &#34;friend@example.com&#34;, permissions: [&#34;websocket.connect&#34;] }),
+});
+const { attributes } = await add.json();
+
+// 3. Change their permissions. {user} is their uuid.
+await fetch(`${base}/${attributes.uuid}`, {
+  method: &#34;POST&#34;,
+  headers,
+  body: JSON.stringify({ permissions: [&#34;websocket.connect&#34;] }),
+});
+
+// 4. Remove them again.
+await fetch(`${base}/${attributes.uuid}`, { method: &#34;DELETE&#34;, headers });
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li><strong>10 adds per 15 minutes per server.</strong> The window is the server&#39;s, not yours: everyone adding subusers to the same server shares it. The 11th call inside the window is a 429.</li>
+<li><code>permissions</code> is required on both add and update, as an array of strings.</li>
+<li><code>websocket.connect</code> is always granted, and unknown permission names are silently dropped.</li>
+<li>An update that changes the permissions revokes the person&#39;s SFTP access to the server. Removing them revokes it too.</li>
+<li>Everything that is not subuser-specific — the key format, the account-wide rate limit, the body size caps — is on the <a href="/v1/api/overview/">API overview</a> page.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>Every error on this page has the standard client API body:</p>
+<pre><code class="language-json">{
+    &#34;errors&#34;: [
+        {
+            &#34;code&#34;: &#34;ServerSubuserExistsException&#34;,
+            &#34;status&#34;: &#34;400&#34;,
+            &#34;detail&#34;: &#34;A user with that email address is already assigned as a subuser for this server.&#34;
+        }
+    ]
+}
+</code></pre>
+<p>Note that <code>status</code> is a string (<code>&#34;400&#34;</code>), not a number. Compare it as text.</p>
+<p>In the order a request meets them:</p>
+<ul>
+<li><strong>401</strong> — your client key is missing or not valid. Key rules: <a href="/v1/api/overview/">API overview</a>.</li>
+<li><strong>404</strong> — either your account has no relation to the server, or (on update and remove) no subuser with that UUID exists on it: <code>The requested resource could not be found on the server.</code></li>
+<li><strong>403</strong> <code>AccessDeniedHttpException</code> — <code>This action is unauthorized.</code> You lack the permission the call itself needs.</li>
+<li><strong>403</strong> <code>HttpForbiddenException</code> — <code>Cannot assign permissions to a subuser that your account does not actively possess.</code> You tried to grant above your own set. Owners and root admins never see this one.</li>
+<li><strong>400</strong> <code>UserIsServerOwnerException</code> — <code>You cannot add the server owner as a subuser for this server.</code></li>
+<li><strong>400</strong> <code>ServerSubuserExistsException</code> — <code>A user with that email address is already assigned as a subuser for this server.</code></li>
+<li><strong>422</strong> <code>ValidationException</code> — a missing field, <code>permissions</code> not an array, an entry not a string, an email address over 191 characters. Each entry carries <code>meta.source_field</code> and <code>meta.rule</code>, naming the field and the failed rule.</li>
+<li><strong>429</strong> <code>ThrottleRequestsException</code> — <code>Too Many Attempts.</code> Ten adds for this server already happened inside the last 15 minutes. Wait out the window and try again.</li>
+</ul>
+<p><strong>My helper lost SFTP right after I changed their permissions.</strong> That is the update working as designed: any update that changes a subuser&#39;s permissions revokes their SFTP access to the server.</p>
+<p><strong>I get 403 &#34;Cannot assign permissions…&#34; on add or update.</strong> You are not the server&#39;s owner, and you tried to grant a permission you do not hold yourself. Leave it out of the array, or have the owner make the change.</p>
+<p><strong>My adds keep coming back 429.</strong> The window is per server and shared. If others are adding subusers to the same server, their calls count against the same ten. Wait for the window to pass.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">API overview</a> — client keys, the auth model, the 403-versus-404 rule, and the rate limits that cover every client API call.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body and the panel&#39;s exception strings.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every measured limit in one table.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases · ZeroBot Docs</title>
+<meta name="description" content="A server database is a MySQL database that the panel creates for your server on a database host. The panel also creates a database user with its own password and gives that user access to the database. Your bot can then connect to the host and store its data there.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/databases/">
+<link rel="alternate" type="text/markdown" href="/v1/api/databases.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/" aria-current="page" class="current">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Databases</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A server database is a MySQL database that the panel creates for your server on a database host. The panel also creates a database user with its own password and gives that user access to the database. Your bot can then connect to the host and store its data there.</p>
+<p>There is no Databases tab in the web panel. This fork removed the tab, so databases are API-only today: you manage them through the four endpoints on this page.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use these endpoints when:</p>
+<ul>
+<li>your bot needs a MySQL database to store its data;</li>
+<li>you want to create, list, inspect or delete server databases from a script or an app;</li>
+<li>a database password leaked and you want a fresh one.</li>
+</ul>
+<p>You need a client API key (a <code>ptlc_</code> key) and your server&#39;s id. Both are explained in <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Every call in this page uses the same base path:</p>
+<pre><code>https://panel.zero-bot.net/api/client/servers/{server}
+</code></pre>
+<p>Replace <code>{server}</code> with your server&#39;s id. Put your key in the Authorization header. The key below is invented:</p>
+<pre><code>Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk
+</code></pre>
+<p>Every response uses the standard client API envelope. Errors use the standard error body. Both are explained in <a href="/v1/api/overview/">Client API overview</a>.</p>
+<p>Each endpoint checks a permission:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List databases</td>
+<td><code>database.read</code></td>
+</tr>
+<tr>
+<td>Create a database</td>
+<td><code>database.create</code></td>
+</tr>
+<tr>
+<td>Rotate the password</td>
+<td><code>database.update</code></td>
+</tr>
+<tr>
+<td>Delete a database</td>
+<td><code>database.delete</code></td>
+</tr>
+<tr>
+<td>See the password</td>
+<td><code>database.view_password</code></td>
+</tr>
+</tbody>
+</table>
+<p>The server owner has all of these. A subuser needs each one granted — see <a href="/v1/api/subusers/">Subusers API</a>. A caller with no link to your server gets a 404, not a 403.</p>
+<h3 id="get-databases--list">GET /databases — list</h3>
+<p>Lists the server&#39;s databases. Query parameters: <code>include=password</code> — optional. It adds each database&#39;s password to the response. It shows the password only when your key may see it (<code>database.view_password</code>). Without that permission the password slot is a null resource, not an error. Without the parameter, the response carries no password block at all.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/databases?include=password&#34;
+</code></pre>
+<p>Response: a list in the standard envelope. Every value below is invented:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;server_database&#34;,
+      &#34;attributes&#34;: {
+        &#34;id&#34;: &#34;moQ7vRjK&#34;,
+        &#34;host&#34;: { &#34;address&#34;: &#34;10.0.0.1&#34;, &#34;port&#34;: 3306 },
+        &#34;name&#34;: &#34;s7_mybotdb&#34;,
+        &#34;username&#34;: &#34;u7_qz3Kw9xLm2&#34;,
+        &#34;connections_from&#34;: &#34;%&#34;,
+        &#34;max_connections&#34;: null
+      },
+      &#34;relationships&#34;: {
+        &#34;password&#34;: {
+          &#34;object&#34;: &#34;database_password&#34;,
+          &#34;attributes&#34;: { &#34;password&#34;: &#34;kR8mVq2!zLx4.pA9wYB6+eTf&#34; }
+        }
+      }
+    }
+  ]
+}
+</code></pre>
+<p>Key by key:</p>
+<ul>
+<li><code>id</code> — a short mixed-case string, not the name. Use it in the URL of the rotate and delete calls.</li>
+<li><code>host</code> — where your bot connects: address and port.</li>
+<li><code>name</code> — the database&#39;s real name on the host. The panel puts <code>s</code> and your server&#39;s number in front of the name you chose.</li>
+<li><code>username</code> — the database user the panel made for this database.</li>
+<li><code>connections_from</code> — the value you sent as <code>remote</code>: the place connections are allowed from. <code>%</code> means anywhere.</li>
+<li><code>max_connections</code> — <code>null</code> when the host sets no cap.</li>
+</ul>
+<p>The list is not paginated. There is no <code>meta</code> block.</p>
+<p>Errors: the standard error body. A subuser without <code>database.read</code> gets 403.</p>
+<h3 id="post-databases--create">POST /databases — create</h3>
+<p>Creates a database on a database host. Body: two JSON fields.</p>
+<ul>
+<li><code>database</code> — the name. Required. 3 to 48 characters. Only letters, numbers, dashes and underscores. It must not be in use on this server already.</li>
+<li><code>remote</code> — where connections to this database are allowed from. This becomes the host part of the database user (<code>username</code>@<code>remote</code>). <code>%</code> allows any address. Also allowed: letters, numbers, underscore, dash, slash, dot and colon — so a single address like <code>10.0.0.1</code> or a range like <code>10.0.0.0/8</code> works too.</li>
+</ul>
+<p>Two things the panel does for you:</p>
+<ul>
+<li>The real name is <code>s</code> + your server&#39;s number + <code>_</code> + your name, cut so the whole name stays within 48 characters. The response shows the real name in <code>name</code>.</li>
+<li>The panel makes the username and a random 24-character password.</li>
+</ul>
+<p>The panel puts the database on a host tied to your server&#39;s node when one exists. Otherwise it picks a random host.</p>
+<pre><code class="language-bash">curl -sS -X POST \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;database&#34;:&#34;mybotdb&#34;,&#34;remote&#34;:&#34;%&#34;}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/databases&#34;
+</code></pre>
+<p>Response: one <code>server_database</code> entry with the same keys as the list, plus <code>relationships.password</code> — the fresh password when your key may see passwords, a null resource when it may not.</p>
+<p>Errors, each with its exact code:</p>
+<ul>
+<li>400 <code>DisplayException</code> — &#34;Cannot create additional databases on this server: limit has been reached.&#34;</li>
+<li>400 <code>NoSuitableDatabaseHostException</code> — &#34;No database host was found that meets the requirements for this server.&#34;</li>
+<li>400 <code>DuplicateDatabaseNameException</code> — &#34;A database with that name already exists for this server.&#34;</li>
+<li>422 <code>ValidationException</code> — a field broke a rule. The body names the field and the rule.</li>
+<li>429 <code>ThrottleRequestsException</code> — &#34;Too Many Attempts.&#34; Creating databases is limited to 2 per minute per server.</li>
+</ul>
+<h3 id="post-databasesdatabaserotate-password">POST /databases/{database}/rotate-password</h3>
+<p>Gives the database user a fresh random password. The old password stops working. Replace <code>{database}</code> with the <code>id</code> from the list or create response. The call takes no body.</p>
+<pre><code class="language-bash">curl -sS -X POST \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/databases/moQ7vRjK/rotate-password&#34;
+</code></pre>
+<p>Response: the same entry shape as create, with the new password in <code>relationships.password</code> when your key may see passwords.</p>
+<p>Errors: the standard error body. An id that is not one of this server&#39;s databases gives a 404.</p>
+<h3 id="delete-databasesdatabase">DELETE /databases/{database}</h3>
+<p>Deletes the database and its user from the host. The data is gone for good.</p>
+<pre><code class="language-bash">curl -sS -X DELETE \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/databases/moQ7vRjK&#34;
+</code></pre>
+<p>Response: 204, no body.</p>
+<p>Errors: the standard error body. An id that is not one of this server&#39;s databases gives a 404.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="give-your-bot-a-database-step-by-step">Give your bot a database, step by step</h3>
+<ol>
+<li>Call <code>POST /databases</code> with the name and <code>remote</code>. Note the <code>host</code>, the <code>name</code>, the <code>username</code> and the password.</li>
+<li>Point your bot at the host address and port, with the database name, the username and the password.</li>
+<li>If the password leaks, call <code>POST /databases/{database}/rotate-password</code>, then update your bot with the new password.</li>
+<li>When the bot no longer needs the database, call <code>DELETE /databases/{database}</code>.</li>
+</ol>
+<h3 id="list-and-read-a-password-in-javascript">List and read a password in JavaScript</h3>
+<pre><code class="language-js">const base =
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001&#34;;
+const key = &#34;ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34;;
+
+const res = await fetch(base + &#34;/databases?include=password&#34;, {
+  headers: { Authorization: &#34;Bearer &#34; + key },
+});
+const body = await res.json();
+for (const item of body.data) {
+  const a = item.attributes;
+  console.log(
+    a.name,
+    a.host.address + &#34;:&#34; + a.host.port,
+    item.relationships.password.attributes?.password ?? &#34;no permission&#34;
+  );
+}
+</code></pre>
+<p>Both values are invented. A key without <code>database.view_password</code> prints <code>no permission</code>, because the password slot is a null resource.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The name: 3 to 48 characters, letters, numbers, dashes and underscores only, unique per server. The panel prefixes it with <code>s&lt;server-number&gt;_</code>, and the final name still fits within 48 characters.</li>
+<li><code>remote</code> must match its allowed characters: letters, numbers, underscore, dash, slash, dot, percent, colon.</li>
+<li>Your server has a maximum number of databases. Past it, create answers 400.</li>
+<li>Create is throttled: 2 per minute per server. Past it, 429.</li>
+<li>The whole client API allows 256 requests per minute per user. See <a href="/v1/api/overview/">Client API overview</a>.</li>
+<li>There is no web UI for databases in this fork. The API is the only way.</li>
+<li>Delete removes the database on the host for good. There is no undo.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>400 <code>DisplayException</code> — &#34;Cannot create additional databases on this server: limit has been reached.&#34;</strong> Your server already has its maximum number of databases. Delete one you no longer need, or ask support for a higher limit.</li>
+<li><strong>400 <code>NoSuitableDatabaseHostException</code> — &#34;No database host was found that meets the requirements for this server.&#34;</strong> The panel found no database host to place the database on. Ask support.</li>
+<li><strong>400 <code>DuplicateDatabaseNameException</code> — &#34;A database with that name already exists for this server.&#34;</strong> Pick another name. The check also runs against the final name, the one with the <code>s&lt;server-number&gt;_</code> prefix.</li>
+<li><strong>429 <code>ThrottleRequestsException</code> — &#34;Too Many Attempts.&#34;</strong> You created more than two databases within a minute. Wait a minute and retry.</li>
+<li><strong>Rotate or delete answers 404.</strong> The id must be one of this server&#39;s databases. Take it from the list or create response.</li>
+<li><strong>The password comes back as a null resource.</strong> Your key lacks <code>database.view_password</code>. The owner always has it. A subuser needs it granted.</li>
+<li><strong>Any other error.</strong> Errors use the standard client API body: <code>{&#34;errors&#34;: [{code, status, detail}]}</code>. Read it in <a href="/v1/api/overview/">Client API overview</a> or <a href="/v1/reference/errors/">Errors</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">Client API overview</a> — keys, the base URL, the envelope, the rate limit, the error body.</li>
+<li><a href="/v1/api/servers/">Servers API</a> — how to find your server&#39;s id.</li>
+<li><a href="/v1/api/subusers/">Subusers API</a> — granting database permissions to another person.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body in detail.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

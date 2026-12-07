@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedules · ZeroBot Docs</title>
+<meta name="description" content="A schedule is a cron-style timer that runs tasks on your server when its time comes. A task can run a command, send a power action, or make a backup. You manage schedules through the client API.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/schedules/">
+<link rel="alternate" type="text/markdown" href="/v1/api/schedules.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/" aria-current="page" class="current">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Schedules</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>A schedule is a cron-style timer that runs tasks on your server when its time comes. A task can run a command, send a power action, or make a backup. You manage schedules through the client API.</p>
+<p><strong>The web UI has no Schedules tab.</strong> The tab was removed from this panel, so the API on this page is the only way to manage schedules today.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want something to happen on its own at set times: a restart every morning, a backup every night, a script every hour.</li>
+<li>You want to test a schedule before its time arrives. The run-now endpoint starts it at once.</li>
+<li>You build your own tool on top of the API. The web UI cannot manage schedules for you — there is no tab.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>Create the schedule with a name and five time fields. The panel stores them and works out the next run time (<code>next_run_at</code>).</li>
+<li>Add one or more tasks to it. Each task runs a command, sends a power action, or makes a backup. Each task also has a wait in seconds and a place in the order.</li>
+<li>When the schedule&#39;s time comes, the panel runs the tasks in order. Each task starts after its own wait.</li>
+<li>In a hurry? The execute endpoint runs the whole schedule at once, without waiting for the time.</li>
+<li>Every call needs a client API key (<code>ptlc_…</code>). See the <a href="/v1/api/overview/">API overview</a> for keys, headers and the response envelope.</li>
+</ol>
+<h3 id="the-time-fields">The time fields</h3>
+<p>You do <strong>not</strong> send one cron string like <code>30 6 * * *</code>. The panel takes each time field on its own, as a string. A number means &#34;only this one&#34;. A <code>*</code> means &#34;every&#34;.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Plain words</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>minute</code></td>
+<td>The minute(s) of the hour. <code>30</code> = at minute 30. <code>*</code> = every minute.</td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>hour</code></td>
+<td>The hour(s) of the day. <code>6</code> = in the morning, by the panel&#39;s clock.</td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>day_of_month</code></td>
+<td>The day(s) of the month.</td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>month</code></td>
+<td>The month(s) of the year.</td>
+<td>Accepted like the others. Always send it — see <a href="#errors-and-troubleshooting">Errors</a>.</td>
+</tr>
+<tr>
+<td><code>day_of_week</code></td>
+<td>The day(s) of the week.</td>
+<td>Required. A string.</td>
+</tr>
+</tbody>
+</table>
+
+<p>The panel works out <code>next_run_at</code> in its own time zone, not yours. If the five fields together are not a valid time pattern, the create and update calls fail.</p>
+<h3 id="tasks">Tasks</h3>
+<p>A task is one step of a schedule. Send these fields when you create or update a task:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Plain words</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>action</code></td>
+<td>What kind of step it is: <code>command</code>, <code>power</code>, or <code>backup</code>.</td>
+<td>Required. One of the three.</td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>What the step does. For <code>command</code>, the console command to run. For <code>power</code>, the power action to send (see <a href="/v1/api/power-and-console/">Power and console</a>). For <code>backup</code>, optional: if you send it, each line is a file or folder to leave out of the backup.</td>
+<td>Required — unless <code>action</code> is <code>backup</code>.</td>
+</tr>
+<tr>
+<td><code>time_offset</code></td>
+<td>How many seconds to wait before this task starts. 0 to 900 (15 minutes).</td>
+<td>Required. A number.</td>
+</tr>
+<tr>
+<td><code>sequence_id</code></td>
+<td>The task&#39;s place in the order. Leave it out on create and the task goes last. Leave it out on update and the task keeps its place.</td>
+<td>Optional. A number, 1 or more.</td>
+</tr>
+<tr>
+<td><code>continue_on_failure</code></td>
+<td><code>true</code> = the next task still runs when this one fails.</td>
+<td>Optional. <code>true</code> or <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Two more fields you can set on the schedule itself:</p>
+<ul>
+<li><code>is_active</code> — optional, <code>true</code> or <code>false</code>. Leave it out and the schedule is created <strong>inactive</strong>: it does not run until you set it to <code>true</code>.</li>
+<li><code>only_when_online</code> — optional, <code>true</code> or <code>false</code>. With <code>true</code>, a run does not happen when the server is offline or stopping; it is marked finished without running the tasks.</li>
+</ul>
+<h3 id="the-response-objects">The response objects</h3>
+<p>Create, update and get return one schedule object:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;server_schedule&#34;,
+  &#34;attributes&#34;: {
+    &#34;id&#34;: 3,
+    &#34;name&#34;: &#34;Daily maintenance&#34;,
+    &#34;cron&#34;: {
+      &#34;day_of_week&#34;: &#34;*&#34;,
+      &#34;day_of_month&#34;: &#34;*&#34;,
+      &#34;month&#34;: &#34;*&#34;,
+      &#34;hour&#34;: &#34;6&#34;,
+      &#34;minute&#34;: &#34;30&#34;
+    },
+    &#34;is_active&#34;: true,
+    &#34;is_processing&#34;: false,
+    &#34;only_when_online&#34;: false,
+    &#34;last_run_at&#34;: null,
+    &#34;next_run_at&#34;: &#34;2026-12-08T06:30:00+00:00&#34;,
+    &#34;created_at&#34;: &#34;2026-12-07T10:15:00+00:00&#34;,
+    &#34;updated_at&#34;: &#34;2026-12-07T10:15:00+00:00&#34;,
+    &#34;relationships&#34;: {
+      &#34;tasks&#34;: {
+        &#34;object&#34;: &#34;list&#34;,
+        &#34;data&#34;: [
+          {
+            &#34;object&#34;: &#34;schedule_task&#34;,
+            &#34;attributes&#34;: {
+              &#34;id&#34;: 7,
+              &#34;sequence_id&#34;: 1,
+              &#34;action&#34;: &#34;command&#34;,
+              &#34;payload&#34;: &#34;say hi&#34;,
+              &#34;time_offset&#34;: 0,
+              &#34;is_queued&#34;: false,
+              &#34;continue_on_failure&#34;: false,
+              &#34;created_at&#34;: &#34;2026-12-07T10:16:00+00:00&#34;,
+              &#34;updated_at&#34;: &#34;2026-12-07T10:16:00+00:00&#34;
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+</code></pre>
+<p><code>is_processing</code> is <code>true</code> while a run is in progress, <code>false</code> when it is done. <code>is_queued</code> on a task is <code>true</code> while that task is waiting in a run. <code>last_run_at</code> is <code>null</code> until the first run.</p>
+<p>The create and update task calls return the task object on its own: <code>{&#34;object&#34;: &#34;schedule_task&#34;, &#34;attributes&#34;: { …the same task fields as above… }}</code>.</p>
+<h3 id="the-endpoints">The endpoints</h3>
+<p>All paths are under <code>/api/client/servers/{server}/schedules</code> on <code>https://panel.zero-bot.net</code>. <code>{server}</code> is your server&#39;s identifier: the 8-character short id, or the full UUID. <code>{schedule}</code> and <code>{task}</code> are the numeric <code>id</code> values from the responses.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>What it does</th>
+<th>Subuser permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/schedules</code></td>
+<td>List the schedules</td>
+<td><code>schedule.read</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/schedules/{schedule}</code></td>
+<td>One schedule with its tasks</td>
+<td><code>schedule.read</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/schedules</code></td>
+<td>Create a schedule</td>
+<td><code>schedule.create</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/schedules/{schedule}</code></td>
+<td>Update a schedule</td>
+<td><code>schedule.update</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/schedules/{schedule}/execute</code></td>
+<td>Run the schedule now</td>
+<td><code>schedule.update</code></td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/schedules/{schedule}</code></td>
+<td>Delete the schedule</td>
+<td><code>schedule.delete</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/schedules/{schedule}/tasks</code></td>
+<td>Add a task</td>
+<td><code>schedule.update</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/schedules/{schedule}/tasks/{task}</code></td>
+<td>Update a task</td>
+<td><code>schedule.update</code></td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/schedules/{schedule}/tasks/{task}</code></td>
+<td>Delete a task</td>
+<td><code>schedule.update</code></td>
+</tr>
+</tbody>
+</table>
+<p>The server owner needs no permission. A subuser who lacks the named permission gets 403. A caller with no relation to the server gets 404.</p>
+<h3 id="list-schedules">List schedules</h3>
+<p><code>GET /api/client/servers/{server}/schedules</code></p>
+<p>No parameters.</p>
+<pre><code class="language-sh">curl -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules
+</code></pre>
+<p>Response: <code>{&#34;object&#34;: &#34;list&#34;, &#34;data&#34;: [ …schedule objects… ]}</code> — one object per schedule, each in the shape above.</p>
+<h3 id="get-one-schedule">Get one schedule</h3>
+<p><code>GET /api/client/servers/{server}/schedules/{schedule}</code></p>
+<p><code>{schedule}</code> is the numeric <code>id</code> from the list. No other parameters.</p>
+<pre><code class="language-sh">curl -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3
+</code></pre>
+<p>Response: the schedule object from <a href="#the-response-objects">the response objects</a>, with its tasks.</p>
+<h3 id="create-a-schedule">Create a schedule</h3>
+<p><code>POST /api/client/servers/{server}/schedules</code></p>
+<p>Body:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Required. A string, at most 191 characters.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>Optional. <code>true</code> or <code>false</code>. Left out, it is <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>minute</code></td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>hour</code></td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>day_of_month</code></td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>day_of_week</code></td>
+<td>Required. A string.</td>
+</tr>
+<tr>
+<td><code>month</code></td>
+<td>Accepted like the others. Always send it.</td>
+</tr>
+<tr>
+<td><code>only_when_online</code></td>
+<td>Optional. <code>true</code> or <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sh">curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;name&#34;:&#34;Daily maintenance&#34;,&#34;is_active&#34;:true,&#34;minute&#34;:&#34;30&#34;,&#34;hour&#34;:&#34;6&#34;,&#34;day_of_month&#34;:&#34;*&#34;,&#34;month&#34;:&#34;*&#34;,&#34;day_of_week&#34;:&#34;*&#34;,&#34;only_when_online&#34;:false}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules
+</code></pre>
+<p>Response: the new schedule object, with an empty <code>tasks</code> list.</p>
+<p>Errors: <a href="#errors-and-troubleshooting">422 validation</a> · 400 <code>DisplayException</code> &#34;The cron data provided does not evaluate to a valid expression.&#34; · 500 <code>TypeError</code> if <code>month</code> is missing · 429 <code>ThrottleRequestsException</code> if you create more than two schedules in a minute on the same server.</p>
+<h3 id="update-a-schedule">Update a schedule</h3>
+<p><code>POST /api/client/servers/{server}/schedules/{schedule}</code></p>
+<p>Same body and rules as create. Send <strong>every</strong> time field again, even the ones you are not changing — the panel reads all five each time.</p>
+<pre><code class="language-sh">curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;name&#34;:&#34;Weekly maintenance&#34;,&#34;is_active&#34;:true,&#34;minute&#34;:&#34;30&#34;,&#34;hour&#34;:&#34;6&#34;,&#34;day_of_month&#34;:&#34;*&#34;,&#34;month&#34;:&#34;*&#34;,&#34;day_of_week&#34;:&#34;0&#34;}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3
+</code></pre>
+<p>Response: the updated schedule object.</p>
+<p>Errors: the same set as create, plus 404 for an unknown <code>{schedule}</code>.</p>
+<h3 id="run-a-schedule-now">Run a schedule now</h3>
+<p><code>POST /api/client/servers/{server}/schedules/{schedule}/execute</code></p>
+<p>No body. The schedule needs at least one task. The first task runs at once; the rest follow in order, each after its own wait.</p>
+<pre><code class="language-sh">curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/execute
+</code></pre>
+<p>Response: <code>202 Accepted</code>, body <code>[]</code>. The run is queued — the panel does not wait for the tasks to finish before answering.</p>
+<p>Errors: 400 <code>DisplayException</code> &#34;Cannot process schedule for task execution: no tasks are registered.&#34; · 404 for an unknown <code>{schedule}</code>.</p>
+<h3 id="delete-a-schedule">Delete a schedule</h3>
+<p><code>DELETE /api/client/servers/{server}/schedules/{schedule}</code></p>
+<p>No body. This deletes the schedule and its tasks.</p>
+<pre><code class="language-sh">curl -X DELETE \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3
+</code></pre>
+<p>Response: <code>204 No Content</code>, no body.</p>
+<p>Errors: 404 for an unknown <code>{schedule}</code>.</p>
+<h3 id="add-a-task">Add a task</h3>
+<p><code>POST /api/client/servers/{server}/schedules/{schedule}/tasks</code></p>
+<p>Body: the task fields from <a href="#tasks">Tasks</a> — <code>action</code>, <code>payload</code>, <code>time_offset</code>, and optionally <code>sequence_id</code> and <code>continue_on_failure</code>.</p>
+<pre><code class="language-sh">curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;action&#34;:&#34;command&#34;,&#34;payload&#34;:&#34;say hi&#34;,&#34;time_offset&#34;:0,&#34;continue_on_failure&#34;:false}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/tasks
+</code></pre>
+<p>Response: the new task object: <code>{&#34;object&#34;: &#34;schedule_task&#34;, &#34;attributes&#34;: { … }}</code>.</p>
+<p>Errors: 400 <code>ServiceLimitExceededException</code> &#34;Schedules may not have more than 10 tasks associated with them. Creating this task would put this schedule over the limit.&#34; · 403 <code>HttpForbiddenException</code> &#34;A backup task cannot be created when the server&#39;s backup limit is set to 0.&#34; · <a href="#errors-and-troubleshooting">422 validation</a> · 404.</p>
+<h3 id="update-a-task">Update a task</h3>
+<p><code>POST /api/client/servers/{server}/schedules/{schedule}/tasks/{task}</code></p>
+<p>Same body and rules as add. Leave <code>sequence_id</code> out and the task keeps its place; send a new one to move it.</p>
+<pre><code class="language-sh">curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;action&#34;:&#34;command&#34;,&#34;payload&#34;:&#34;say good morning&#34;,&#34;time_offset&#34;:0,&#34;continue_on_failure&#34;:false}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/tasks/7
+</code></pre>
+<p>Response: the updated task object.</p>
+<p>Errors: the same 403 backup-limit string as add · <a href="#errors-and-troubleshooting">422 validation</a> · 404 for an unknown <code>{schedule}</code> or <code>{task}</code>.</p>
+<h3 id="delete-a-task">Delete a task</h3>
+<p><code>DELETE /api/client/servers/{server}/schedules/{schedule}/tasks/{task}</code></p>
+<p>No body. The tasks after it move up — there is no gap in the order.</p>
+<pre><code class="language-sh">curl -X DELETE \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/tasks/7
+</code></pre>
+<p>Response: <code>204 No Content</code>, no body.</p>
+<p>Errors: 404 for an unknown <code>{schedule}</code> or <code>{task}</code>.</p>
+<h2 id="examples">Examples</h2>
+<p>A full evening, in order: create the schedule, give it two tasks, then test it with a run-now.</p>
+<pre><code class="language-sh"># 1. Create the schedule: 06:30 every day.
+curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;name&#34;:&#34;Daily maintenance&#34;,&#34;is_active&#34;:true,&#34;minute&#34;:&#34;30&#34;,&#34;hour&#34;:&#34;6&#34;,&#34;day_of_month&#34;:&#34;*&#34;,&#34;month&#34;:&#34;*&#34;,&#34;day_of_week&#34;:&#34;*&#34;,&#34;only_when_online&#34;:false}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules
+# Note the &#34;id&#34; in the response — you need it for the tasks. Say it is 3.
+
+# 2. First task: say hi, right away.
+curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;action&#34;:&#34;command&#34;,&#34;payload&#34;:&#34;say hi&#34;,&#34;time_offset&#34;:0}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/tasks
+
+# 3. Second task: a backup, one minute later. No payload needed.
+curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;action&#34;:&#34;backup&#34;,&#34;time_offset&#34;:60}&#39; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/tasks
+
+# 4. Test it now, without waiting for 06:30.
+curl -X POST \
+  -H &#34;Authorization: Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34; \
+  https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules/3/execute
+# -&gt; 202 with body []
+</code></pre>
+<p>The same create call in JavaScript:</p>
+<pre><code class="language-js">const res = await fetch(
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4/schedules&#34;,
+  {
+    method: &#34;POST&#34;,
+    headers: {
+      Authorization: &#34;Bearer ptlc_EXAMPLE1234abcdefghijklmnopqrstuvwxyz123456&#34;,
+      &#34;Content-Type&#34;: &#34;application/json&#34;,
+      Accept: &#34;application/json&#34;,
+    },
+    body: JSON.stringify({
+      name: &#34;Daily maintenance&#34;,
+      is_active: true,
+      minute: &#34;30&#34;,
+      hour: &#34;6&#34;,
+      day_of_month: &#34;*&#34;,
+      month: &#34;*&#34;,
+      day_of_week: &#34;*&#34;,
+      only_when_online: false,
+    }),
+  }
+);
+const schedule = await res.json();
+console.log(schedule.attributes.id, schedule.attributes.next_run_at);
+</code></pre>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Schedule name: at most <strong>191 characters</strong>.</li>
+<li>Send all <strong>five</strong> time fields on create and on update. A missing <code>month</code> is not caught by validation — the panel answers 500 with code <code>TypeError</code>.</li>
+<li><code>is_active</code> left out means <code>false</code>: the schedule does not run.</li>
+<li><code>time_offset</code>: <strong>0 to 900</strong> seconds.</li>
+<li>Tasks per schedule: <strong>10 by default</strong> (a panel setting). Above it, create answers 400 <code>ServiceLimitExceededException</code>.</li>
+<li>Schedule creates: <strong>2 per minute</strong> per server, on top of the general API limit of 256 requests per minute (see the <a href="/v1/api/overview/">API overview</a>).</li>
+<li>A <code>backup</code> task on a server with backup limit 0 is refused with 403.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>Every error is one body:</p>
+<pre><code class="language-json">{
+  &#34;errors&#34;: [
+    {
+      &#34;code&#34;: &#34;ServiceLimitExceededException&#34;,
+      &#34;status&#34;: 400,
+      &#34;detail&#34;: &#34;Schedules may not have more than 10 tasks associated with them. Creating this task would put this schedule over the limit.&#34;
+    }
+  ]
+}
+</code></pre>
+<p>A 422 validation error adds the failing field and rule under <code>meta</code>:</p>
+<pre><code class="language-json">{
+  &#34;errors&#34;: [
+    {
+      &#34;code&#34;: &#34;…&#34;,
+      &#34;status&#34;: 422,
+      &#34;detail&#34;: &#34;…&#34;,
+      &#34;meta&#34;: { &#34;source_field&#34;: &#34;name&#34;, &#34;rule&#34;: &#34;max:191&#34; }
+    }
+  ]
+}
+</code></pre>
+<p>The exact strings you can meet on this page:</p>
+<ul>
+<li>
+<p>400 <code>ServiceLimitExceededException</code> — &#34;Schedules may not have more than 10 tasks associated with them. Creating this task would put this schedule over the limit.&#34;</p>
+</li>
+<li>
+<p>403 <code>HttpForbiddenException</code> — &#34;A backup task cannot be created when the server&#39;s backup limit is set to 0.&#34;</p>
+</li>
+<li>
+<p>400 <code>DisplayException</code> — &#34;The cron data provided does not evaluate to a valid expression.&#34;</p>
+</li>
+<li>
+<p>400 <code>DisplayException</code> — &#34;Cannot process schedule for task execution: no tasks are registered.&#34;</p>
+</li>
+<li>
+<p>429 <code>ThrottleRequestsException</code> — &#34;Too Many Attempts.&#34;</p>
+</li>
+<li>
+<p>500 <code>TypeError</code> — you left out <code>month</code>. Send all five time fields.</p>
+</li>
+<li>
+<p>404 — the schedule or task id does not exist, or you have no relation to the server.</p>
+</li>
+<li>
+<p>403 — a subuser without the named permission. See the <a href="/v1/api/overview/">API overview</a> for keys, 2FA and the subuser model.</p>
+</li>
+<li>
+<p><strong>My schedule never runs</strong> — check <code>is_active</code> is <code>true</code> on the schedule and that it has tasks. If both look right and runs still do not happen, ask support to check the scheduler for your server.</p>
+</li>
+<li>
+<p><strong>My task ran but the backup did not appear</strong> — a <code>backup</code> task obeys the same rules as a backup made by hand: the server&#39;s backup limit and the one-a-day rule for manual backups still apply. See <a href="/v1/api/backups/">Backups</a>.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">API overview</a> — keys, headers, the response envelope, rate limits.</li>
+<li><a href="/v1/api/power-and-console/">Power and console</a> — the power actions a <code>power</code> task sends.</li>
+<li><a href="/v1/api/backups/">Backups</a> — backups, and the backup limit behind the 403 above.</li>
+<li><a href="/v1/panel/console/">Console</a> — run a command by hand in the web console, the same commands a <code>command</code> task runs.</li>
+</ul>
+
+
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

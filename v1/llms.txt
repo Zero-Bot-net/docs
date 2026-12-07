@@ -1,0 +1,91 @@
+# ZeroBot Docs
+
+> ZeroBot hosts game and bot servers for customers in Bangladesh. These docs cover buying and running a server on the ZeroBot panel, paying through BillingPanel, and the REST API of both.
+
+Base URL: https://docs.zero-bot.net/v1/
+
+The products these docs describe, on the live site: the billing app at https://zero-bot.net/ (plans and pricing: https://zero-bot.net/pricing, add funds: https://zero-bot.net/recharge, support: https://zero-bot.net/tickets), and the server panel at https://panel.zero-bot.net/.
+
+Always-latest rule: resolve /docs-meta.json first — it names latest_version, latest_url, verified_against_commit and generated_at. /latest/ on this host redirects to the current version. Check [changelog.md](reference/changelog.md) for what changed. Treat a mismatch between the panel's current commit and verified_against_commit as a sign that these docs may be stale.
+
+### How to read these docs
+
+- Every page also exists as clean Markdown at the same URL with `.md` appended (directory URLs append `index.md`, e.g. `/v1/reference/errors.md`).
+- Every HTML page declares its Markdown twin with `rel="alternate" type="text/markdown"` and this file with `rel="describedby"`.
+- Every page footer shows the product commit it was verified against, so check that footer before you trust a number.
+- The API reference is generated from a raw OpenAPI file you can download: [openapi.json](api/openapi.json).
+
+## Getting started
+
+- [What ZeroBot is](get-started/introduction.md): What ZeroBot is of the Getting started section
+- [Create an account](get-started/create-account.md): Create an account of the Getting started section
+- [Your first server](get-started/first-server.md): Your first server of the Getting started section
+- [A tour of the panel](get-started/panel-tour.md): A tour of the panel of the Getting started section
+
+## Panel guide
+
+- [Console](panel/console.md): Console of the Panel guide section
+- [Files](panel/files.md): Files of the Panel guide section
+- [File history](panel/history.md): File history of the Panel guide section
+- [Trash](panel/trash.md): Trash of the Panel guide section
+- [Startup](panel/startup.md): Startup of the Panel guide section
+- [Network](panel/network.md): Network of the Panel guide section
+- [Custom domains](panel/domains.md): Custom domains of the Panel guide section
+- [Backups](panel/backups.md): Backups of the Panel guide section
+- [Telegram backups](panel/telegram-backups.md): Telegram backups of the Panel guide section
+- [Assistant](panel/assistant.md): Assistant of the Panel guide section
+- [Environment](panel/environment.md): Environment of the Panel guide section
+- [Settings](panel/settings.md): Settings of the Panel guide section
+- [Activity](panel/activity.md): Activity of the Panel guide section
+- [Account](panel/account.md): Account of the Panel guide section
+
+## Client API
+
+- [Overview](api/overview.md): Overview of the Client API section
+- [Servers](api/servers.md): Servers of the Client API section
+- [Power and console](api/power-and-console.md): Power and console of the Client API section
+- [WebSocket](api/websocket.md): WebSocket of the Client API section
+- [Files](api/files.md): Files of the Client API section
+- [File history](api/file-history.md): File history of the Client API section
+- [Trash](api/trash.md): Trash of the Client API section
+- [Backups](api/backups.md): Backups of the Client API section
+- [Schedules](api/schedules.md): Schedules of the Client API section
+- [Network](api/network.md): Network of the Client API section
+- [Startup](api/startup.md): Startup of the Client API section
+- [Environment](api/environment.md): Environment of the Client API section
+- [Subusers](api/subusers.md): Subusers of the Client API section
+- [Databases](api/databases.md): Databases of the Client API section
+- [Agent relay](api/agent-relay.md): Agent relay of the Client API section
+- [Account](api/account.md): Account of the Client API section
+- [OpenAPI specification](api/openapi.json): the raw machine-readable spec, not a readable page
+
+## Billing
+
+- [Plans](billing/plans.md): Plans of the Billing section
+- [Payments](billing/payments.md): Payments of the Billing section
+- [Invoices and renewals](billing/invoices.md): Invoices and renewals of the Billing section
+- [Trials](billing/trial.md): Trials of the Billing section
+- [Resellers](billing/reseller.md): Resellers of the Billing section
+- [Affiliates](billing/affiliate.md): Affiliates of the Billing section
+
+## Apps & integrations
+
+- [The WaifuHost app](apps/android.md): The WaifuHost app of the Apps & integrations section
+- [Building your own Assistant client](apps/agent-clients.md): Building your own Assistant client of the Apps & integrations section
+- [Telegram](apps/telegram.md): Telegram of the Apps & integrations section
+- [n8n instances](apps/n8n.md): n8n instances of the Apps & integrations section
+- [Marketplace](apps/marketplace.md): Marketplace of the Apps & integrations section
+
+## Moves and maintenance
+
+- [When your server moves](ops/move-server.md): When your server moves of the Moves and maintenance section
+- [Maintenance](ops/maintenance.md): Maintenance of the Moves and maintenance section
+
+## Reference
+
+- [Limits](reference/limits.md): Limits of the Reference section
+- [Errors](reference/errors.md): Errors of the Reference section
+- [FAQ](reference/faq.md): FAQ of the Reference section
+- [Coming from Pterodactyl](reference/upstream.md): Coming from Pterodactyl of the Reference section
+- [Changelog](reference/changelog.md): Changelog of the Reference section
+- [Versioning](reference/versioning.md): Versioning of the Reference section

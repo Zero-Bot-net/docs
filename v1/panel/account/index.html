@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · ZeroBot Docs</title>
+<meta name="description" content="The account area holds the panel pages that are about you, not about oneserver. It has five pages:">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/account/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/account.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/" aria-current="page" class="current">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Account</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The account area holds the panel pages that are about <strong>you</strong>, not about one
+server. It has five pages:</p>
+<ul>
+<li><strong>Overview</strong> — <code>/account</code></li>
+<li><strong>API keys</strong> — <code>/account/api</code></li>
+<li><strong>SSH keys</strong> — <code>/account/ssh</code></li>
+<li><strong>Deleted servers</strong> — <code>/account/deleted-servers</code></li>
+<li><strong>Account activity</strong> — <code>/account/activity</code></li>
+</ul>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Open the account area when you want to:</p>
+<ul>
+<li>let a script or app use the panel for you — make an <strong>API key</strong>;</li>
+<li>add an SSH key to your account;</li>
+<li>look at a server that was deleted;</li>
+<li>see what happened on your account.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="finding-it">Finding it</h3>
+<ul>
+<li><strong>On a computer:</strong> the top bar shows your avatar. Its tooltip says
+&#34;Account Settings&#34;. Click it.</li>
+<li><strong>On a phone:</strong> open the drawer menu. It shows your username and email.
+Tap <strong>Account</strong>.</li>
+</ul>
+<p>The first page is the <strong>overview</strong> (<code>/account</code>). The other pages appear as
+tabs in the account area.</p>
+<p>In the drawer menu (on a phone), the <strong>Dark mode</strong> switch turns the dark
+theme on and off.</p>
+<h3 id="the-overview-page">The overview page</h3>
+<p>The overview (<code>/account</code>) is your account&#39;s front page.</p>
+<p>There is no way to change your email address from the panel. The form for it
+is not shown anywhere in this interface, and the API behind it is switched
+off.</p>
+<p><strong>TODO-VERIFY:</strong> the exact boxes on the overview page. The fact sheets record
+only its route and the missing email form — the page component was not read
+line by line.</p>
+<h3 id="api-keys">API keys</h3>
+<p>An API is a set of web addresses a program can call to do what you do by
+clicking. The panel&#39;s API for customers is called the client API. An <strong>API
+key</strong> lets a program call it as you — no browser, no password.</p>
+<p><strong>What a key looks like.</strong> A key is one string with two parts:</p>
+<ul>
+<li>The first part says who you are. It starts with <code>ptlc_</code> and then has 11
+more characters — 16 characters in all, like <code>ptlc_XXXXXXXXXXX</code>. The panel
+reads these 16 characters to find your account.</li>
+<li>The second part is the proof. It is a secret of 32 characters.</li>
+</ul>
+<p>A program sends both parts joined together, so a full key is 48 characters.</p>
+<p><strong>Making a key.</strong> Open the <strong>API keys</strong> page (<code>/account/api</code>) and use its
+create form. The panel hands back the key&#39;s identifier and its secret — in
+the API, the secret comes back in the response as <code>meta.secret_token</code>. Keep
+the secret somewhere safe. Anyone who has the full key can use the panel as
+you.</p>
+<p><strong>2FA and keys.</strong> Two-factor auth (2FA) is the second step at login, a code
+you enter after your password. If 2FA is on for your account, a key that is
+not allowed to skip 2FA does not work: every call with it fails with error
+400, named <code>TwoFactorAuthRequiredException</code> — the panel saying &#34;two-factor
+auth is required&#34;. A key can be allowed to skip 2FA. A key with that mark
+keeps working while 2FA is on.</p>
+<p><strong>The other kind of key.</strong> Keys that start with <code>ptla_</code> are application keys
+— a different family, not for the client API. There they are refused with
+error 403. Give your program a <code>ptlc_</code> key.</p>
+<p><strong>What a key can reach.</strong> A call made with your key is treated as a call made
+by you:</p>
+<ul>
+<li>Your own servers: open.</li>
+<li>A server you are a subuser of — someone the owner let in with limited
+permissions: your permissions are checked. A missing permission gives
+error 403.</li>
+<li>A server you have no relation to: error 404, as if it did not exist.</li>
+</ul>
+<p><strong>TODO-VERIFY:</strong> the exact button labels and fields on the <code>/account/api</code>
+page, including where a key&#39;s skip-2FA mark is set, and whether the secret is
+shown only once.</p>
+<h3 id="ssh-keys">SSH keys</h3>
+<p>The <strong>SSH keys</strong> page (<code>/account/ssh</code>) holds the SSH keys of your account.
+An SSH key is a pair: you keep the private half on your device and give the
+public half to the service you connect to, and it lets you in without a
+password.</p>
+<p><strong>TODO-VERIFY:</strong> what the panel uses account SSH keys for, and the page&#39;s
+exact controls. The fact sheets record only this page&#39;s route.</p>
+<h3 id="deleted-servers">Deleted servers</h3>
+<p>When a server of yours is deleted, it shows up here. The <strong>Deleted servers</strong>
+page (<code>/account/deleted-servers</code>) lists your deleted servers.</p>
+<p>You see this tab only when there is something in it. With no deleted servers
+it is hidden entirely — the panel even treats a failed load the same as an
+empty list, so the tab never shows.</p>
+<p><strong>TODO-VERIFY:</strong> what a deleted-server entry shows and what the page lets
+you do with it. The fact sheets record the route and the hide rule only.</p>
+<h3 id="account-activity">Account activity</h3>
+<p>The <strong>Account activity</strong> page (<code>/account/activity</code>) is a log for your account
+— what happened there.</p>
+<p>For the activity log of a single server, open that server&#39;s <strong>Activity</strong>
+page: <a href="/v1/panel/activity/">Activity</a>.</p>
+<p><strong>TODO-VERIFY:</strong> what an entry on the account activity page looks like and
+which filters it has. The fact sheets record only this page&#39;s route.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="make-an-api-key-for-a-script">Make an API key for a script</h3>
+<ol>
+<li>Click your avatar in the top bar — the tooltip says &#34;Account Settings&#34;.</li>
+<li>Open the <strong>API keys</strong> page (<code>/account/api</code>).</li>
+<li>Create a key with the page&#39;s form.</li>
+<li>Copy the identifier and the secret. Keep the secret somewhere safe.</li>
+<li>In your program, send the key with each API call. The
+<a href="/v1/api/overview/">API overview</a> shows the exact format.</li>
+</ol>
+
+
+<h3 id="find-a-deleted-server">Find a deleted server</h3>
+<ol>
+<li>Click your avatar in the top bar.</li>
+<li>If you have deleted servers, the <strong>Deleted servers</strong> tab is there. Open
+it.</li>
+<li>The page lists them.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>An account can hold at most <strong>25 API keys</strong>.</li>
+<li>A key is <code>ptlc_</code> plus 11 characters (who you are) plus a 32-character
+secret (the proof). A program sends both parts joined together.</li>
+<li>Anyone who has your full key can use the panel as you. Treat it like a
+password.</li>
+<li>With 2FA on, only keys allowed to skip 2FA work. Every call with another
+key fails with error 400 (<code>TwoFactorAuthRequiredException</code>).</li>
+<li><code>ptla_</code> application keys do not work on the client API — error 403.</li>
+<li>You cannot change your email address from the panel.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p><strong>Error 400, <code>TwoFactorAuthRequiredException</code>.</strong> 2FA is on and the key is not
+allowed to skip it. Use a key that is.</p>
+<p><strong>Error 403 with a <code>ptla_</code> key.</strong> That is an application key, not a client
+key. Make a <code>ptlc_</code> key on the API keys page and use that instead.</p>
+<p><strong>Error 403 on a server you help manage.</strong> You are a subuser of that server,
+and your account lacks the permission for that call.</p>
+<p><strong>Error 404 for a server.</strong> Your account has no relation to that server, so
+the panel answers as if the server did not exist.</p>
+<p><strong>You looked for a way to change your email and found none.</strong> There is none.
+Email change is not reachable in this panel, and the API for it is off.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">API overview</a> — how a program calls the panel: the
+base URL, the auth header, rate limits.</li>
+<li><a href="/v1/api/account/">Account (client API)</a> — the same account pages through
+the API.</li>
+<li><a href="/v1/panel/activity/">Activity</a> — the activity log of a single server.</li>
+<li><a href="/v1/get-started/create-account/">Create an account</a> — sign-up, sign-in,
+2FA and password reset.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

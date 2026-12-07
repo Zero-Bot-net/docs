@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network · ZeroBot Docs</title>
+<meta name="description" content="The Network tab lists your server&#39;s allocations. An allocation is an address plus a port that your bot or app can listen on. Your server has an allowance of allocations, and this tab is where you use it.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/network/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/network.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/" aria-current="page" class="current">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Network</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The Network tab lists your server&#39;s allocations. An allocation is an address plus a port that your bot or app can listen on. Your server has an allowance of allocations, and this tab is where you use it.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>You need this tab when you:</p>
+<ul>
+<li>set up a bot or an app and need to know where it should listen;</li>
+<li>want to tell someone the address to connect to;</li>
+<li>have room left and want another port.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Open your server in the panel, then click <strong>Network</strong> in the top bar.</p>
+<p>Each row is one allocation. A row has four parts:</p>
+<ol>
+<li><strong>The address.</strong> The small label under it says <strong>Hostname</strong> or <strong>IP Address</strong>. Click the address to copy it. When the label says <strong>Hostname</strong> and the hostname is not the same as the IP, a second value follows, also labeled <strong>IP Address</strong> — that is the raw IP.</li>
+<li><strong>The port.</strong> The port that goes with the address above it.</li>
+<li><strong>Notes.</strong> A text box for your own note, for example what you use this port for. The note saves by itself after you stop typing. There is no save button.</li>
+<li><strong>The buttons.</strong> One row shows a greyed-out <strong>Primary</strong> button. That row is the primary allocation. Every other row shows <strong>Make Primary</strong> and <strong>Delete</strong>.</li>
+</ol>
+<p><strong>Make one primary.</strong> Click <strong>Make Primary</strong> on a row. That allocation becomes the primary one. The primary allocation is the address the outside world should use to reach your server. Only one allocation can be primary at a time.</p>
+<p><strong>Add one.</strong> The bottom of the tab shows a line like &#34;You are currently using X of Y allowed allocations for this server.&#34; X is how many you use. Y is your allowance. Click <strong>Create Allocation</strong> to get a new allocation. The new row appears right away. The button is only there while you still have room.</p>
+<p><strong>Delete one.</strong> Click <strong>Delete</strong> on a row to remove that allocation.</p>
+
+<p>Below the allocations you may also see a <strong>Custom domains</strong> box. It has its own page: <a href="/v1/panel/domains/">Custom domains</a>.</p>
+<h2 id="examples">Examples</h2>
+
+<p><strong>Find the address for your bot.</strong></p>
+<ol>
+<li>Open your server, then click <strong>Network</strong>.</li>
+<li>Find the row with the greyed-out <strong>Primary</strong> button.</li>
+<li>Click the address to copy it, and note the port next to it.</li>
+</ol>
+<p><strong>Connect a Telegram bot (invented example).</strong></p>
+<p>Say the primary row shows the address <code>10.0.0.1</code> and the port <code>25565</code>. This is an example — your own address and port will differ. Run your bot so that it listens on the port of the primary allocation. The address the outside world then uses for your bot is <code>10.0.0.1:25565</code>.</p>
+
+<p><strong>Add a second port and make it primary.</strong></p>
+<ol>
+<li>At the bottom, click <strong>Create Allocation</strong>. A new row appears.</li>
+<li>Click <strong>Make Primary</strong> on the new row. It is now the primary allocation.</li>
+</ol>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Your allowance is per server. The &#34;X of Y&#34; line shows your numbers. There is no fixed number for all servers.</li>
+<li>When your allowance is full, the count line stays but the <strong>Create Allocation</strong> button is gone.</li>
+<li>Only one allocation is primary at a time.</li>
+<li>What you see depends on your permissions. Create, make primary and delete are separate permissions. Without the create permission you see no count line and no <strong>Create Allocation</strong> button. Without delete or update, the row buttons are hidden.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>A button is missing.</strong> You may not have that permission on this server. Create, make primary and delete each have their own permission.</li>
+<li>No other error case on this tab is verified yet.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/domains/">Custom domains</a> — point a domain name at your server.</li>
+<li><a href="/v1/api/network/">Network in the client API</a> — do the same things over the API.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

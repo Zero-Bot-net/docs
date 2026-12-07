@@ -1,0 +1,17 @@
+{
+  "latest_version": "v1",
+  "latest_url": "/v1/",
+  "versions": [
+    {
+      "version": "v1",
+      "url": "/v1/",
+      "aliases": [
+        "latest"
+      ],
+      "verified_against_commit": "54a24c1f6064db4bafffaa9b3f99a89f30a15b0c",
+      "generated_at": "2026-12-07T12:36:48Z"
+    }
+  ],
+  "changelog_url": "/v1/reference/changelog.md",
+  "openapi": "/v1/api/openapi.json"
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · ZeroBot Docs</title>
+<meta name="description" content="The account API is the part of the client API that is about you, not about one server: who you are, your client API keys, your SSH keys, your account activity, and the servers you pinned to the top. All of it lives under /api/client/account.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/account/">
+<link rel="alternate" type="text/markdown" href="/v1/api/account.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/" aria-current="page" class="current">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Account</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The account API is the part of the client API that is about you, not about one server: who you are, your client API keys, your SSH keys, your account activity, and the servers you pinned to the top. All of it lives under <code>/api/client/account</code>.</p>
+<p>To do the same things by clicking, use the panel&#39;s Account pages: <a href="/v1/panel/account/">Account in the panel</a>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use these endpoints when you manage your account from a script or an app and want to:</p>
+<ul>
+<li>check which account a key belongs to;</li>
+<li>list your client API keys, for example before you replace one;</li>
+<li>list the SSH keys stored on your account;</li>
+<li>read your account&#39;s activity log from a program;</li>
+<li>read or save the order of your pinned servers.</li>
+</ul>
+<p>You need a client API key (a <code>ptlc_</code> key). See <a href="/v1/api/overview/">Client API overview</a> for keys, the base URL and the rate limit.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Every call on this page uses the same base path:</p>
+<pre><code>https://panel.zero-bot.net/api/client/account
+</code></pre>
+<p>Put your key in the Authorization header. The key below is invented:</p>
+<pre><code>Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk
+</code></pre>
+<p>Responses use the standard client API envelope, and errors use the standard error body. Both are explained in <a href="/v1/api/overview/">Client API overview</a>.</p>
+<p><strong>TODO-VERIFY — two gaps.</strong> The fact sheets verify the routes, the list shapes and the field names shown below. Not yet verified: the field names inside the <code>attributes</code> of <code>GET /account</code> (your account record), and the entry fields of the activity list. No such field names are shown on this page.</p>
+<p>The account area also has write routes — password change, two-factor setup and disable, key create and delete, SSH key add and remove. Their request bodies are not in the fact sheets, so this page documents none of them. The panel&#39;s Account pages do these actions for you: <a href="/v1/panel/account/">Account in the panel</a>. One thing is worth knowing up front: you cannot change your account email. The route exists but is disabled, and the panel shows no email-change form.</p>
+<h3 id="get-account--who-you-are">GET /account — who you are</h3>
+<p>Tells you which account the key in your header belongs to. The response is a <code>user</code> object whose <code>attributes</code> are your account record.</p>
+<p>The web panel never calls this endpoint. A panel page arrives with your user already inside it — the panel puts it there when it builds the page — so this call exists for API clients only.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/account&#34;
+</code></pre>
+<p>Response shape:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;user&#34;,
+  &#34;attributes&#34;: { }
+}
+</code></pre>
+<p><code>attributes</code> holds your account record. Its field names are not documented yet — see the TODO-VERIFY note above. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="get-accountapi-keys--your-client-api-keys">GET /account/api-keys — your client API keys</h3>
+<p>Lists the client API keys on your account. Each entry carries five fields: <code>identifier</code>, <code>description</code>, <code>allowed_ips</code>, <code>last_used_at</code> and <code>created_at</code>.</p>
+<p>This list has no pagination block: the response carries only <code>object</code> and <code>data</code>. A long key list arrives whole, in one page.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/account/api-keys&#34;
+</code></pre>
+<p>Example response — the field names are verified, the values are invented:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;api_key&#34;,
+      &#34;attributes&#34;: {
+        &#34;identifier&#34;: &#34;example0001&#34;,
+        &#34;description&#34;: &#34;backup script&#34;,
+        &#34;allowed_ips&#34;: null,
+        &#34;last_used_at&#34;: null,
+        &#34;created_at&#34;: &#34;2026-01-01T00:00:00+00:00&#34;
+      }
+    }
+  ]
+}
+</code></pre>
+<p>Creating and deleting keys is a panel action. The panel&#39;s API-keys page does it for you — see <a href="/v1/panel/account/">Account in the panel</a>. What the fact sheets carry about keys:</p>
+<ul>
+<li>an account can have at most 25 client keys;</li>
+<li>a key is <code>ptlc_</code> followed by an 11-character identifier and a 32-character secret, and you send the whole key as the Bearer value;</li>
+<li>if two-factor login (2FA) is on for your account, a key without the 2FA-skip flag is refused: the API answers <code>400</code> with code <code>TwoFactorAuthRequiredException</code>. Keys that skip 2FA keep working.</li>
+</ul>
+<p>Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="get-accountssh-keys--your-ssh-keys">GET /account/ssh-keys — your SSH keys</h3>
+<p>Lists the SSH keys stored on your account. Each entry carries four fields: <code>name</code>, <code>fingerprint</code>, <code>public_key</code> and <code>created_at</code>. The list has the same shape as the keys list: <code>object</code>, <code>data</code>, and no pagination block.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/account/ssh-keys&#34;
+</code></pre>
+<p>Example response — the field names are verified, the values are invented:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;ssh_key&#34;,
+      &#34;attributes&#34;: {
+        &#34;name&#34;: &#34;my-laptop&#34;,
+        &#34;fingerprint&#34;: &#34;SHA256:example&#34;,
+        &#34;public_key&#34;: &#34;ssh-ed25519 AAAAExampleInventedKey&#34;,
+        &#34;created_at&#34;: &#34;2026-01-01T00:00:00+00:00&#34;
+      }
+    }
+  ]
+}
+</code></pre>
+<p>Adding and removing SSH keys is also a panel action — the panel has an SSH-keys page under Account. See <a href="/v1/panel/account/">Account in the panel</a>. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="get-accountactivity--your-accounts-activity-log">GET /account/activity — your account&#39;s activity log</h3>
+<p>Reads the activity log of your account: what was done, to which server, and when. It takes these parameters:</p>
+<ul>
+<li><code>per_page</code> — how many entries one page shows. The default is 25, the maximum is 100.</li>
+<li><code>filter[event]</code> — keep only the entries whose event matches.</li>
+<li><code>sort</code> — sort by time. The verified value is <code>timestamp</code>.</li>
+<li><code>include=actor</code> — adds who did each entry, as a relationship on the entry.</li>
+</ul>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/account/activity?per_page=25&amp;include=actor&#34;
+</code></pre>
+<p>Response: a list in the standard envelope. The entry fields are not documented yet — see the TODO-VERIFY note above.</p>
+<p>Each server also has its own activity endpoint, <code>/api/client/servers/{server}/activity</code>. The panel&#39;s view of that one is the server&#39;s Activity tab: <a href="/v1/panel/activity/">Activity</a>. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="get-accountpins--your-pinned-servers">GET /account/pins — your pinned servers</h3>
+<p>Pinned servers are the ones you starred on the dashboard. In the panel you click the star — &#34;Pin to the top&#34; — and drag the row, or use its arrows, to reorder.</p>
+<pre><code class="language-bash">curl -sS \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  &#34;https://panel.zero-bot.net/api/client/account/pins&#34;
+</code></pre>
+<p>Response: the <code>data</code> field of the response is the array of pinned server ids, in the order you chose. The two ids below are invented. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h3 id="put-accountpins--save-the-pin-order">PUT /account/pins — save the pin order</h3>
+<p>Saves the whole pinned list in one call. Whatever array you send becomes the full list. The call replaces the list; it does not add to it.</p>
+<pre><code class="language-bash">curl -sS -X PUT \
+  -H &#34;Authorization: Bearer ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;servers&#34;:[&#34;a1b2c3d4-0000-4000-8000-000000000002&#34;,&#34;a1b2c3d4-0000-4000-8000-000000000001&#34;]}&#39; \
+  &#34;https://panel.zero-bot.net/api/client/account/pins&#34;
+</code></pre>
+<p>The body is one field, <code>servers</code>, holding every pinned server id in the new order. The values above are invented. The panel&#39;s own client sends this call and reads nothing back from it, so the response body is not documented. Errors: the standard error body, see <a href="/v1/api/overview/">Client API overview</a>.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="pin-a-server-to-the-top-step-by-step">Pin a server to the top, step by step</h3>
+<ol>
+<li>Call <code>GET /pins</code>. You get the array of pinned server ids in your current order.</li>
+<li>Build a new array: the server you want on top first, then the rest in the order you want.</li>
+<li>Call <code>PUT /pins</code> with <code>{&#34;servers&#34;: [...]}</code> — the whole array.</li>
+<li>Call <code>GET /pins</code> again to check: the array now matches what you sent.</li>
+</ol>
+<h3 id="keys-ssh-keys-and-pins-in-javascript">Keys, SSH keys and pins in JavaScript</h3>
+<pre><code class="language-js">const base = &#34;https://panel.zero-bot.net/api/client/account&#34;;
+const key = &#34;ptlc_example0001Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk&#34;;
+
+for (const path of [&#34;/api-keys&#34;, &#34;/ssh-keys&#34;, &#34;/pins&#34;]) {
+  const res = await fetch(base + path, {
+    headers: { Authorization: &#34;Bearer &#34; + key },
+  });
+  console.log(path, res.status);
+  console.log(await res.text());
+}
+</code></pre>
+<p>Both values are invented. The script prints the raw JSON of each list.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>An account can have at most 25 client API keys.</li>
+<li>A client key is <code>ptlc_</code> + an 11-character identifier + a 32-character secret. You send the whole key as the Bearer value.</li>
+<li>With 2FA on, a key without the 2FA-skip flag gets <code>400 TwoFactorAuthRequiredException</code>.</li>
+<li>The activity list shows at most 100 entries per page. The default is 25.</li>
+<li>The keys and SSH-keys lists have no pagination block. They arrive whole.</li>
+<li><code>PUT /pins</code> replaces the whole list. The pins pair has only these two calls; pinning or unpinning one server is a panel click.</li>
+<li>You cannot change your account email. The route is disabled, and the panel shows no email-change form.</li>
+<li>The client API allows 256 requests per minute per user. See <a href="/v1/api/overview/">Client API overview</a>.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong><code>401</code> with code <code>AuthenticationException</code>.</strong> The key in your header is missing or wrong.</li>
+<li><strong><code>403</code> with code <code>AccessDeniedHttpException</code>.</strong> You used a <code>ptla_</code> application key. Client routes need a <code>ptlc_</code> client key.</li>
+<li><strong><code>400</code> with code <code>TwoFactorAuthRequiredException</code>.</strong> Two-factor login is on for your account, and this key does not skip 2FA. Use a key with the 2FA-skip flag.</li>
+<li><strong><code>429</code> with code <code>ThrottleRequestsException</code></strong>, detail &#34;Too Many Attempts.&#34; You passed the rate limit of 256 requests per minute. Wait and try again.</li>
+<li><strong>The pins did not save.</strong> <code>PUT /pins</code> replaces the whole list. Send every pinned server id, not just the new one, in the order you want.</li>
+<li><strong>The keys list has no pagination block.</strong> That is how this list works: the response carries <code>object</code> and <code>data</code> only.</li>
+<li><strong>Any other error.</strong> Errors use the standard client API body: <code>{&#34;errors&#34;: [{code, status, detail}]}</code>. Read it in <a href="/v1/api/overview/">Client API overview</a> or <a href="/v1/reference/errors/">Errors</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/account/">Account in the panel</a> — the same surface by clicking: keys, 2FA, SSH keys, deleted servers.</li>
+<li><a href="/v1/api/overview/">Client API overview</a> — keys, the base URL, the envelope, the rate limit, the error body.</li>
+<li><a href="/v1/api/servers/">Servers</a> — the server list whose order the pins change.</li>
+<li><a href="/v1/panel/activity/">Activity in the panel</a> — the activity log by clicking.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body in detail.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every measured limit in one table.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

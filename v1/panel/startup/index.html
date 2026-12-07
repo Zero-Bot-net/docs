@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup · ZeroBot Docs</title>
+<meta name="description" content="The Startup tab shows the command your server starts with, the Docker image it runs in, and the variables that go with it. A Docker image is the ready-made software package your server runs on.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/startup/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/startup.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/" aria-current="page" class="current">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Startup</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The Startup tab shows the command your server starts with, the Docker image it runs in, and the variables that go with it. A Docker image is the ready-made software package your server runs on.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want to see the command your server starts with.</li>
+<li>Your server&#39;s type offers more than one Docker image and you want to pick one.</li>
+<li>Support or a setup guide asks you to change a variable.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Open the tab:</p>
+<ol>
+<li>Open the panel.</li>
+<li>Click your server.</li>
+<li>Click the <strong>Startup</strong> tab.</li>
+</ol>
+<p>The page has three areas. Read them top to bottom.</p>
+<h3 id="startup-command">Startup Command</h3>
+<p>The first box is called <strong>Startup Command</strong>. It shows the full command your server starts with. You cannot type in this box — it is a display, not a field. The command here updates by itself when you change a variable below, so there is nothing to edit in it.</p>
+<h3 id="docker-image">Docker Image</h3>
+<p>Next to it sits the <strong>Docker Image</strong> box.</p>
+<ul>
+<li>If your server&#39;s type offers more than one image, you get a drop-down list. Pick an image and the panel saves it. The box carries this note: &#34;This is an advanced feature allowing you to select a Docker image to use when running this server instance.&#34; Leave it as it is unless you know why you are changing it.</li>
+<li>If there is only one image, there is no list. You just see the image name in a locked field.</li>
+<li>If an administrator has set a custom image for your server, the list is gone as well, and you see this note: &#34;This server&#39;s Docker image has been manually set by an administrator and cannot be changed through this UI.&#34; That note means an administrator picked the image by hand for this server. You cannot change it here. <a href="https://zero-bot.net/tickets">Ask support</a> if you need a different one.</li>
+</ul>
+<h3 id="variables">Variables</h3>
+<p>Below the two boxes you find one box per variable. A variable is a named setting for your server, and each one holds a value. When you change a variable, the command in the <strong>Startup Command</strong> box updates too.</p>
+<p>Each variable shows up in one of three shapes, depending on the rules set for it:</p>
+<ul>
+<li>a <strong>switch</strong>, for values that are on or off;</li>
+<li>a <strong>drop-down list</strong>, when the variable only allows fixed choices;</li>
+<li>a <strong>text box</strong>, for everything else.</li>
+</ul>
+<p>Some variables carry a <strong>Read Only</strong> badge on their name. You cannot change those.</p>
+<p>There is no Save button. The panel saves every change by itself, about half a second (500 ms) after you make it. For a text box, the save waits until you stop typing.</p>
+<h2 id="examples">Examples</h2>
+
+<p>To change a variable:</p>
+<ol>
+<li>Click the <strong>Startup</strong> tab.</li>
+<li>Find the variable&#39;s box.</li>
+<li>Change the value — flip the switch, pick from the list, or type in the box.</li>
+<li>Wait a moment. The save happens by itself.</li>
+</ol>
+
+<p>To look at your server&#39;s start command:</p>
+<ol>
+<li>Click the <strong>Startup</strong> tab.</li>
+<li>Read the <strong>Startup Command</strong> box.</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The Docker image drop-down appears only when your server&#39;s type has more than one image and no administrator has set a custom one.</li>
+<li>A variable with a <strong>Read Only</strong> badge cannot be changed from this tab.</li>
+<li>Your account needs the <code>startup.update</code> permission to change values. Without it, the fields are locked.</li>
+<li>There is no Save button. Every change saves by itself, about half a second (500 ms) after you make it.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p><strong>You changed a variable and the server will not start.</strong></p>
+<p>A wrong value can keep your server from starting. Put the old value back, then try to start the server again. To see what your server prints when it starts, go to the <a href="/v1/panel/console/">Console</a> page. A reinstall is not the first answer — it has its own caution on the <a href="/v1/panel/settings/">Settings</a> page. Read that caution before you touch it.</p>
+<p><strong>The panel does not accept your value.</strong></p>
+<p>The panel shows an error message when a value is not accepted. Read the message and fix the value.</p>
+<p><strong>You want a different Docker image, but there is no list.</strong></p>
+<p>Then your server&#39;s type has only one image, or an administrator has set a custom one. <a href="https://zero-bot.net/tickets">Ask support</a>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/environment/">Environment</a> — the Environment tab is a separate tab with its own page.</li>
+<li><a href="/v1/panel/console/">Console</a> — what to check after a change goes wrong.</li>
+<li><a href="/v1/panel/settings/">Settings</a> — where the reinstall caution lives.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

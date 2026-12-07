@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files · ZeroBot Docs</title>
+<meta name="description" content="The file routes of the client API. They let a program do what the panel&#39;s filemanager does: list a folder, read and write files, rename, copy, archive,delete, and upload.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/files/">
+<link rel="alternate" type="text/markdown" href="/v1/api/files.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/" aria-current="page" class="current">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Files</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The file routes of the client API. They let a program do what the panel&#39;s file
+manager does: list a folder, read and write files, rename, copy, archive,
+delete, and upload.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You want a script or a bot to put files on your server for you — deploy code,
+change a config, upload a plugin.</li>
+<li>You want to read a log or a file from your own tooling.</li>
+<li>You are building your own client for ZeroBot instead of using the panel.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Every call is the same three parts:</p>
+<ol>
+<li><strong>The base.</strong> All calls go to the panel: <code>https://panel.zero-bot.net</code>.</li>
+<li><strong>The path.</strong> Every route here lives under
+<code>/api/client/servers/{server}/files</code>, where <code>{server}</code> is the id of one of
+your servers. See <a href="/v1/api/servers/">Servers</a> for listing your servers.</li>
+<li><strong>The key.</strong> Send your client key as a bearer token:
+<code>Authorization: Bearer &lt;key&gt;</code>. Client keys start with <code>ptlc_</code>. See
+<a href="/v1/panel/account/">Account</a> and the <a href="/v1/api/overview/">API overview</a> for
+keys, the response envelope, and the shared rate limit.</li>
+</ol>
+<p>The examples below use two variables:</p>
+<pre><code class="language-bash">export KEY=&#34;ptlc_0000000000100000000000000000000000000000000&#34;   # invented key
+export URL=&#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/files&#34;
+</code></pre>
+<p>The panel registers 13 routes for files: eleven native file routes, the list
+route, and the upload-signing route. Every method and path below is verified
+against the panel code. Where the fact sheets do not yet carry a route&#39;s request fields or
+its response shape, the page says <strong>TODO-VERIFY</strong> instead of guessing.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/files/list</code></td>
+<td>List a folder</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/files/contents</code></td>
+<td>Read a file</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/write</code></td>
+<td>Write a file</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/files/rename</code></td>
+<td>Rename a file or folder</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/copy</code></td>
+<td>Copy a file</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/delete</code></td>
+<td>Delete files or folders</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/create-folder</code></td>
+<td>Create a folder</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/compress</code></td>
+<td>Make an archive</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/decompress</code></td>
+<td>Unpack an archive</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/chmod</code></td>
+<td>Change file permissions</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/files/download</code></td>
+<td>Get a file out</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/files/pull</code></td>
+<td><strong>TODO-VERIFY</strong> what it does</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/files/upload</code></td>
+<td>Sign an upload URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="list-a-folder">List a folder</h3>
+<p><code>GET /files/list</code> lists what is in one folder of your server.</p>
+<p>It takes one query parameter: <code>directory</code>, the folder to list. The parameter
+is optional and may be empty. (<code>%2F</code> is the URL-encoded form of <code>/</code>.)</p>
+<pre><code class="language-bash">curl &#34;$URL/list?directory=%2F&#34; -H &#34;Authorization: Bearer $KEY&#34;
+</code></pre>
+<p>Response shape: <strong>TODO-VERIFY</strong> — the sheets carry the route and its
+<code>directory</code> parameter, not yet the response attributes.</p>
+<h3 id="read-a-file">Read a file</h3>
+<p><code>GET /files/contents</code> reads the contents of one file.</p>
+<pre><code class="language-bash">curl &#34;$URL/contents&#34; -H &#34;Authorization: Bearer $KEY&#34;
+</code></pre>
+<p>Which request field names the file, and what the response looks like:
+<strong>TODO-VERIFY</strong>.</p>
+<h3 id="write-a-file">Write a file</h3>
+<p><code>POST /files/write</code> writes a file on your server. The request body carries the
+file&#39;s content.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/write&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # add the file&#39;s content as the body — request fields: TODO-VERIFY
+</code></pre>
+<h3 id="rename">Rename</h3>
+<p><code>PUT /files/rename</code> renames a file or a folder. Note the method: this route
+uses PUT.</p>
+<pre><code class="language-bash">curl -X PUT &#34;$URL/rename&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # request fields: TODO-VERIFY
+</code></pre>
+<h3 id="copy">Copy</h3>
+<p><code>POST /files/copy</code> copies a file.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/copy&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # request fields: TODO-VERIFY
+</code></pre>
+<h3 id="delete">Delete</h3>
+<p><code>POST /files/delete</code> deletes files or folders.</p>
+<p>A normal delete leaves the files in your server&#39;s trash when the trash is
+turned on for the server (see <a href="/v1/panel/trash/">Trash</a>). Pass
+<code>&#34;permanent&#34;: true</code> and the files skip the trash: they are deleted for good.
+That flag is this panel&#39;s own — verified in the code.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/delete&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;permanent&#34;: true}&#39;
+  # the fields that pick which files to delete: TODO-VERIFY
+</code></pre>
+<h3 id="create-a-folder">Create a folder</h3>
+<p><code>POST /files/create-folder</code> creates a folder.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/create-folder&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # request fields: TODO-VERIFY
+</code></pre>
+<h3 id="compress">Compress</h3>
+<p><code>POST /files/compress</code> makes an archive out of files or a folder.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/compress&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # request fields: TODO-VERIFY
+</code></pre>
+<h3 id="decompress">Decompress</h3>
+<p><code>POST /files/decompress</code> unpacks an archive.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/decompress&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # request fields: TODO-VERIFY
+</code></pre>
+<h3 id="change-permissions">Change permissions</h3>
+<p><code>POST /files/chmod</code> changes a file&#39;s permissions — who may read, write or run
+it.</p>
+<pre><code class="language-bash">curl -X POST &#34;$URL/chmod&#34; \
+  -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#34;Content-Type: application/json&#34;
+  # request fields: TODO-VERIFY
+</code></pre>
+<h3 id="download">Download</h3>
+<p><code>GET /files/download</code> gets a file out of your server. Whether it answers with
+a link or with the file itself: <strong>TODO-VERIFY</strong>.</p>
+<pre><code class="language-bash">curl &#34;$URL/download&#34; -H &#34;Authorization: Bearer $KEY&#34;
+</code></pre>
+<h3 id="pull">Pull</h3>
+<p><code>POST /files/pull</code> is registered and answered by the panel, but the web UI
+never calls it — it is for API users. What it does, and the value of its own
+resource limit, are <strong>TODO-VERIFY</strong>.</p>
+<h3 id="upload--the-two-step-flow">Upload — the two-step flow</h3>
+<p><code>GET /files/upload</code> does not take the file. It hands you a signed URL that
+does. This is the only route on this page whose response shape the fact
+sheets carry.</p>
+<ol>
+<li><strong>Get the signed URL.</strong> Call <code>GET /files/upload</code>. The panel answers with a
+signed URL that lives 15 minutes. A subuser key needs the <code>file.create</code>
+permission for this; owner keys bypass permission checks.</li>
+<li><strong>Put the file to that URL.</strong> Send the file there within the 15 minutes.</li>
+</ol>
+<pre><code class="language-bash"># 1. Get the signed URL (it lives 15 minutes).
+curl &#34;$URL/upload&#34; -H &#34;Authorization: Bearer $KEY&#34;
+
+# 2. Put the file to the url from the response.
+curl -X PUT &#34;https://files.example.com/upload/a1b2c3d4e5f6g7h8i9j0&#34; \
+  --data-binary @plugin.jar
+</code></pre>
+<p>The response:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;signed_url&#34;,
+  &#34;attributes&#34;: {
+    &#34;url&#34;: &#34;https://files.example.com/upload/a1b2c3d4e5f6g7h8i9j0&#34;
+  }
+}
+</code></pre>
+<h2 id="examples">Examples</h2>
+<p>Upload one file from JavaScript, both steps:</p>
+<pre><code class="language-js">const API = &#34;https://panel.zero-bot.net/api/client&#34;;
+const KEY = &#34;ptlc_…&#34;;                                       // your client key
+const SERVER = &#34;a1b2c3d4-0000-4000-8000-000000000001&#34;;      // invented id
+
+// Step 1: get the signed URL (lives 15 minutes).
+const signed = await fetch(`${API}/servers/${SERVER}/files/upload`, {
+  headers: { Authorization: `Bearer ${KEY}` },
+});
+const { attributes } = await signed.json();   // { object: &#34;signed_url&#34;, attributes: { url } }
+
+// Step 2: put the file to it (file = the File or Blob to upload).
+await fetch(attributes.url, { method: &#34;PUT&#34;, body: file });
+</code></pre>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li><strong>Bodies.</strong> The file routes take request bodies up to 64 MiB — a body can be
+a file&#39;s content. Every other client route caps bodies at 8 MiB.</li>
+<li><strong>Rate.</strong> All client routes share one limit: 256 requests per minute, per
+user. Over it, the API answers 429.</li>
+<li><strong>Upload URLs.</strong> A signed upload URL lives 15 minutes. Get a fresh one after
+that.</li>
+<li><strong>Permissions.</strong> Subuser keys are checked against the subuser&#39;s
+permissions; a missing one is a 403. Which permission each files route needs
+is <strong>TODO-VERIFY</strong> — only upload&#39;s is carried: <code>file.create</code>.</li>
+<li><strong>Trash.</strong> A normal delete can leave files in the server&#39;s trash;
+<code>&#34;permanent&#34;: true</code> skips it.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>Every error comes back in the standard error body (see
+<a href="/v1/reference/errors/">Errors</a>):</p>
+<pre><code class="language-json">{ &#34;errors&#34;: [{ &#34;code&#34;: &#34;NotFoundHttpException&#34;, &#34;status&#34;: 404, &#34;detail&#34;: &#34;…&#34; }] }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th><code>code</code></th>
+<th>When you see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401</td>
+<td><code>AuthenticationException</code></td>
+<td>No key, or a bad key. The token is the key&#39;s identifier plus its secret — send the whole key.</td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>TwoFactorAuthRequiredException</code></td>
+<td>Your account has two-factor on and the key does not skip it.</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>AccessDeniedHttpException</code></td>
+<td>The key may not do this — a subuser without the permission, or an application key (<code>ptla_</code>) used on a client route.</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>NotFoundHttpException</code></td>
+<td>No relation between the key&#39;s account and that server id.</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>ValidationException</code></td>
+<td>A field is missing or bad. The body&#39;s <code>meta</code> names the field and the rule.</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>ThrottleRequestsException</code></td>
+<td>Too many calls — &#34;Too Many Attempts.&#34;</td>
+</tr>
+</tbody>
+</table>
+<p>Other codes the client API can answer with: <code>ServerStateConflictException</code>,
+<code>DaemonConnectionException</code>, <code>BadRequestHttpException</code>,
+<code>ConflictHttpException</code>, <code>Exception</code>. The full list lives on the
+<a href="/v1/reference/errors/">Errors</a> page.</p>
+<p><strong>Your upload link stopped working.</strong>
+Signed upload URLs live 15 minutes. Ask for a fresh one and PUT the file
+again.</p>
+<p><strong>A big write or upload failed.</strong>
+File routes take bodies up to 64 MiB. The exact status the API returns for an
+oversized body is <strong>TODO-VERIFY</strong>; keep bodies under the caps.</p>
+<p><strong>You deleted with <code>&#34;permanent&#34;: true</code> and want the file back.</strong>
+A permanent delete skips the trash. There is nothing to restore. A normal
+delete keeps the files in the server&#39;s trash — see
+<a href="/v1/panel/trash/">Trash</a>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/files/">Files in the panel</a> — the same file manager as a page
+you click through.</li>
+<li><a href="/v1/api/file-history/">File history API</a> — every saved version of a file,
+and restoring one.</li>
+<li><a href="/v1/panel/trash/">Trash</a> — where a normal delete lands. The trash also has
+<a href="/v1/api/trash/">API routes</a>.</li>
+<li><a href="/v1/api/overview/">Client API overview</a> — keys, the response envelope, the
+rate limit.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the full error-code list.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

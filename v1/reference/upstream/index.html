@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming from Pterodactyl · ZeroBot Docs</title>
+<meta name="description" content="This panel is a Pterodactyl fork, and its API keeps Pterodactyl&#39;s wire shapes —but a number of things are different, added, or removed. If you have usedPterodactyl (or a bot that speaks its client API), this page is yourtranslation table: everything below was measured against the code, and whereupst…">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/reference/upstream/">
+<link rel="alternate" type="text/markdown" href="/v1/reference/upstream.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/" aria-current="page" class="current">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Coming from Pterodactyl</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>This panel is a Pterodactyl fork, and its API keeps Pterodactyl&#39;s wire shapes —
+but a number of things are different, added, or removed. If you have used
+Pterodactyl (or a bot that speaks its client API), this page is your
+translation table: everything below was measured against the code, and where
+upstream docs would mislead you, the honest version is written here instead.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>You are porting a Pterodactyl client, script, or habit to this panel.</p>
+<h2 id="added-here-not-in-upstream-pterodactyl">Added here (not in upstream Pterodactyl)</h2>
+<ul>
+<li><strong>Custom domains</strong> — point your own domain at one of your server&#39;s ports,
+with DNS verification (<code>_zerobot</code> TXT record). See
+<a href="/v1/panel/domains/">Custom domains</a> and <a href="/v1/api/network/">Network</a>.</li>
+<li><strong>The Environment tab</strong> — a <code>.env</code> for your server, separate from startup
+variables. See <a href="/v1/panel/environment/">Environment</a>.</li>
+<li><strong>File history and the Trash</strong> — per-file version history and a
+restore-from-delete trash. Upstream deletes are final. See
+<a href="/v1/panel/history/">File history</a> and <a href="/v1/panel/trash/">Trash</a>.</li>
+<li><strong>Pinned servers</strong> — pin and reorder servers on your dashboard.</li>
+<li><strong>Telegram backups</strong> — your server&#39;s backups delivered to your Telegram
+chat. See <a href="/v1/panel/telegram-backups/">Telegram backups</a>.</li>
+<li><strong>Auto-backups</strong> — when the panel has them on for a server, backups run on
+a schedule with a quota. See <a href="/v1/panel/backups/">Backups</a>.</li>
+<li><strong>The Assistant</strong> — an AI agent that can work inside your server, with your
+approval for the risky parts. Nothing like it upstream. See
+<a href="/v1/panel/assistant/">The Assistant</a> and
+<a href="/v1/api/agent-relay/">the relay API</a>.</li>
+<li><strong>Node-address visibility</strong> — an admin can grant a user the node&#39;s real IP
+on the Network tab.</li>
+</ul>
+<h2 id="changed-here-the-route-exists-upstream-the-behaviour-differs">Changed here (the route exists upstream, the behaviour differs)</h2>
+<ul>
+<li><strong>Email change is disabled</strong> — the route answers 400 with &#34;Changing email
+addresses is disabled on this panel.&#34; Your billing account is where the
+address lives.</li>
+<li><strong>Registration is closed on the panel</strong> — accounts come from the billing
+app.</li>
+<li><strong>The panel sends no mail</strong> — password resets, receipts and welcome mail
+come from the billing app, not the panel.</li>
+<li><strong>Per-route creation throttles</strong> — backups, databases, websocket tokens
+and friends have their own small rate limits on top of the shared one (see
+<a href="/v1/reference/limits/">Limits</a>).</li>
+<li><strong>Backup behaviour</strong> — creating over the limit replaces the oldest unlocked
+backup instead of refusing; restore needs an explicit <code>{&#34;truncate&#34;: true}</code>;
+downloads are 5-minute presigned URLs.</li>
+<li><strong>Big files</strong> — uploads and downloads are signed node URLs through
+Cloudflare: the effective upload ceiling is <strong>100 MB</strong> (no resume), and
+<strong>SFTP is not reachable</strong> on the current hostnames — use the file manager
+and Pull for big files. This is the honest replacement for upstream&#39;s
+SFTP-first story.</li>
+<li><strong>Websocket details</strong> — the token is the first message; <code>uptime</code> is in
+milliseconds; <code>cpu_absolute</code> is per cent of the whole host; and the events
+<code>logs</code>, <code>logs/started</code>, <code>logs/ended</code>, <code>exit</code> <strong>do not exist</strong> in this stack.</li>
+<li><strong>No <code>files/search</code> route</strong> — file search is client-side only.</li>
+<li><strong>Editing a file is capped at 4 MiB</strong>.</li>
+<li><strong>Activity log filtering</strong> — some technical events are hidden from
+customers&#39; activity logs.</li>
+<li><strong>A hard request-body bound</strong> — past ~250,000 JSON values or 8 MiB the
+panel answers 413 before even looking at your key.</li>
+</ul>
+<h2 id="removed-here">Removed here</h2>
+<p>The <strong>Databases, Schedules and Users tabs were removed from the web panel</strong>
+(6 Nov 2026). The API routes still exist — see
+<a href="/v1/api/databases/">Databases</a>, <a href="/v1/api/schedules/">Schedules</a> and
+<a href="/v1/api/subusers/">Subusers</a> — but there is no web UI for them in this fork.</p>
+<h2 id="what-still-transfers">What still transfers</h2>
+<p>Everything else in the client API is vanilla-shape, and the web panel keeps
+Pterodactyl&#39;s own UI conventions — so upstream <em>user-guide</em> material largely
+transfers. The lists above are exactly what makes it wrong.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">The API overview</a></li>
+<li><a href="/v1/reference/limits/">Limits</a> and <a href="/v1/reference/errors/">Errors</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

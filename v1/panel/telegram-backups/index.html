@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram backups · ZeroBot Docs</title>
+<meta name="description" content="Telegram backups send your server&#39;s files to your own Telegram chat on a schedule. You make your own bot for it, so the files go to you only.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/telegram-backups/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/telegram-backups.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/" aria-current="page" class="current">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Telegram backups</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>Telegram backups send your server&#39;s files to your own Telegram chat on a schedule. You make your own bot for it, so the files go to you only.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Set it up when you want your files delivered to you, not only stored on the panel. Only the server&#39;s owner can set it up. Subusers cannot: the panel refuses them.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Setup is two steps in Telegram, then one form in the panel.</p>
+<p>In Telegram:</p>
+<ol>
+<li>Make a bot with <strong>@BotFather</strong>. It shows you the new bot&#39;s token.</li>
+<li>Open your new bot and press <strong>Start</strong>.</li>
+<li>Open <strong>@userinfobot</strong>. It shows your user id, a number.</li>
+</ol>
+<p>In the panel:</p>
+<ol>
+<li>Open your server. Click the <strong>Backups</strong> tab. Find the <strong>Telegram backups</strong> box.</li>
+<li>Fill the form:
+<ul>
+<li><strong>Bot token</strong> — paste the token BotFather gave you. The field hides what you type.</li>
+<li><strong>Your Telegram user id</strong> — the number from @userinfobot.</li>
+<li><strong>How often</strong> — pick one from the list. The choices read &#34;Every day&#34;, &#34;Every N days&#34; or &#34;Every N hours&#34;; the panel fills in the numbers it allows.</li>
+<li><strong>Send on schedule</strong> — tick it to send on the schedule. Untick it to stop the automatic sends. You can still send by hand.</li>
+<li><strong>Files and folders to send</strong> — one path per line, like <code>world</code> or <code>plugins/config.yml</code>. Empty means the whole server.</li>
+</ul>
+</li>
+<li>Press <strong>Save</strong>. The button lights up only when the form has a user id — and a token, the first time. The first save also sends a test message to your Telegram, so you can see it works.</li>
+</ol>
+<p>After you save:</p>
+<ul>
+<li>The status line tells you where things stand. It says &#34;Nothing sent yet.&#34; at the start, &#34;Sending now…&#34; while a send runs, &#34;Last sent…&#34; with the size and parts after a good send, or &#34;Last try… failed.&#34; after a bad one. With the schedule on, it also says &#34;Next…&#34;. An error, if there is one, shows in yellow under the line.</li>
+<li>Your bot token is stored, but it is never shown again. The token field only shows its last four characters and says &#34;leave empty to keep&#34;. Leave it empty when you change other settings.</li>
+<li>Press <strong>Send now</strong> to send one right away. The box answers &#34;Sending; it arrives in a few minutes.&#34; Only one send runs at a time. While one runs, the status says &#34;Sending now…&#34;, and a second press is refused (409). Wait for it to finish, then press again.</li>
+<li>A send over 49 MB does not arrive as one file. It arrives in parts, named like <code>backup.tar.gz.part1</code>, <code>backup.tar.gz.part2</code>. Join them on your computer with <code>cat backup.tar.gz.part* &gt; backup.tar.gz</code>.</li>
+<li>Press <strong>Remove</strong> (the red button) to turn the feature off. It deletes the bot token from the panel.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<p>Turn it on:</p>
+<ol>
+<li>Open your server in the panel.</li>
+<li>Click the <strong>Backups</strong> tab.</li>
+<li>Scroll to the <strong>Telegram backups</strong> box.</li>
+<li>Paste the bot token, type your user id, pick how often, and press <strong>Save</strong>.</li>
+</ol>
+
+<p>Send only two folders:</p>
+<ul>
+<li><strong>Files and folders to send</strong>:</li>
+</ul>
+<pre><code>world
+plugins/config.yml
+</code></pre>
+<ul>
+<li><strong>How often</strong>: &#34;Every day&#34;.</li>
+</ul>
+
+<p>Then press <strong>Send now</strong> to get one copy right away.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Only the server&#39;s owner can save these settings. Subusers are refused (403), and the box stays hidden for them.</li>
+<li>The files list holds up to 50 paths. Empty means the whole server.</li>
+<li>The interval choices come from the panel. You pick from the list; you cannot type your own.</li>
+<li>A send over 49 MB arrives in parts.</li>
+<li>The box shows the size limit for one backup.</li>
+<li>One send runs at a time (409 while one is running).</li>
+<li>Pressing <strong>Send now</strong> too often gets a 429 answer with a wait time.</li>
+<li>The bot token is stored, but only its last four characters are ever shown.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>The box is not on the page.</strong> Either Telegram backups are turned off for this panel, or you are not this server&#39;s owner. <a href="https://zero-bot.net/tickets">Ask support</a> if you think it should be there.</li>
+<li><strong>&#34;Last try… failed.&#34;</strong> The last send failed. Read the yellow error line under the status. Check the token and the user id, then press <strong>Send now</strong> to try again.</li>
+<li><strong>Nothing arrived after Send now.</strong> It takes a few minutes. If the status line then ends with &#34;failed.&#34;, read the yellow error line.</li>
+<li><strong>A second Send now while one runs.</strong> The panel refuses it (409). Wait until the running send finishes, then press again.</li>
+<li><strong>Too many sends.</strong> The panel answers 429 and says how long to wait. Wait that long, then try again.</li>
+<li><strong>Send now with no saved setup.</strong> The panel answers 400 when nothing is configured. In the panel the button only appears after your first save; through the API, save first.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/backups/">Backups</a> — manual and automatic backups on the same tab.</li>
+<li><a href="/v1/api/backups/">The backups API</a> — the same Telegram settings through the client API.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

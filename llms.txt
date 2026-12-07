@@ -1,0 +1,8 @@
+# ZeroBot Docs
+
+> Root pointer. The llms.txt index for this host lives in the current version directory.
+
+Base URL: https://docs.zero-bot.net/
+
+- [ZeroBot Docs llms.txt](/v1/llms.txt): the full page index for the current version
+- [docs-meta.json](/docs-meta.json): latest_version, latest_url, verified_against_commit, generated_at — resolve this first

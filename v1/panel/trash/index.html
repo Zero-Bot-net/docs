@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash · ZeroBot Docs</title>
+<meta name="description" content="The Trash keeps files that were deleted or overwritten on your server, so you can bringthem back. It is a sub-tab of Files.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/trash/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/trash.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/" aria-current="page" class="current">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Trash</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The Trash keeps files that were deleted or overwritten on your server, so you can bring
+them back. It is a sub-tab of <strong>Files</strong>.</p>
+<p>The page itself says it best:</p>
+<blockquote>
+<p>&#34;What was deleted or overwritten in the file manager or over SFTP, kept on the server
+for a while. The file manager does not show it, so it cannot be deleted by accident.&#34;</p>
+</blockquote>
+<p>SFTP is a way to copy files to and from your server outside the panel.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Open the Trash when:</p>
+<ul>
+<li>you deleted a file by mistake, or a file was overwritten and you want the old copy
+back;</li>
+<li>a backup restore or a reinstall replaced your files, and you want what was there
+before;</li>
+<li>your server&#39;s disk is filling up and you want the trash&#39;s room back.</li>
+</ul>
+<p>A change the server itself made is not here. &#34;Changes the server makes itself are in
+History, not here.&#34;</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>
+<p><strong>Open it.</strong> Go to your server, click <strong>Files</strong>, then click the <strong>Trash</strong> sub-tab.</p>
+</li>
+<li>
+<p><strong>See the entries.</strong> You get a list of entries. Each entry carries a reason:
+<strong>Deleted</strong>, <strong>Before it was overwritten</strong>, <strong>Before a backup restore</strong>,
+<strong>Before a reinstall</strong>, or <strong>Kept</strong>.</p>
+</li>
+<li>
+<p><strong>Know how long files stay.</strong> The page states the rule:</p>
+<blockquote>
+<p>&#34;Kept for {keepDays} day(s). The trash counts towards the server&#39;s disk, takes at
+most half of it, and gives way when the server&#39;s own files need the room: the
+oldest goes first. Changes the server makes itself are in History, not here.&#34;</p>
+</blockquote>
+<p>The page fills in the real number of days. In plain words:</p>
+<ul>
+<li>Files stay for a number of days. The page shows the exact number.</li>
+<li>The trash uses your server&#39;s disk space. It never takes more than half of it.</li>
+<li>When your server&#39;s own files need the room, the trash gives way. The oldest goes
+first.</li>
+<li>A usage bar shows how much of the trash&#39;s room is in use.</li>
+</ul>
+</li>
+<li>
+<p><strong>Open an entry.</strong> An entry opens into a small file browser. The buttons:</p>
+<ul>
+<li><strong>Up</strong> — go up one level.</li>
+<li><strong>Restore all</strong> — restore everything in the entry.</li>
+<li><strong>Restore folder</strong> — restore the folder.</li>
+<li><strong>As copies</strong> — restore the files as copies.</li>
+<li><strong>Delete entry</strong> — delete this entry.</li>
+</ul>
+<p>Each file inside has <strong>View</strong>, <strong>Copy</strong>, <strong>Restore</strong> and <strong>Delete</strong>. <strong>Restore</strong>
+brings back just that file.</p>
+</li>
+<li>
+<p><strong>Empty everything.</strong> Click <strong>Empty trash</strong>. A box asks you to make sure:</p>
+<blockquote>
+<p>&#34;Everything in the trash is deleted for good. This cannot be undone.&#34;</p>
+</blockquote>
+</li>
+</ol>
+<h2 id="examples">Examples</h2>
+<p><strong>Bring back one file</strong></p>
+<ol>
+<li>Open your server, click <strong>Files</strong>, then <strong>Trash</strong>.</li>
+<li>Find the entry that holds your file. The reason helps you pick — for example
+<strong>Deleted</strong>.</li>
+<li>Open the entry and find the file.</li>
+<li>Click <strong>Restore</strong>.</li>
+</ol>
+
+
+<p><strong>Empty the trash</strong></p>
+<ol>
+<li>Open the <strong>Trash</strong> page.</li>
+<li>Click <strong>Empty trash</strong>.</li>
+<li>Read the box, then confirm: &#34;Everything in the trash is deleted for good. This
+cannot be undone.&#34;</li>
+</ol>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Files are kept for a number of days. The page shows it: &#34;Kept for {keepDays}
+day(s).&#34;</li>
+<li>The trash counts towards your server&#39;s disk.</li>
+<li>It takes at most half of that disk.</li>
+<li>When the server&#39;s own files need the room, the trash gives way, oldest first.</li>
+<li>Emptying the trash deletes everything for good. It cannot be undone.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p><strong>The page says: &#34;The trash is not turned on for this server.&#34;</strong>
+Trash is off. The page also says: &#34;Deleted files are gone at once.&#34; Deleting does not
+leave anything in the trash to restore.</p>
+<p><strong>A file left the trash before its days were up.</strong>
+The trash &#34;gives way when the server&#39;s own files need the room: the oldest goes
+first.&#34; The oldest entries are the ones that go.</p>
+<p><strong>You deleted a file and cannot find it in Files.</strong>
+The file manager does not show the trash: &#34;The file manager does not show it, so it
+cannot be deleted by accident.&#34; Open the <strong>Trash</strong> sub-tab and look for the entry.</p>
+<p><strong>You want a change the server itself made.</strong>
+That is not here: &#34;Changes the server makes itself are in History, not here.&#34; Open
+<a href="/v1/panel/history/">File history</a>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/files/">Files</a> — the file manager. What you delete or overwrite there is
+what lands in the trash.</li>
+<li><a href="/v1/panel/history/">File history</a> — where changes the server itself makes are kept.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

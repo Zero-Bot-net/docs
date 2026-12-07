@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent relay · ZeroBot Docs</title>
+<meta name="description" content="The agent relay is the HTTP API behind the panel&#39;s Assistant. Everything that chats with the assistant — the panel&#39;s own Assistant tab, the WaifuHost Android app, or a program you build — speaks these eight routes under /api/client/servers/{server}/agent.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/agent-relay/">
+<link rel="alternate" type="text/markdown" href="/v1/api/agent-relay.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/" aria-current="page" class="current">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Agent relay</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The agent relay is the HTTP API behind the panel&#39;s Assistant. Everything that chats with the assistant — the panel&#39;s own <a href="/v1/panel/assistant/">Assistant tab</a>, the WaifuHost Android app, or a program you build — speaks these eight routes under <code>/api/client/servers/{server}/agent</code>.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>You build your own client for the Assistant: a desktop tool, a mobile app, a bot, a terminal. Your program sends messages, reads the assistant&#39;s replies and steps, and answers its approval requests. For chatting by hand, the <a href="/v1/panel/assistant/">Assistant tab</a> is the same thing with no code.</p>
+<p>Only two kinds of caller get in: the server&#39;s owner, or a root admin. See &#34;Who may call&#34; below before you write any code.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>All paths sit under the panel&#39;s client API:</p>
+<pre><code>https://panel.zero-bot.net/api/client/servers/{server}/agent...
+</code></pre>
+<ul>
+<li><code>{server}</code> is the server&#39;s UUID — the same identifier every other client route already takes.</li>
+<li>Authenticate the same way as every client API call: an <code>Authorization</code> header with your <code>ptlc_</code> client key. The rules are on the <a href="/v1/api/overview/">API overview</a> page. A signed-in web session also works; an application key (<code>ptla_</code>) does not.</li>
+</ul>
+<h3 id="who-may-call">Who may call</h3>
+<ul>
+<li>The <strong>server&#39;s owner</strong>, or a <strong>root admin</strong>. No one else.</li>
+<li>No subuser permission opens the relay. A subuser — someone who can see the server but is not the owner and not a root admin — gets <code>403</code>.</li>
+<li>A user who cannot see the server at all gets <code>404</code>. The panel&#39;s server-access check runs first: to them, the server is not there.</li>
+<li>An agent token (<code>pgag_</code>) never works on these routes (<code>403</code>). Those tokens belong to the in-container agent, which speaks a separate half (<code>/agent/link</code>, <code>/agent/console</code>) that no client touches.</li>
+<li>If the Assistant is <strong>off</strong> for the server, every route answers <code>404</code>. Turning it on is not a client-API call — ask support.</li>
+</ul>
+<p>The panel binds <code>{server}</code> to your token and checks it before any handler runs. You cannot reach another server&#39;s relay by sending a different id: every internal key is built from the server&#39;s numeric id, never from a value you send.</p>
+<h3 id="the-turn-end-to-end">The turn, end to end</h3>
+<ol>
+<li><strong>Check status</strong> — <code>GET /agent</code> tells you whether the assistant is on, online, and busy.</li>
+<li><strong>Send a message</strong> — <code>POST /agent/messages</code> answers at once with an id.</li>
+<li><strong>Read events</strong> — <code>GET /agent/events</code> long-polls. Your message, the assistant&#39;s steps, its replies and its approval requests all arrive here, in order.</li>
+<li><strong>Approve or deny</strong> — when an event of type <code>confirm</code> arrives, answer it with <code>POST /agent/approve</code> or <code>POST /agent/deny</code>.</li>
+<li><strong>Manage conversations</strong> — list, rename, and delete them with the three <code>/agent/conversations</code> routes.</li>
+</ol>
+<h3 id="the-event-object">The event object</h3>
+<p>Every event in <code>GET /agent/events</code> looks like this:</p>
+<pre><code class="language-json">{
+  &#34;type&#34;: &#34;user&#34;,
+  &#34;id&#34;: &#34;0f1e2d3c4b5a6978&#34;,
+  &#34;text&#34;: &#34;list my files&#34;,
+  &#34;tool&#34;: &#34;&#34;,
+  &#34;result&#34;: &#34;&#34;,
+  &#34;args&#34;: null,
+  &#34;seq&#34;: 42,
+  &#34;conv&#34;: &#34;a1b2c3d4e5f60789&#34;,
+  &#34;at&#34;: &#34;2026-12-07T10:00:00+06:00&#34;
+}
+</code></pre>
+<p>The values are invented; yours will differ.</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>one of <code>user</code>, <code>tool</code>, <code>confirm</code>, <code>final</code>, <code>error</code>, <code>note</code></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>16-hex message id this event belongs to; <code>user</code> events carry the id the send returned</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>the text, capped at 8000 bytes</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>the tool name on <code>tool</code> and <code>confirm</code> events, <code>&#34;&#34;</code> otherwise</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>a tool&#39;s result as text, capped at 8000 bytes</td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>the tool&#39;s arguments, echoed as the agent sent them (object or array); <code>null</code> otherwise</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>the event counter; strictly increasing</td>
+</tr>
+<tr>
+<td><code>conv</code></td>
+<td>the conversation id (16 hex)</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>RFC 3339 arrival time, stamped by the panel</td>
+</tr>
+</tbody>
+</table>
+<p>Ignore fields you do not know. The relay only adds fields (<code>conv</code>, <code>at</code>, <code>busy</code>, <code>queued</code>); it never removes one.</p>
+<h3 id="get-agent--status">GET /agent — status</h3>
+<pre><code>GET /api/client/servers/{server}/agent
+</code></pre>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p><strong>200</strong></p>
+<pre><code class="language-json">{
+  &#34;enabled&#34;: true,
+  &#34;online&#34;: true,
+  &#34;conv&#34;: &#34;a1b2c3d4e5f60789&#34;,
+  &#34;busy&#34;: { &#34;id&#34;: &#34;0f1e2d3c4b5a6978&#34;, &#34;started_at&#34;: &#34;2026-12-07T10:00:02+06:00&#34; }
+}
+</code></pre>
+<ul>
+<li><code>enabled</code> is always <code>true</code> on a 200. A server with the Assistant off answers <code>404</code> instead, so you never see <code>false</code>.</li>
+<li><code>online</code> — the agent has polled within the last 60 seconds.</li>
+<li><code>conv</code> — the live conversation id, or <code>&#34;&#34;</code> before the first message.</li>
+<li><code>busy</code> — the object above while a turn runs, <code>null</code> otherwise. It is set when the agent picks your message up and cleared by that turn&#39;s <code>final</code> or <code>error</code> event. It also expires after one hour, so a turn that died does not look busy forever.</li>
+</ul>
+<p>Errors: <code>401</code> bad token, <code>403</code> subuser or agent token, <code>404</code> assistant off or no access — all in the standard envelope (see <a href="#errors-and-troubleshooting">Errors and troubleshooting</a>).</p>
+<h3 id="post-agentmessages--send-a-message">POST /agent/messages — send a message</h3>
+<pre><code>POST /api/client/servers/{server}/agent/messages
+</code></pre>
+<p>Body: <code>{&#34;text&#34;: &#34;list my files&#34;}</code> — <code>text</code> is required, 1–8000 characters. Longer is a <code>422</code>.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/messages&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;text&#34;:&#34;list my files&#34;}&#39;
+</code></pre>
+<p><strong>200</strong></p>
+<pre><code class="language-json">{ &#34;id&#34;: &#34;0f1e2d3c4b5a6978&#34;, &#34;queued&#34;: false }
+</code></pre>
+<ul>
+<li><code>id</code> — a 16-hex message id. Your message comes back as a <code>user</code> event carrying this id.</li>
+<li><code>queued: false</code> — the agent is online and will read the message on its next poll.</li>
+<li><code>queued: true</code> — the agent has not polled in 60 seconds (a stopped or booting server). The message waits in the server&#39;s queue and is delivered on the agent&#39;s first poll. At most <strong>10</strong> messages may wait; the 11th is refused.</li>
+</ul>
+<p><strong>429</strong> when the agent is offline and the queue is full:</p>
+<pre><code class="language-json">{ &#34;error&#34;: &#34;queue full&#34;, &#34;detail&#34;: &#34;the agent is offline and its queue is full&#34; }
+</code></pre>
+<p>This is not the rate-limit 429. The two have different bodies; see <a href="#limits-and-rules">Limits and rules</a>.</p>
+<p>A message whose text, trimmed and lowercased, is <code>/clear</code>, <code>/reset</code> or <code>/new</code> never reaches the agent: it rotates the conversation, and your next message opens a fresh conversation id.</p>
+<p>An older panel answered <code>409</code> here when the agent was offline. Today it answers <code>200</code> with <code>queued: true</code>. Treat <code>queued: true</code> as &#34;will be read when the agent starts&#34;, not as an error.</p>
+<p>Errors: <code>422</code> bad <code>text</code>, <code>429</code> queue full, <code>401</code>/<code>403</code>/<code>404</code> as above.</p>
+<h3 id="get-agentevents--read-events">GET /agent/events — read events</h3>
+<pre><code>GET /api/client/servers/{server}/agent/events?after=&amp;wait=&amp;tail=
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>param</th>
+<th>type</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>after</code></td>
+<td>int (default 0)</td>
+<td>events with <code>seq</code> greater than this, oldest first, at most 100 per call</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>int (default 0)</td>
+<td>how long to hold an empty long poll; an explicit value is clamped to 25</td>
+</tr>
+<tr>
+<td><code>tail</code></td>
+<td>int 1–500</td>
+<td>the newest N events, oldest first, returned at once, no hold</td>
+</tr>
+</tbody>
+</table>
+<p>The defaults matter:</p>
+<ul>
+<li>An absent or invalid <code>after</code> counts as <strong>0</strong> — so a call with no parameters returns the <strong>oldest kept events</strong> (up to 100) immediately. It is not an empty long poll.</li>
+<li>An absent or invalid <code>wait</code> counts as <strong>0</strong> — no hold, immediate return. Only an explicit <code>wait</code> is clamped, to at most <strong>25 seconds</strong>.</li>
+<li>When <code>tail</code> is present it wins; <code>after</code> and <code>wait</code> are ignored.</li>
+</ul>
+<p>Three patterns cover everything:</p>
+<ul>
+<li><strong>First paint</strong> — <code>?tail=100</code> shows the present in one call.</li>
+<li><strong>Live updates</strong> — <code>?after=&lt;last seq you have&gt;&amp;wait=25</code> returns new events as they happen.</li>
+<li><strong>History</strong> — <code>?after=0</code> walks from the oldest kept event, 100 at a time; repeat with the last <code>seq</code> until fewer than 100 come back.</li>
+</ul>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/events?after=0&amp;wait=25&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p><strong>200</strong></p>
+<pre><code class="language-json">{ &#34;events&#34;: [ /* event objects, oldest first */ ] }
+</code></pre>
+<p>At most <strong>500 events</strong> are kept per server; older ones are dropped from the front. The <code>seq</code> keeps counting, so gaps in <code>seq</code> are normal and expected.</p>
+<h3 id="post-agentapprove--approve-a-destructive-action">POST /agent/approve — approve a destructive action</h3>
+<p>An event of type <code>confirm</code> means the assistant wants to run one of its five destructive tools and is waiting for you.</p>
+<pre><code>POST /api/client/servers/{server}/agent/approve
+</code></pre>
+<p>Body:</p>
+<pre><code class="language-json">{ &#34;tool&#34;: &#34;delete_files&#34;, &#34;args&#34;: { &#34;root&#34;: &#34;/&#34;, &#34;files&#34;: [&#34;old.txt&#34;] } }
+</code></pre>
+<ul>
+<li><code>tool</code> — one of <code>delete_files</code>, <code>restore_backup</code>, <code>delete_backup</code>, <code>set_environment</code>, <code>kill</code>. The enum is the gate; there is no separate length cap on <code>tool</code> here.</li>
+<li><code>args</code> — must be <strong>present</strong> in the body: echo back exactly the <code>args</code> from the <code>confirm</code> event, whatever shape they have.</li>
+</ul>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/approve&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;tool&#34;:&#34;delete_files&#34;,&#34;args&#34;:{&#34;root&#34;:&#34;/&#34;,&#34;files&#34;:[&#34;old.txt&#34;]}}&#39;
+</code></pre>
+<p><strong>200</strong> <code>{ &#34;id&#34;: &#34;0f1e2d3c4b5a6978&#34; }</code>.</p>
+<p>On your yes, the panel mints a <strong>one-time nonce</strong> and hands it to the agent only. It is never in the response and never in an event. It lives <strong>5 minutes</strong> and is spent by its first use, right or wrong; the agent carries it back in the <code>X-Agent-Confirm</code> header of the one call it unlocks. You never see the nonce and never send it — your part is only this <code>approve</code> call.</p>
+<p><strong>409</strong> when the agent has no live session — it has not polled in the last <strong>24 hours</strong> (the 24-hour session, not the 60-second <code>online</code> window):</p>
+<pre><code class="language-json">{ &#34;error&#34;: &#34;agent offline&#34; }
+</code></pre>
+<p>Errors: <code>422</code> unknown <code>tool</code> or missing <code>args</code>, <code>409</code> as above, <code>401</code>/<code>403</code>/<code>404</code> as above.</p>
+<h3 id="post-agentdeny--refuse-a-destructive-action">POST /agent/deny — refuse a destructive action</h3>
+<pre><code>POST /api/client/servers/{server}/agent/deny
+</code></pre>
+<p>Body:</p>
+<pre><code class="language-json">{ &#34;tool&#34;: &#34;delete_files&#34;, &#34;args&#34;: { &#34;root&#34;: &#34;/&#34; }, &#34;reason&#34;: &#34;not now&#34; }
+</code></pre>
+<ul>
+<li><code>tool</code> — required, same five names as approve, capped at 100 bytes.</li>
+<li><code>args</code> — required: echo the <code>confirm</code> event&#39;s args.</li>
+<li><code>reason</code> — optional, at most 500 characters.</li>
+</ul>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/deny&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;tool&#34;:&#34;delete_files&#34;,&#34;args&#34;:{&#34;root&#34;:&#34;/&#34;},&#34;reason&#34;:&#34;not now&#34;}&#39;
+</code></pre>
+<p><strong>200</strong> <code>{ &#34;id&#34;: &#34;0f1e2d3c4b5a6978&#34; }</code>. The agent reads the deny on its next poll, so it stops waiting for an answer. The transcript gains a <code>user</code> event <code>&#34;Denied &lt;tool&gt;&#34;</code>.</p>
+<p>Approve and deny are distinct: approve hands the agent a nonce; deny hands it a refusal and never a nonce.</p>
+<p>Note: the panel&#39;s own web tab does not call this route — its Deny button only dismisses the card on your screen. In your client, call <code>POST /agent/deny</code> so the agent is actually told.</p>
+<p>Errors: <code>422</code> unknown <code>tool</code>, missing <code>args</code>, or a bad <code>reason</code>; <code>401</code>/<code>403</code>/<code>404</code> as above.</p>
+<h3 id="get-agentconversations--list-conversations">GET /agent/conversations — list conversations</h3>
+<pre><code>GET /api/client/servers/{server}/agent/conversations
+</code></pre>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/conversations&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p><strong>200</strong></p>
+<pre><code class="language-json">{
+  &#34;conversations&#34;: [
+    { &#34;conv&#34;: &#34;a1b2c3d4e5f60789&#34;, &#34;title&#34;: &#34;Work logs&#34;, &#34;count&#34;: 6, &#34;last_seq&#34;: 42, &#34;last_at&#34;: &#34;2026-12-07T10:05:02+06:00&#34; }
+  ]
+}
+</code></pre>
+<p>Newest first (by <code>last_seq</code>). Only conversations with at least one event in the kept window are listed. <code>title</code> is <code>&#34;&#34;</code> until you set one.</p>
+<h3 id="patch-agentconversationsconv--rename-a-conversation">PATCH /agent/conversations/{conv} — rename a conversation</h3>
+<pre><code>PATCH /api/client/servers/{server}/agent/conversations/{conv}
+</code></pre>
+<p>Body: <code>{ &#34;title&#34;: &#34;Work logs&#34; }</code> — <code>title</code> is required, 1–80 characters. Runs of whitespace collapse to one space; control characters are removed; the result must be non-empty.</p>
+<pre><code class="language-sh">curl -X PATCH &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/conversations/a1b2c3d4e5f60789&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;title&#34;:&#34;Work logs&#34;}&#39;
+</code></pre>
+<p><strong>200</strong> <code>{ &#34;conv&#34;: &#34;a1b2c3d4e5f60789&#34;, &#34;title&#34;: &#34;Work logs&#34; }</code>.</p>
+<p><code>{conv}</code> must be 16 lowercase hex characters (<code>^[0-9a-f]{16}$</code>) — the shape every <code>conv</code> field already gives you. A malformed id, or one with no events in the kept window, answers <code>404</code>. Build ids only from what the API returns; never invent one.</p>
+<h3 id="delete-agentconversationsconv--delete-a-conversation">DELETE /agent/conversations/{conv} — delete a conversation</h3>
+<pre><code>DELETE /api/client/servers/{server}/agent/conversations/{conv}
+</code></pre>
+<pre><code class="language-sh">curl -X DELETE &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent/conversations/a1b2c3d4e5f60789&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p><strong>204</strong>, no body. The conversation&#39;s events are removed from the kept window.</p>
+<p>Deleting the <strong>live</strong> conversation — the one in <code>GET /agent</code>&#39;s <code>conv</code> — clears the pointer, so your next message opens a fresh conversation with a new id. The deleted one is never reused.</p>
+<p><code>404</code> for a malformed or unknown <code>{conv}</code>, same rules as rename.</p>
+<h2 id="examples">Examples</h2>
+<p><strong>A full turn with curl</strong> — status, send, listen, approve. The UUID, the key, the ids and the timestamps are invented; put yours in.</p>
+<pre><code class="language-sh">KEY=&#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+BASE=&#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent&#39;
+
+# 1. Is the assistant on and online?
+curl &#34;$BASE&#34; -H &#34;$KEY&#34;
+# -&gt; {&#34;enabled&#34;:true,&#34;online&#34;:true,&#34;conv&#34;:&#34;&#34;,&#34;busy&#34;:null}
+
+# 2. Send a message.
+curl -X POST &#34;$BASE/messages&#34; -H &#34;$KEY&#34; -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;text&#34;:&#34;delete old.txt from the root folder&#34;}&#39;
+# -&gt; {&#34;id&#34;:&#34;0f1e2d3c4b5a6978&#34;,&#34;queued&#34;:false}
+
+# 3. Long-poll for events; hold up to 25 s when nothing is new.
+curl &#34;$BASE/events?after=0&amp;wait=25&#34; -H &#34;$KEY&#34;
+# -&gt; {&#34;events&#34;:[{&#34;type&#34;:&#34;user&#34;,&#34;id&#34;:&#34;0f1e2d3c4b5a6978&#34;,...},
+#              {&#34;type&#34;:&#34;confirm&#34;,&#34;tool&#34;:&#34;delete_files&#34;,&#34;args&#34;:{&#34;root&#34;:&#34;/&#34;,&#34;files&#34;:[&#34;old.txt&#34;]},...}]}
+
+# 4. A confirm arrived: approve it, echoing tool and args exactly.
+curl -X POST &#34;$BASE/approve&#34; -H &#34;$KEY&#34; -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;tool&#34;:&#34;delete_files&#34;,&#34;args&#34;:{&#34;root&#34;:&#34;/&#34;,&#34;files&#34;:[&#34;old.txt&#34;]}}&#39;
+# -&gt; {&#34;id&#34;:&#34;0f1e2d3c4b5a6978&#34;}
+</code></pre>
+<p><strong>A listening loop in JavaScript</strong></p>
+<pre><code class="language-js">const base = &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/agent&#34;;
+const auth = { Authorization: &#34;Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; };
+const post = (path, body) =&gt; fetch(base + path, {
+  method: &#34;POST&#34;,
+  headers: { ...auth, &#34;Content-Type&#34;: &#34;application/json&#34; },
+  body: JSON.stringify(body),
+});
+
+// 1. Status.
+const status = await (await fetch(base, { headers: auth })).json();
+
+// 2. Send a message.
+const sent = await (await post(&#34;/messages&#34;, { text: &#34;list my files&#34; })).json();
+
+// 3. Long-poll forever; remember the last seq.
+let lastSeq = 0;
+for (;;) {
+  const res = await (await fetch(`${base}/events?after=${lastSeq}&amp;wait=25`, { headers: auth })).json();
+  for (const ev of res.events ?? []) {
+    lastSeq = ev.seq;
+    console.log(ev.type, ev.text || ev.tool);
+
+    // 4. Answer a confirm: approve or deny, echoing tool and args.
+    if (ev.type === &#34;confirm&#34;) {
+      await post(&#34;/approve&#34;, { tool: ev.tool, args: ev.args });
+      // or: await post(&#34;/deny&#34;, { tool: ev.tool, args: ev.args, reason: &#34;not now&#34; });
+    }
+  }
+}
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<table>
+<thead>
+<tr>
+<th>limit</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>message <code>text</code></td>
+<td>1–8000 characters; longer is a <code>422</code></td>
+</tr>
+<tr>
+<td>event <code>text</code> / <code>result</code></td>
+<td>capped at 8000 bytes, cut on a character boundary</td>
+</tr>
+<tr>
+<td>events kept per server</td>
+<td>500</td>
+</tr>
+<tr>
+<td>events per <code>after</code> page</td>
+<td>100</td>
+</tr>
+<tr>
+<td>long poll hold (<code>wait</code>)</td>
+<td>at most 25 s</td>
+</tr>
+<tr>
+<td>agent online window</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>offline message queue</td>
+<td>10</td>
+</tr>
+<tr>
+<td>busy marker</td>
+<td>cleared by the turn&#39;s <code>final</code>/<code>error</code>, or after 1 hour</td>
+</tr>
+<tr>
+<td>conversation title</td>
+<td>1–80 characters</td>
+</tr>
+<tr>
+<td>deny&#39;s <code>tool</code> length cap</td>
+<td>100 bytes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rate limit.</strong> Every client route, the relay included, sits behind the panel&#39;s client throttle: <strong>256 requests per minute per user</strong>. Production runs 256. A <code>wait=25</code> long poll plus normal calls fits easily; sub-second polling does not. When the throttle trips, the <code>429</code> carries the panel&#39;s throttle body — <strong>not</strong> the relay&#39;s <code>{ &#34;error&#34;: &#34;queue full&#34; }</code> body above. Two different 429s, two different bodies; check the body before you retry. TODO-VERIFY: the exact body of the throttle 429 on client routes.</p>
+<p>Turning the Assistant on is not a client-API call. If every route answers <code>404</code>, the Assistant is off for the server (or the account cannot see the server) — ask support.</p>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>The panel&#39;s standard envelope covers <code>401</code>, <code>403</code>, <code>404</code> and <code>422</code>:</p>
+<pre><code class="language-json">{ &#34;errors&#34;: [ { &#34;code&#34;: &#34;NotFoundHttpException&#34;, &#34;status&#34;: &#34;404&#34;, &#34;detail&#34;: &#34;...&#34; } ] }
+</code></pre>
+<p>Validation failures are <code>422</code> in the same envelope:</p>
+<pre><code class="language-json">{
+  &#34;errors&#34;: [
+    { &#34;code&#34;: &#34;ValidationException&#34;, &#34;status&#34;: &#34;422&#34;,
+      &#34;detail&#34;: &#34;The text field is required.&#34;,
+      &#34;meta&#34;: { &#34;source_field&#34;: &#34;text&#34;, &#34;rule&#34;: &#34;required&#34; } }
+  ]
+}
+</code></pre>
+<p><code>status</code> is a string (<code>&#34;422&#34;</code>), not a number — a client that compares it to the number never matches.</p>
+<p>The two relay-specific bodies are the <code>409</code> and the queue <code>429</code>:</p>
+<pre><code class="language-json">{ &#34;error&#34;: &#34;agent offline&#34; }
+</code></pre>
+<pre><code class="language-json">{ &#34;error&#34;: &#34;queue full&#34;, &#34;detail&#34;: &#34;the agent is offline and its queue is full&#34; }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>status</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 / 204</td>
+<td>success</td>
+</tr>
+<tr>
+<td>401</td>
+<td>no or bad token</td>
+</tr>
+<tr>
+<td>403</td>
+<td>a subuser (bound to the server, not the owner, not a root admin), or an agent token on these routes</td>
+</tr>
+<tr>
+<td>404</td>
+<td>no access to the server, the Assistant is off for it, or an unknown conversation id</td>
+</tr>
+<tr>
+<td>409</td>
+<td>approve when the agent has no live session (not polled in 24 hours)</td>
+</tr>
+<tr>
+<td>422</td>
+<td>validation failed</td>
+</tr>
+<tr>
+<td>429</td>
+<td>the offline queue is full, or the client rate limit tripped</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Every route answers 404.</strong> The Assistant is off for the server, or the account cannot see the server. Enabling it is not a client-API call — ask support.</li>
+<li><strong>403 as a subuser.</strong> No subuser permission opens the relay. Only the owner or a root admin gets in.</li>
+<li><strong>Approve answers 409.</strong> The agent has not polled in the last 24 hours. It runs inside your server and starts with it — start the server, then approve again. The 60-second <code>online</code> flag is a stricter, shorter window; <code>409</code> is about the 24-hour session.</li>
+<li><strong><code>queued: true</code> on a send.</strong> Not an error. The agent has not polled in 60 seconds — usually a stopped or booting server. The message waits and is delivered on the agent&#39;s first poll.</li>
+<li><strong>429 with <code>{ &#34;error&#34;: &#34;queue full&#34; }</code>.</strong> The agent is offline and 10 messages already wait. Start the server; the agent picks up the waiting messages on its first poll.</li>
+<li><strong>429 with a different body.</strong> That is the client rate limit (256 per minute), not the queue. Slow down; do not retry at once.</li>
+<li><strong>Gaps in <code>seq</code>.</strong> Normal. Only the last 500 events are kept and <code>seq</code> keeps counting. Use <code>after</code> with the last <code>seq</code> you have and continue.</li>
+<li><strong>The web tab&#39;s Deny did not reach the agent.</strong> Expected: the web tab&#39;s Deny is local-only. <code>POST /agent/deny</code> is the call that tells the agent. A client you build should make it.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/assistant/">Assistant</a> — the same chat in the panel, no code.</li>
+<li><a href="/v1/api/overview/">API overview</a> — client keys, the <code>Authorization</code> header, and the rate limit that covers every client call.</li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a> — the walkthrough for client builders.</li>
+<li><a href="/v1/apps/android/">The WaifuHost app</a> — an Android client of these routes.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every measured number in one table.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body and the panel&#39;s exception strings.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

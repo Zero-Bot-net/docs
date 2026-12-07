@@ -1,0 +1,3330 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ZeroBot Panel Client API",
+    "version": "1.0.0",
+    "description": "The customer-facing client API of the ZeroBot panel, served by panel-go (Go) at https://panel.zero-bot.net under `/api/client`. Every route listed here is what the panel itself registers — 115 operations, kept honest by a drift test in the panel-go repository.\n\n**Authentication.** Send a client API key as a bearer token: `ptlc_` followed by an 11-character identifier and a 32-character secret, one token. Keys are created under Account → API keys (max 25 per account). Application keys (`ptla_`) are rejected with 403 on these routes. Agent tokens (`pgag_`) serve only the three `agent/link` + `agent/console` routes. If the account has 2FA enabled, every client route answers 400 `TwoFactorAuthRequiredException` until the 2FA gate is passed, unless the key carries the 2FA skip.\n\n**Subusers.** The server owner and root admins bypass permission checks. A subuser needs the named permission for the route (403 otherwise). A caller with no relation to the server gets 404, not 403.\n\n**Rate limits.** 256 requests per minute per user (production-measured), then 429 `ThrottleRequestsException` with `Too Many Attempts.`. The websocket token route is 5/min per server. Backups, databases, schedules, subusers, allocations and file-pull carry per-route resource limits on top.\n\n**Response envelope.** Single objects are `{object, attributes[, meta]}`; lists are `{object: \"list\", data: [...], meta: {pagination: {total, count, per_page, current_page, total_pages, links}}}`.\n\n**Errors.** `{\"errors\": [{code, status, detail}]}`; 422 validation errors add `meta.source_field` and `meta.rule`.\n\n**Body caps.** 8 MiB on general routes, 64 MiB on file routes.\n\nThis document is a coverage skeleton: every registered route is listed with its method, shape and auth note; response field detail is filled in by the reference-writing pass.\n"
+  },
+  "servers": [
+    {
+      "url": "https://panel.zero-bot.net",
+      "description": "The production panel (panel-go)."
+    },
+    {
+      "url": "http://{host}:{port}",
+      "description": "A local panel-go (PANEL_GO_LISTEN).",
+      "variables": {
+        "host": {
+          "default": "127.0.0.1",
+          "description": "panel-go listen host"
+        },
+        "port": {
+          "default": "9100",
+          "description": "panel-go listen port"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "ClientKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "servers",
+      "description": "Server list, server view, resources, headless flag and settings writes (rename, reinstall, docker image)."
+    },
+    {
+      "name": "account",
+      "description": "The caller's own account: profile writes, API keys (ptlc_), SSH keys and 2FA."
+    },
+    {
+      "name": "activity",
+      "description": "Account and server activity logs."
+    },
+    {
+      "name": "pins",
+      "description": "Dashboard pins (fork feature)."
+    },
+    {
+      "name": "power",
+      "description": "Power signals and console commands."
+    },
+    {
+      "name": "environment",
+      "description": "The Environment tab: the server's environment variables (fork feature)."
+    },
+    {
+      "name": "startup",
+      "description": "Startup command and startup variables."
+    },
+    {
+      "name": "websocket",
+      "description": "The console websocket's one-time token."
+    },
+    {
+      "name": "files",
+      "description": "The file manager: list, read, write, rename, compress, upload URL."
+    },
+    {
+      "name": "file-history",
+      "description": "File versions and the account-wide file history (fork feature)."
+    },
+    {
+      "name": "trash",
+      "description": "The trash bin a delete moves files into (fork feature)."
+    },
+    {
+      "name": "backups",
+      "description": "Server backups: list, create, download, lock, restore, delete."
+    },
+    {
+      "name": "telegram-backups",
+      "description": "Backups shipped to the customer's own Telegram bot (fork feature)."
+    },
+    {
+      "name": "backup-excludes",
+      "description": "Per-server backup exclude lists (fork feature)."
+    },
+    {
+      "name": "auto-backups",
+      "description": "The automatic-backup policy view (fork feature)."
+    },
+    {
+      "name": "databases",
+      "description": "Server databases (API-only in this fork: the web UI has no Databases tab)."
+    },
+    {
+      "name": "schedules",
+      "description": "Schedules and their tasks."
+    },
+    {
+      "name": "network",
+      "description": "Allocations: the server's addresses and ports."
+    },
+    {
+      "name": "domains",
+      "description": "Custom domains on an allocation (fork feature)."
+    },
+    {
+      "name": "subusers",
+      "description": "Server subusers and the permission list (API-only in this fork: no Users tab)."
+    },
+    {
+      "name": "agent",
+      "description": "The agent relay between the owner's dashboard and the in-container agent (fork feature)."
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ClientKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A client API key: `ptlc_` + 11-char identifier + 32-char secret, sent whole as the bearer token."
+      }
+    }
+  },
+  "paths": {
+    "/api/client": {
+      "get": {
+        "summary": "List every server the caller can see (owned, subuser, or admin), paginated",
+        "description": "Auth: client key. Query: per_page (def 50, max 100), type owner/admin/admin-all, filters.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}": {
+      "get": {
+        "summary": "One server: details, config, relationships (include=subusers needs user.read)",
+        "description": "Auth: client key. Owner/root bypass; a subuser passes the permission checks the include asks for; no relation = 404.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/resources": {
+      "get": {
+        "summary": "Live resource usage (state, CPU, memory, disk, network) from the node",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/headless": {
+      "get": {
+        "summary": "Whether the server is headless (the dashboard hides the file tabs)",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/settings/rename": {
+      "post": {
+        "summary": "Rename the server",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/settings/reinstall": {
+      "post": {
+        "summary": "Reinstall the server",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/settings/docker-image": {
+      "put": {
+        "summary": "Set the server's Docker image",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404.",
+        "tags": [
+          "servers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account": {
+      "get": {
+        "summary": "The caller's own account",
+        "description": "Auth: client key (account scope). The web UI takes this from SSR instead (API-only).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      }
+    },
+    "/api/client/account/api-keys": {
+      "get": {
+        "summary": "List the account's client API keys (ptlc_)",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a client API key (max 25 per account)",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/api-keys/{identifier}": {
+      "delete": {
+        "summary": "Revoke a client API key by identifier",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/account/ssh-keys": {
+      "get": {
+        "summary": "List the account's SSH keys",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add an SSH key to the account",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/ssh-keys/remove": {
+      "post": {
+        "summary": "Remove an SSH key from the account",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/email": {
+      "put": {
+        "summary": "Change the account email — disabled on this panel, answers 400",
+        "description": "Auth: client key (account scope). Fork divergence: email changes are turned off.",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/password": {
+      "put": {
+        "summary": "Change the account password (current password required)",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/two-factor": {
+      "get": {
+        "summary": "2FA enrollment data (secret + QR URL)",
+        "description": "Auth: client key (account scope); skips the 2FA gate.",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      },
+      "post": {
+        "summary": "Enable 2FA with a TOTP token",
+        "description": "Auth: client key (account scope); skips the 2FA gate.",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/two-factor/disable": {
+      "post": {
+        "summary": "Disable 2FA (current password required)",
+        "description": "Auth: client key (account scope); skips the 2FA gate.",
+        "tags": [
+          "account"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/activity": {
+      "get": {
+        "summary": "The caller's own activity log, paginated (per_page def 25, max 100)",
+        "description": "Auth: client key (account scope).",
+        "tags": [
+          "activity"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/activity": {
+      "get": {
+        "summary": "The server's activity log, paginated (per_page def 25, max 100)",
+        "description": "Auth: client key; subuser needs `activity.read`.",
+        "tags": [
+          "activity"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/account/pins": {
+      "get": {
+        "summary": "The caller's pinned server IDs",
+        "description": "Auth: client key (account scope). Fork feature: dashboard pins.",
+        "tags": [
+          "pins"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      },
+      "put": {
+        "summary": "Replace the caller's pinned server IDs",
+        "description": "Auth: client key (account scope). Fork feature: dashboard pins.",
+        "tags": [
+          "pins"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/power": {
+      "post": {
+        "summary": "Send a power signal (start/stop/kill/restart); the SPA uses the websocket instead",
+        "description": "Auth: client key; subuser needs `control.power` (API-only: the web UI sends `set state` over the socket).",
+        "tags": [
+          "power"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/command": {
+      "post": {
+        "summary": "Send a console command to the server",
+        "description": "Auth: client key; subuser needs `control.command` (API-only: the web UI sends `send command` over the socket).",
+        "tags": [
+          "power"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/environment": {
+      "get": {
+        "summary": "The server's environment variables (the Environment tab)",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404. Fork feature.",
+        "tags": [
+          "environment"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Replace the server's environment variables",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404. Fork feature.",
+        "tags": [
+          "environment"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/environment/parse": {
+      "post": {
+        "summary": "Parse .env text into variables (validates without saving)",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404. Fork feature.",
+        "tags": [
+          "environment"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/startup": {
+      "get": {
+        "summary": "The server's startup command, docker images and variable values",
+        "description": "Auth: client key; subuser permissions apply, no relation = 404.",
+        "tags": [
+          "startup"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/startup/variable": {
+      "put": {
+        "summary": "Set one startup variable's value",
+        "description": "Auth: client key; subuser needs the variable's permission, no relation = 404.",
+        "tags": [
+          "startup"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/websocket": {
+      "get": {
+        "summary": "A one-time JWT and socket URL for the console websocket (10-min TTL)",
+        "description": "Auth: client key; subuser needs `control.websocket` (force-merged into every subuser's permissions). 5/min per server.",
+        "tags": [
+          "websocket"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/files/list": {
+      "get": {
+        "summary": "List a directory",
+        "description": "Auth: client key; subuser needs `file.read`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/files/contents": {
+      "get": {
+        "summary": "Read a file's contents (for the editor)",
+        "description": "Auth: client key; subuser needs `file.read`. Body cap 64 MiB.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/files/download": {
+      "get": {
+        "summary": "A signed URL to download a file",
+        "description": "Auth: client key; subuser needs `file.read`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/files/upload": {
+      "get": {
+        "summary": "A signed URL to upload a file (15-min JWT)",
+        "description": "Auth: client key; subuser needs `file.create`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/files/rename": {
+      "put": {
+        "summary": "Rename or move a file",
+        "description": "Auth: client key; subuser needs `file.rename`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/copy": {
+      "post": {
+        "summary": "Copy a file",
+        "description": "Auth: client key; subuser needs `file.copy`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/write": {
+      "post": {
+        "summary": "Write a file's contents",
+        "description": "Auth: client key; subuser needs `file.write`/`file.create`. Body cap 64 MiB.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/compress": {
+      "post": {
+        "summary": "Compress files into an archive",
+        "description": "Auth: client key; subuser needs `file.compress`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/decompress": {
+      "post": {
+        "summary": "Decompress an archive",
+        "description": "Auth: client key; subuser needs `file.decompress`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/delete": {
+      "post": {
+        "summary": "Delete files (moved to the trash when file history is on)",
+        "description": "Auth: client key; subuser needs `file.delete`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/create-folder": {
+      "post": {
+        "summary": "Create a folder",
+        "description": "Auth: client key; subuser needs `file.create`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/chmod": {
+      "post": {
+        "summary": "Change file permissions",
+        "description": "Auth: client key; subuser needs `file.read` + `file.update`.",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/files/pull": {
+      "post": {
+        "summary": "Pull a remote file into the server (throttled resource)",
+        "description": "Auth: client key; subuser needs `file.create`. API-only (the web UI never calls it).",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/file-versions": {
+      "get": {
+        "summary": "File history status (enabled, retention days)",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/file-versions/files": {
+      "get": {
+        "summary": "Files that have version history",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/file-versions/deleted": {
+      "get": {
+        "summary": "Trashed files that still have versions",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/file-versions/recent": {
+      "get": {
+        "summary": "The most recent changes across the server",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/file-versions/timeline": {
+      "get": {
+        "summary": "One file's version timeline",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/file-versions/versions/{version}/content": {
+      "get": {
+        "summary": "One version's content",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/file-versions/restore": {
+      "post": {
+        "summary": "Restore a version (mode replace or copy, optional to-path)",
+        "description": "Auth: client key; subuser permissions apply. 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/account/file-history": {
+      "get": {
+        "summary": "Servers on the account that have file history",
+        "description": "Auth: client key (account scope, own servers only). 404 when file history is off. Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      }
+    },
+    "/api/client/account/file-history/{uuid}/files": {
+      "get": {
+        "summary": "Files with history on one of the account's servers",
+        "description": "Auth: client key (account scope, own servers only). Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/account/file-history/{uuid}/versions/{version}/content": {
+      "get": {
+        "summary": "One version's content on one of the account's servers",
+        "description": "Auth: client key (account scope, own servers only). Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/account/file-history/{uuid}/download": {
+      "get": {
+        "summary": "Download one version from one of the account's servers",
+        "description": "Auth: client key (account scope, own servers only). Fork feature.",
+        "tags": [
+          "file-history"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/trash": {
+      "get": {
+        "summary": "Trash status",
+        "description": "Auth: client key; subuser permissions apply. Fork feature.",
+        "tags": [
+          "trash"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/trash/list": {
+      "get": {
+        "summary": "List the server's trash",
+        "description": "Auth: client key; subuser permissions apply. Fork feature.",
+        "tags": [
+          "trash"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/trash/contents": {
+      "get": {
+        "summary": "Read one trashed file",
+        "description": "Auth: client key; subuser permissions apply. Fork feature.",
+        "tags": [
+          "trash"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/trash/restore": {
+      "post": {
+        "summary": "Restore trashed files",
+        "description": "Auth: client key; subuser permissions apply. Fork feature.",
+        "tags": [
+          "trash"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/trash/delete": {
+      "post": {
+        "summary": "Permanently delete trashed files",
+        "description": "Auth: client key; subuser permissions apply. Fork feature.",
+        "tags": [
+          "trash"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/trash/empty": {
+      "post": {
+        "summary": "Empty the trash",
+        "description": "Auth: client key; subuser permissions apply. Fork feature.",
+        "tags": [
+          "trash"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/backups": {
+      "get": {
+        "summary": "List backups (per_page def 20, max 50; meta.backup_count)",
+        "description": "Auth: client key; subuser needs `backup.read`.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Start a backup (throttled to 1 per day per server on this panel)",
+        "description": "Auth: client key; subuser needs `backup.create`. 429 past the throttle, 400 at the count limit.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/backups/{backup}": {
+      "get": {
+        "summary": "One backup",
+        "description": "Auth: client key; subuser needs `backup.read`.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "backup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete a backup",
+        "description": "Auth: client key; subuser needs `backup.delete`.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "backup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/backups/{backup}/download": {
+      "get": {
+        "summary": "A signed URL (or S3 presigned URL) to download a backup",
+        "description": "Auth: client key; subuser needs `backup.read`.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "backup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/backups/{backup}/lock": {
+      "post": {
+        "summary": "Lock or unlock a backup (locked backups refuse restore/delete)",
+        "description": "Auth: client key; subuser needs `backup.update`/`backup.delete`.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "backup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/backups/{backup}/restore": {
+      "post": {
+        "summary": "Restore a backup (throttled, resource-limited, truncate option)",
+        "description": "Auth: client key; subuser needs `backup.restore`. 409 when a restore is already running.",
+        "tags": [
+          "backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "backup",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/telegram-backup": {
+      "get": {
+        "summary": "Telegram backup settings and status (token shown as a hint only)",
+        "description": "Auth: client key, server owner or root admin (403 otherwise). 400 when the feature is off. Fork feature.",
+        "tags": [
+          "telegram-backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Save Telegram settings (bot_token, chat_id, interval, files, enabled)",
+        "description": "Auth: client key, server owner or root admin. 400 when the feature is off. Fork feature.",
+        "tags": [
+          "telegram-backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Turn Telegram backups off",
+        "description": "Auth: client key, server owner or root admin. 400 when the feature is off. Fork feature.",
+        "tags": [
+          "telegram-backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/telegram-backup/send": {
+      "post": {
+        "summary": "Send a backup now (60-minute gap; 409 while one is running)",
+        "description": "Auth: client key, server owner or root admin. 429 inside the gap. Fork feature.",
+        "tags": [
+          "telegram-backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/backup-excludes": {
+      "get": {
+        "summary": "The backup exclude list (defaults: .cache, .local, venv, node_modules)",
+        "description": "Auth: client key, server owner or root admin. Fork feature.",
+        "tags": [
+          "backup-excludes"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Replace the backup exclude list",
+        "description": "Auth: client key, server owner or root admin. Fork feature.",
+        "tags": [
+          "backup-excludes"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/auto-backups": {
+      "get": {
+        "summary": "The server's automatic-backup policy, state and next run",
+        "description": "Auth: client key, server owner or root admin. Fork feature.",
+        "tags": [
+          "auto-backups"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/databases": {
+      "get": {
+        "summary": "List the server's databases (?include=password needs database.view_password)",
+        "description": "Auth: client key; subuser needs `database.read`. API-only in this fork (no Databases tab).",
+        "tags": [
+          "databases"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a database (resource-limited; 400 at the limit, 400 when no host fits)",
+        "description": "Auth: client key; subuser needs `database.create`. API-only in this fork.",
+        "tags": [
+          "databases"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/databases/{database}/rotate-password": {
+      "post": {
+        "summary": "Rotate a database's password",
+        "description": "Auth: client key; subuser needs `database.update`. API-only in this fork.",
+        "tags": [
+          "databases"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/databases/{database}": {
+      "delete": {
+        "summary": "Delete a database",
+        "description": "Auth: client key; subuser needs `database.delete`. API-only in this fork.",
+        "tags": [
+          "databases"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/schedules": {
+      "get": {
+        "summary": "List schedules",
+        "description": "Auth: client key; subuser needs `schedule.read`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a schedule (resource-limited)",
+        "description": "Auth: client key; subuser needs `schedule.create`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/schedules/{schedule}": {
+      "get": {
+        "summary": "One schedule with its tasks",
+        "description": "Auth: client key; subuser needs `schedule.read`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Update a schedule",
+        "description": "Auth: client key; subuser needs `schedule.update`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a schedule",
+        "description": "Auth: client key; subuser needs `schedule.delete`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/schedules/{schedule}/execute": {
+      "post": {
+        "summary": "Run a schedule now (answers 202 with an empty list)",
+        "description": "Auth: client key; subuser needs `schedule.update`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/schedules/{schedule}/tasks": {
+      "post": {
+        "summary": "Add a task (default limit 10 per schedule)",
+        "description": "Auth: client key; subuser needs `schedule.create`/`schedule.update`. 400 at the task limit; a backup task is 403 when backups are off for subusers.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/schedules/{schedule}/tasks/{task}": {
+      "post": {
+        "summary": "Update a task",
+        "description": "Auth: client key; subuser needs `schedule.update`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a task",
+        "description": "Auth: client key; subuser needs `schedule.update`.",
+        "tags": [
+          "schedules"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schedule",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/network/allocations": {
+      "get": {
+        "summary": "List the server's allocations",
+        "description": "Auth: client key; subuser needs `allocation.read`.",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Assign a new allocation (resource-limited; 403 when the panel-level toggle is off)",
+        "description": "Auth: client key; subuser needs `allocation.create`.",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/network/allocations/{allocation}": {
+      "post": {
+        "summary": "Update an allocation (notes/alias)",
+        "description": "Auth: client key; subuser needs `allocation.update`.",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allocation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete an allocation",
+        "description": "Auth: client key; subuser needs `allocation.delete`.",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allocation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/network/allocations/{allocation}/primary": {
+      "post": {
+        "summary": "Make an allocation the primary one",
+        "description": "Auth: client key; subuser needs `allocation.update`.",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "allocation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/network/custom-domain-allowed": {
+      "get": {
+        "summary": "Whether this server may use custom domains (owners always true)",
+        "description": "Auth: client key (any subuser of the server). Fork feature.",
+        "tags": [
+          "domains"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/network/domains": {
+      "get": {
+        "summary": "List the server's custom domains with DNS health",
+        "description": "Auth: client key; subuser needs `allocation.read`. Fork feature.",
+        "tags": [
+          "domains"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Add a custom domain (well-formed, not a platform name, allocation.update + the server's flag)",
+        "description": "Auth: client key; subuser needs `allocation.update`. Fork feature.",
+        "tags": [
+          "domains"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/network/domains/{domain}/verify": {
+      "post": {
+        "summary": "Verify a domain's DNS record",
+        "description": "Auth: client key; subuser needs `allocation.update`. Fork feature.",
+        "tags": [
+          "domains"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/network/domains/{domain}": {
+      "delete": {
+        "summary": "Delete a custom domain",
+        "description": "Auth: client key; subuser needs `allocation.update`. Fork feature.",
+        "tags": [
+          "domains"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/permissions": {
+      "get": {
+        "summary": "The constant permission list a subuser can be granted",
+        "description": "Auth: client key. The body is a fixed JSON dictionary.",
+        "tags": [
+          "subusers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/users": {
+      "get": {
+        "summary": "List the server's subusers",
+        "description": "Auth: client key; subuser needs `user.read`. API-only in this fork (no Users tab).",
+        "tags": [
+          "subusers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Invite a subuser (email + permissions; websocket.connect is force-merged)",
+        "description": "Auth: client key; subuser needs `user.create`. 400 for a duplicate or the owner's own email. API-only in this fork.",
+        "tags": [
+          "subusers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/users/{user}": {
+      "get": {
+        "summary": "One subuser",
+        "description": "Auth: client key; subuser needs `user.read`. API-only in this fork.",
+        "tags": [
+          "subusers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Update a subuser's permissions (revokes their SFTP session)",
+        "description": "Auth: client key; subuser needs `user.update`; a subuser cannot grant permissions they lack. API-only in this fork.",
+        "tags": [
+          "subusers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove a subuser (204)",
+        "description": "Auth: client key; subuser needs `user.delete`. API-only in this fork.",
+        "tags": [
+          "subusers"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/agent": {
+      "get": {
+        "summary": "Agent relay status (enabled, online, conversation, busy)",
+        "description": "Auth: client key, server owner or root admin (403 otherwise; 404 when the agent is off or no Redis). Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/agent/messages": {
+      "post": {
+        "summary": "Queue a message to the agent (text max 8000; 429 when the queue is full)",
+        "description": "Auth: client key, server owner or root admin. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/agent/events": {
+      "get": {
+        "summary": "The relay's event stream for the dashboard (long poll)",
+        "description": "Auth: client key, server owner or root admin. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/agent/approve": {
+      "post": {
+        "summary": "Approve a pending agent tool call (X-Agent-Confirm flow)",
+        "description": "Auth: client key, server owner or root admin. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/agent/deny": {
+      "post": {
+        "summary": "Deny a pending agent tool call (with a reason)",
+        "description": "Auth: client key, server owner or root admin. API-only (the web UI's Deny button is local). Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/agent/conversations": {
+      "get": {
+        "summary": "List conversations with message counts and last activity",
+        "description": "Auth: client key, server owner or root admin. API-only. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/client/servers/{server}/agent/conversations/{conv}": {
+      "delete": {
+        "summary": "Delete one conversation (conv is a 16-hex id)",
+        "description": "Auth: client key, server owner or root admin. API-only. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Rename one conversation",
+        "description": "Auth: client key, server owner or root admin. API-only. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/agent/link": {
+      "get": {
+        "summary": "Pull the next link card queued for the agent",
+        "description": "Auth: agent token (pgag_) only — used by the in-container waifuagent, not the browser. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Push a link card to the dashboard (type tool/confirm/final/error/note)",
+        "description": "Auth: agent token (pgag_) only. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "TBD",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/client/servers/{server}/agent/console": {
+      "get": {
+        "summary": "Tail the server's console from the node's log (size param, agent token only)",
+        "description": "Auth: agent token (pgag_) only. Fork feature.",
+        "tags": [
+          "agent"
+        ],
+        "responses": {
+          "200": {
+            "description": "TBD"
+          }
+        },
+        "parameters": [
+          {
+            "name": "server",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

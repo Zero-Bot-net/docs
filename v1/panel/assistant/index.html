@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant · ZeroBot Docs</title>
+<meta name="description" content="The Assistant is an AI helper that works inside your server. You talk to it in a chat tab, and it runs commands, reads and edits files, restarts the server and makes backups, showing you every step. Anything that can change or remove your data pauses for your approval first.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/assistant/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/assistant.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/" aria-current="page" class="current">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Assistant</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The Assistant is an AI helper that works inside your server. You talk to it in a chat tab, and it runs commands, reads and edits files, restarts the server and makes backups, showing you every step. Anything that can change or remove your data pauses for your approval first.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use it when one sentence is faster than many clicks: &#34;check my status&#34;, &#34;read the log&#34;, &#34;fix that file&#34;, &#34;restart it&#34;.</p>
+<ul>
+<li>The Assistant belongs to the server&#39;s owner. A root administrator of the panel can open it too. There is no permission that shares it with anyone else.</li>
+<li>It is switched on per server, and only our side can switch it on. You cannot enable it yourself.</li>
+<li>If the tab says &#34;The assistant is not turned on for this server.&#34; with &#34;It comes with your plan; ask support to enable it.&#34; — <a href="https://zero-bot.net/tickets">ask support</a>. We enable it where we can.</li>
+<li>One exception: product servers. The panel refuses to switch the assistant on for a product server.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Open your server in the panel and click the <strong>Assistant</strong> tab.</p>
+<ol>
+<li>The chat opens. When it is fresh, it asks &#34;What should I do on this server?&#34; and shows four suggestion buttons.</li>
+<li>Type your request in your own words and press <strong>Enter</strong>. <code>Shift+Enter</code> makes a new line. Your words sit on the right in a cyan bubble; replies come in the assistant&#39;s own bubble and may use code blocks, <code>code</code> and <strong>bold</strong>.</li>
+<li>Every command the assistant runs shows up as a step row. Click a row to open it and see the exact arguments and the result. A checkmark on a row means the step finished.</li>
+<li>If a step can change or remove data, the chat shows an approval card. Read it, then press <strong>Approve</strong> or <strong>Deny</strong>.</li>
+<li>Press <strong>New chat</strong> when you want to start over.</li>
+</ol>
+<p>The tab&#39;s header sums it up: &#34;Works inside this server with your permissions, nothing more — and watches its console for trouble.&#34;</p>
+<h3 id="the-slash-commands">The slash commands</h3>
+<p>Type <code>/</code> in the chat box to open the command menu. Press <strong>Tab</strong> to take the first one.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>Show the commands</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Start a new conversation</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>Shorten the conversation now</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td>How full the conversation is, what the agent knows</td>
+</tr>
+<tr>
+<td><code>/tools</code></td>
+<td>What the agent can do, what needs your approval</td>
+</tr>
+<tr>
+<td><code>/env</code></td>
+<td>Look at the server again</td>
+</tr>
+<tr>
+<td><code>/watch</code></td>
+<td>Console watch: show its state, or <code>/watch on</code> / <code>/watch off</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>/reset</code> and <code>/new</code> do the same as <code>/clear</code>. The <strong>New chat</strong> button (tooltip &#34;Start a new conversation&#34;) does the same too: the chat empties and the assistant starts a fresh conversation.</p>
+<h3 id="what-it-does-on-its-own-and-what-needs-your-approval">What it does on its own, and what needs your approval</h3>
+<p>Most steps run straight away: reading files and logs, checking status and resource use, editing files, restarting the server, making a backup.</p>
+<p>Five tools always wait for your approval first. The card names them like this:</p>
+<table>
+<thead>
+<tr>
+<th>Tool on the card</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>delete files</td>
+<td>removes files from your server</td>
+</tr>
+<tr>
+<td>delete backup</td>
+<td>deletes one of your backups</td>
+</tr>
+<tr>
+<td>restore backup</td>
+<td>restores your server from a backup</td>
+</tr>
+<tr>
+<td>set environment</td>
+<td>changes your server&#39;s environment variables</td>
+</tr>
+<tr>
+<td>kill</td>
+<td>stops a process running in the server</td>
+</tr>
+</tbody>
+</table>
+<p>Not sure what the assistant may do? Type <code>/tools</code> and it lists its tools and which ones need your approval.</p>
+<h3 id="the-approval-card">The approval card</h3>
+<p>The card&#39;s title is &#34;Approval needed: {tool}&#34;, for example &#34;Approval needed: delete backup&#34;. Under the title it says: &#34;This can change or remove data on your server. Nothing happens until you approve.&#34; Then it shows exactly what the assistant plans to do.</p>
+<ul>
+<li><strong>Approve</strong> sends your yes. The card changes to &#34;Approved. Running…&#34; and the step continues. Approve is disabled while the assistant is offline.</li>
+<li><strong>Deny</strong> closes the card, which then reads &#34;Denied.&#34;. In this web panel Deny is local: it only dismisses the card on your screen, and the assistant is not told that you said no. Either way, a tool from the list above cannot run without your <strong>Approve</strong>.</li>
+</ul>
+
+<h3 id="watching-the-console">Watching the console</h3>
+<p>The assistant can watch the server&#39;s console and speak up on its own when something breaks. Such a reply stands out with an amber border and the label &#34;Noticed on its own · console watch&#34;.</p>
+<p><code>/watch</code> shows the current state of the watch. <code>/watch on</code> turns it on, <code>/watch off</code> turns it off.</p>
+<h3 id="offline-working-ready">Offline, Working, Ready</h3>
+<p>The pill next to the title shows one of three states:</p>
+<ul>
+<li><strong>Ready</strong> (green): online and waiting for your message.</li>
+<li><strong>Working</strong> (amber): busy with your last request. You see bouncing dots and &#34;Thinking&#34;, then &#34;Working on it&#34; once a step is running. A seconds counter appears after 3 seconds. If the AI service is slow, an amber note appears after 45 seconds: &#34;Slow answer from the AI service; it gives up after 2 minutes.&#34;</li>
+<li><strong>Offline</strong> (grey): not running. The assistant runs inside your server, so this usually means the server is stopped. The chat tells you: &#34;The assistant is asleep&#34; — &#34;It runs inside your server. Start the server and it wakes up in a few seconds.&#34;</li>
+</ul>
+<p>You do not need to refresh the page. It re-checks the status every 15 seconds, and new messages arrive on their own.</p>
+<h2 id="examples">Examples</h2>
+<p>Four ready-made questions sit under the empty chat. Click one to send it:</p>
+<ul>
+<li>&#34;How is my server doing? Show status and resource use.&#34;</li>
+<li>&#34;Show the last lines of the console.&#34;</li>
+<li>&#34;List the files in the root folder.&#34;</li>
+<li>&#34;Which startup command and environment variables does it use?&#34;</li>
+</ul>
+
+<p>A delete that waits for you:</p>
+<ol>
+<li>Ask the assistant to delete an old backup.</li>
+<li>Step rows appear for the steps that lead up to it.</li>
+<li>The chat shows &#34;Approval needed: delete backup&#34; with the backup&#39;s name in the plan.</li>
+<li>Press <strong>Approve</strong>. The card reads &#34;Approved. Running…&#34; and the step finishes.</li>
+</ol>
+<p>Turn on the console watch: type <code>/watch on</code>. When the assistant notices trouble on its own, the reply carries the label &#34;Noticed on its own · console watch&#34;.</p>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Only the server&#39;s owner (and a root admin) can use the Assistant.</li>
+<li>A message can be up to 8000 characters.</li>
+<li>A step row shows at most 2000 characters of the arguments and of the result. Anything longer is cut with a note like &#34;… (128 more characters)&#34;.</li>
+<li>The panel keeps the last 500 events per server — chat lines, steps and cards together. When newer events push older ones out, the old chat is gone.</li>
+<li>The status pill refreshes every 15 seconds. After a connection error the page retries every 3 seconds.</li>
+<li>The four suggestion buttons appear only while the assistant is online.</li>
+<li><strong>New chat</strong> is disabled while the assistant is offline, while a message is being sent, or while the chat is still empty.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li><strong>A turn failed.</strong> You see a red box with a warning icon and a <strong>Try again</strong> link. Press it and the panel resends your last message.</li>
+<li><strong>The answer is slow.</strong> After 45 seconds the chat shows &#34;Slow answer from the AI service; it gives up after 2 minutes.&#34; Nothing is broken; wait for it.</li>
+<li><strong>The pill is Offline.</strong> Start the server. The assistant runs inside it and wakes up a few seconds later.</li>
+<li><strong>Approve failed.</strong> The card goes back to awaiting your choice and an error message shows. Press <strong>Approve</strong> again once the pill is Ready.</li>
+<li><strong>The tab says the assistant is not turned on.</strong> <a href="https://zero-bot.net/tickets">Ask support</a> to enable it. Product servers cannot have it at all.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a> — the console the assistant watches.</li>
+<li><a href="/v1/panel/backups/">Backups</a> — the backups it can restore or delete for you.</li>
+<li><a href="/v1/panel/environment/">Environment</a> — the variables its &#34;set environment&#34; tool changes.</li>
+<li><a href="/v1/api/agent-relay/">Agent relay API</a> — the same chat over HTTP, for building your own client.</li>
+<li><a href="/v1/apps/android/">The WaifuHost app</a> — the Android app carries the same Assistant.</li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

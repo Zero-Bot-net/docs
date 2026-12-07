@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n instances · ZeroBot Docs</title>
+<meta name="description" content="n8n is self-hosted workflow automation — you wire triggers, APIs and logicinto flows that run on a schedule or on events. ZeroBot can run an n8ninstance for you as one more thing in your account.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/apps/n8n/">
+<link rel="alternate" type="text/markdown" href="/v1/apps/n8n.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/" aria-current="page" class="current">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">n8n instances</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>n8n is self-hosted workflow automation — you wire triggers, APIs and logic
+into flows that run on a schedule or on events. ZeroBot can run an n8n
+instance for you as one more thing in your account.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>You want automation workflows (connect Telegram to a spreadsheet, watch an
+RSS feed, post somewhere on a timer) without running your own server.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>The <a href="https://zero-bot.net/n8n">n8n page in your account</a> (when the feature is switched on — it is a
+panel-side switch, the same store you already use) lists your instances and
+lets you create one. Everything you can do from the page you can also do
+through the API:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create an instance</td>
+<td><code>POST /api/n8n/create</code></td>
+</tr>
+<tr>
+<td>List your instances</td>
+<td><code>GET /api/n8n/instances</code></td>
+</tr>
+<tr>
+<td>Start / stop</td>
+<td><code>/api/n8n/instances/{id}/power</code></td>
+</tr>
+<tr>
+<td>Renew</td>
+<td><code>/api/n8n/instances/{id}/renew</code></td>
+</tr>
+<tr>
+<td>Stats</td>
+<td><code>/api/n8n/instances/{id}/stats</code></td>
+</tr>
+<tr>
+<td>Backup</td>
+<td><code>/api/n8n/instances/{id}/backup</code></td>
+</tr>
+<tr>
+<td>Restore</td>
+<td><code>/api/n8n/instances/{id}/restore</code></td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td><code>/api/n8n/instances/{id}/variables</code></td>
+</tr>
+<tr>
+<td>Domains</td>
+<td><code>/api/n8n/instances/{id}/domains</code></td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>DELETE /api/n8n/instances/{id}</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of these are signed-in routes of the billing app — the same session your
+store pages use, not a client-API <code>ptlc_</code> key.</p>
+<p>Example — create from the command line with your signed-in session:</p>
+<pre><code class="language-sh">curl -X POST https://zero-bot.net/api/n8n/create \
+  -H &#34;Content-Type: application/json&#34; \
+  -H &#34;Cookie: &lt;your billing session cookie&gt;&#34; \
+  -d &#39;{&#34;name&#34;: &#34;my-workflows&#34;}&#39;
+</code></pre>
+
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Creating is gated by a panel-side feature switch: if the n8n page is not in
+your account, the feature is off — <a href="https://zero-bot.net/tickets">ask support</a>.</li>
+<li>Instances are billed like other things in the store: renew from your
+credit, or let the instance expire like an unrenewed server.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<ul>
+<li>&#34;Feature disabled&#34; style answer — the n8n feature is switched off; ask
+support.</li>
+<li>An instance that will not power on — check its stats endpoint, then
+support.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/reference/faq/">The FAQ</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

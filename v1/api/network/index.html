@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network · ZeroBot Docs</title>
+<meta name="description" content="The network endpoints manage your server&#39;s addresses (its allocations) and its custom domains. Each allocation is one IP and port pair that your server listens on.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/network/">
+<link rel="alternate" type="text/markdown" href="/v1/api/network.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/" aria-current="page" class="current">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Network</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The network endpoints manage your server&#39;s addresses (its <em>allocations</em>) and its custom domains. Each allocation is one IP and port pair that your server listens on.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use these endpoints to:</p>
+<ul>
+<li>list the allocations your server holds;</li>
+<li>ask for one more allocation;</li>
+<li>write a note on an allocation, or make it the primary one;</li>
+<li>give an allocation back;</li>
+<li>check whether your server may use custom domains at all;</li>
+<li>add a custom domain, list your domains, verify one, or remove one.</li>
+</ul>
+<p>The panel&#39;s Network page does all of this through the same endpoints. If you only click, start at <a href="/v1/panel/network/">Network</a> and <a href="/v1/panel/domains/">Custom domains</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Every endpoint here hangs off one server:</p>
+<pre><code>https://panel.zero-bot.net/api/client/servers/{server}/network/…
+</code></pre>
+<p><code>{server}</code> is the server&#39;s UUID. Authenticate with your <code>ptlc_</code> client key in the <code>Authorization</code> header, the same as every client API call. The rules are on the <a href="/v1/api/overview/">API overview</a> page.</p>
+<p>Notes that apply to the whole group:</p>
+<ul>
+<li><strong>Permissions.</strong> Each endpoint names a permission below. The server&#39;s owner has them all. A subuser needs the permission to be granted. A caller with no relation to the server gets a 404, not a 403: the panel does not confirm the server exists to strangers.</li>
+<li><strong>Envelope.</strong> Every answer except <code>custom-domain-allowed</code> is wrapped: single items are <code>{&#34;object&#34;: …, &#34;attributes&#34;: {…}}</code>, lists are <code>{&#34;object&#34;: &#34;list&#34;, &#34;data&#34;: […]}</code>. The two lists in this group are not paginated — you get every row in one answer.</li>
+<li><strong>Path values.</strong> An unknown allocation or domain id in the path — including one that belongs to another server — answers 404 <code>NotFoundHttpException</code> with the detail <code>The requested resource could not be found on the server.</code></li>
+</ul>
+<h3 id="list-the-allocations--get-networkallocations">List the allocations — <code>GET /network/allocations</code></h3>
+<p>Returns every allocation the server holds, in one answer. Needs the <code>allocation.read</code> permission.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/allocations&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The UUID and the key are invented; put yours in. The answer (values invented too):</p>
+<pre><code class="language-json">{
+    &#34;object&#34;: &#34;list&#34;,
+    &#34;data&#34;: [
+        {
+            &#34;object&#34;: &#34;allocation&#34;,
+            &#34;attributes&#34;: {
+                &#34;id&#34;: 1,
+                &#34;ip&#34;: &#34;10.0.0.1&#34;,
+                &#34;ip_alias&#34;: &#34;game-node-1.example.com&#34;,
+                &#34;port&#34;: 25565,
+                &#34;notes&#34;: &#34;main port&#34;,
+                &#34;is_default&#34;: true
+            }
+        },
+        {
+            &#34;object&#34;: &#34;allocation&#34;,
+            &#34;attributes&#34;: {
+                &#34;id&#34;: 2,
+                &#34;ip&#34;: &#34;10.0.0.1&#34;,
+                &#34;ip_alias&#34;: &#34;game-node-1.example.com&#34;,
+                &#34;port&#34;: 25575,
+                &#34;notes&#34;: null,
+                &#34;is_default&#34;: false
+            }
+        }
+    ]
+}
+</code></pre>
+<p>The keys: <code>id</code>, <code>ip</code>, <code>ip_alias</code>, <code>port</code>, <code>notes</code> (null when none), <code>is_default</code> (true on the primary allocation). When the panel hides node addresses from your account, <code>ip</code> carries the alias (the hostname) instead of the address; an allocation with no alias always keeps its address.</p>
+<h3 id="ask-for-one-more-allocation--post-networkallocations">Ask for one more allocation — <code>POST /network/allocations</code></h3>
+<p>Gives the server one more allocation. The panel picks a free port on the node for you; there is nothing to send in the body. Needs the <code>allocation.create</code> permission.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/allocations&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>On success the answer is the new allocation as a single item — the same shape as one <code>data</code> entry above, with <code>is_default</code> false.</p>
+<p>The panel limits how many allocations a server may take. When the server already holds its limit, this call fails with 400 <code>DisplayException</code> and the detail:</p>
+<pre><code>Cannot assign additional allocations to this server: limit has been reached.
+</code></pre>
+<p>The panel&#39;s own Network page shows the same number as &#34;You are currently using X of Y allowed allocations for this server.&#34;</p>
+<p>This route also has its own rate limit, on top of the account-wide one: <strong>2 requests per minute for the same server</strong>. A third call inside one minute answers 429 <code>ThrottleRequestsException</code>, <code>Too Many Attempts.</code> — wait and retry.</p>
+<p>Two more 400s you can meet here, both with the class name in <code>code</code>:</p>
+<ul>
+<li><code>AutoAllocationNotEnabledException</code> — <code>Server auto-allocation is not enabled for this instance.</code></li>
+<li><code>NoAutoAllocationSpaceAvailableException</code> — <code>Cannot assign additional allocation: no more space available on node.</code></li>
+</ul>
+<h3 id="set-the-notes--post-networkallocationsallocation">Set the notes — <code>POST /network/allocations/{allocation}</code></h3>
+<p>Writes a note on one allocation. Needs the <code>allocation.update</code> permission.</p>
+<p>Parameter: <code>notes</code> in the JSON body — a string of at most <strong>256 characters</strong>, or <code>null</code> to clear it. The key must be present even when you send <code>null</code>.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/allocations/2&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;notes&#34;: &#34;voice chat port&#34;}&#39;
+</code></pre>
+<p>The answer is the updated allocation as a single item. A <code>notes</code> that breaks the rule (over 256 characters, or a non-string) answers 422 <code>ValidationException</code> with the offending field and rule in <code>meta</code> (see <a href="/v1/reference/errors/">Errors</a>).</p>
+<h3 id="make-it-the-primary--post-networkallocationsallocationprimary">Make it the primary — <code>POST /network/allocations/{allocation}/primary</code></h3>
+<p>Makes one allocation the server&#39;s primary address. The old primary simply stops being it. No body. Needs the <code>allocation.update</code> permission.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/allocations/2/primary&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The answer is that allocation as a single item, now with <code>is_default</code> true.</p>
+<h3 id="give-an-allocation-back--delete-networkallocationsallocation">Give an allocation back — <code>DELETE /network/allocations/{allocation}</code></h3>
+<p>Unassigns one allocation from the server. The address returns to the node&#39;s free pool; your server stops listening on it. Needs the <code>allocation.delete</code> permission.</p>
+<pre><code class="language-sh">curl -X DELETE &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/allocations/2&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>On success: 204 No Content, an empty body.</p>
+<p>Two refusals, both 400 <code>DisplayException</code>:</p>
+<ul>
+<li>the primary allocation — <code>You cannot delete the primary allocation for this server.</code> Make another one primary first.</li>
+<li>a server whose allocation limit is not set — <code>You cannot delete allocations for this server: no allocation limit is set.</code></li>
+</ul>
+<h3 id="check-whether-custom-domains-are-allowed--get-networkcustom-domain-allowed">Check whether custom domains are allowed — <code>GET /network/custom-domain-allowed</code></h3>
+<p>One look before you add a domain: does this server allow custom domains at all? Any caller who can see the server may ask; no extra permission.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/custom-domain-allowed&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The answer is the one route here without the envelope:</p>
+<pre><code class="language-json">{&#34;allowed&#34;: true}
+</code></pre>
+<p><code>allowed</code> is true when the server&#39;s own flag is on, and also true when you are a root admin — the answer says what <em>you</em> may do, not just what the server permits.</p>
+<h3 id="list-the-domains--get-networkdomains">List the domains — <code>GET /network/domains</code></h3>
+<p>Returns the server&#39;s custom-domain rows, in one answer. Needs the <code>allocation.read</code> permission.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/domains&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The answer (values invented):</p>
+<pre><code class="language-json">{
+    &#34;object&#34;: &#34;list&#34;,
+    &#34;data&#34;: [
+        {
+            &#34;object&#34;: &#34;server_domain&#34;,
+            &#34;attributes&#34;: {
+                &#34;id&#34;: 1,
+                &#34;server_id&#34;: 17,
+                &#34;domain&#34;: &#34;mybot.example.com&#34;,
+                &#34;allocation_id&#34;: 1,
+                &#34;verified&#34;: true,
+                &#34;dns&#34;: &#34;ok&#34;,
+                &#34;dns_target&#34;: &#34;srv-a1b2.example.com&#34;
+            }
+        }
+    ]
+}
+</code></pre>
+<p>The keys: <code>id</code>, <code>server_id</code>, <code>domain</code>, <code>allocation_id</code> (the allocation the domain points at), <code>verified</code>. On every <strong>verified</strong> row the panel adds two more, from a live DNS check it caches for ten minutes:</p>
+<ul>
+<li><code>dns</code> — one word:
+<ul>
+<li><code>ok</code> — the domain resolves to this server&#39;s node.</li>
+<li><code>proxied</code> — it resolves, but to Cloudflare. That is fine if you chose the orange cloud; keep SSL/TLS on Full.</li>
+<li><code>wrong</code> — it resolves to some other address.</li>
+<li><code>missing</code> — it does not resolve at all.</li>
+</ul>
+</li>
+<li><code>dns_target</code> — the address to point it at: your server&#39;s own application address when it has one, otherwise the allocation&#39;s IP.</li>
+</ul>
+<p>Unverified rows carry no <code>dns</code> and no <code>dns_target</code>.</p>
+<h3 id="add-a-domain--post-networkdomains">Add a domain — <code>POST /network/domains</code></h3>
+<p>Attaches a domain to the server, pointed at one allocation. Needs the <code>allocation.update</code> permission, and custom domains must be allowed for the server — otherwise 403 <code>AccessDeniedHttpException</code>, <code>Custom domains are not enabled for this server.</code></p>
+<p>Parameters, in the JSON body:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>domain</code></td>
+<td>required, string, at most 255 characters</td>
+</tr>
+<tr>
+<td><code>allocation_id</code></td>
+<td>required, an integer — the allocation the domain targets</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/domains&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;domain&#34;: &#34;mybot.example.com&#34;, &#34;allocation_id&#34;: 1}&#39;
+</code></pre>
+<p>The answer is the new row as a single <code>server_domain</code> item, with <code>verified</code> false:</p>
+<pre><code class="language-json">{
+    &#34;object&#34;: &#34;server_domain&#34;,
+    &#34;attributes&#34;: {
+        &#34;id&#34;: 2,
+        &#34;server_id&#34;: 17,
+        &#34;domain&#34;: &#34;mybot.example.com&#34;,
+        &#34;allocation_id&#34;: 1,
+        &#34;verified&#34;: false
+    }
+}
+</code></pre>
+<p>The row starts unverified. Call the verify endpoint next.</p>
+<p>The 400 refusals, each <code>BadRequestHttpException</code>:</p>
+<ul>
+<li><code>This is not a valid domain name.</code></li>
+<li><code>This domain cannot be used.</code> — the name is one the platform itself answers for.</li>
+<li><code>The selected allocation does not belong to this server.</code></li>
+<li><code>This domain is already attached to this server. Its DNS record is what is missing: point it at the address this server already has and it works again.</code></li>
+<li><code>This domain is already in use by another server.</code></li>
+</ul>
+<p>A missing or malformed field answers 422 <code>ValidationException</code> instead.</p>
+<h3 id="verify-a-domain--post-networkdomainsdomainverify">Verify a domain — <code>POST /network/domains/{domain}/verify</code></h3>
+<p>Checks your DNS and, when it proves the domain is yours, marks the row verified. No body. Needs the <code>allocation.update</code> permission.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/domains/2/verify&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>Proof is either of:</p>
+<ul>
+<li>a TXT record named <code>_zerobot</code> on the domain, holding the server&#39;s UUID;</li>
+<li>a CNAME (DNS only) pointing at your server&#39;s own application address.</li>
+</ul>
+<p>Behind a proxy such as Cloudflare&#39;s orange cloud the CNAME is hidden, so only the TXT record works.</p>
+<p>On success the answer is the row as a single item, <code>verified</code> now true. When the DNS does not prove it yet, the call answers 400 <code>BadRequestHttpException</code>, <code>DNS verification failed. To prove the domain is yours, …</code> — the rest of the detail names the exact record to add, including your server&#39;s UUID for the TXT record.</p>
+<h3 id="remove-a-domain--delete-networkdomainsdomain">Remove a domain — <code>DELETE /network/domains/{domain}</code></h3>
+<p>Detaches a domain from the server. Needs the <code>allocation.update</code> permission.</p>
+<pre><code class="language-sh">curl -X DELETE &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network/domains/2&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>On success: 204 No Content. One refusal: an address the platform generated for you answers 400 <code>BadRequestHttpException</code>, <code>This address is managed by WaifuHost and cannot be removed.</code></p>
+<h2 id="examples">Examples</h2>
+<p><strong>Walk the whole flow in JavaScript</strong> — list, add one allocation, note it, then add and verify a domain:</p>
+<pre><code class="language-js">const base = &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/network&#34;;
+const headers = { Authorization: &#34;Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; };
+
+// 1. What does the server hold today?
+const allocations = await (await fetch(`${base}/allocations`, { headers })).json();
+console.log(allocations.data.map(a =&gt; `${a.attributes.ip}:${a.attributes.port}`));
+
+// 2. Ask for one more, then give it a note.
+const created = await (await fetch(`${base}/allocations`, { method: &#34;POST&#34;, headers })).json();
+await fetch(`${base}/allocations/${created.attributes.id}`, {
+  method: &#34;POST&#34;,
+  headers: { ...headers, &#34;Content-Type&#34;: &#34;application/json&#34; },
+  body: JSON.stringify({ notes: &#34;extra port&#34; }),
+});
+
+// 3. Add a domain against the primary allocation, then verify it.
+const primary = allocations.data.find(a =&gt; a.attributes.is_default);
+const domain = await (await fetch(`${base}/domains`, {
+  method: &#34;POST&#34;,
+  headers: { ...headers, &#34;Content-Type&#34;: &#34;application/json&#34; },
+  body: JSON.stringify({ domain: &#34;mybot.example.com&#34;, allocation_id: primary.attributes.id }),
+})).json();
+const verified = await (await fetch(`${base}/domains/${domain.attributes.id}/verify`, {
+  method: &#34;POST&#34;,
+  headers,
+})).json();
+console.log(&#34;verified:&#34;, verified.attributes.verified);
+</code></pre>
+<p>All values in the script are invented. Remember the 2-per-minute rate limit on the add-allocation call if you loop it.</p>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li><strong>The allocation count limit.</strong> Each server may take only so many allocations. At the limit, <code>POST /network/allocations</code> fails with the 400 above. The count is per server.</li>
+<li><strong>The add-allocation rate limit.</strong> 2 calls per minute per server on <code>POST /network/allocations</code> — this is the route&#39;s own limit, on top of the account-wide rate limit every client API call shares (see the <a href="/v1/api/overview/">API overview</a>). Exceeding it answers 429.</li>
+<li><strong>Notes.</strong> At most 256 characters. The key must be present, even as <code>null</code>.</li>
+<li><strong>Domain names.</strong> At most 255 characters. A domain can be attached to one server only.</li>
+<li><strong>The primary allocation</strong> cannot be deleted. Make another allocation primary first.</li>
+<li><strong>The DNS check</strong> in the domains list is cached for ten minutes; a fix you just made may take that long to show as <code>ok</code>.</li>
+<li>Every measured number in one table lives on the <a href="/v1/reference/limits/">Limits</a> page.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>Every answer in this group follows the standard error body; the codes and the body&#39;s exact shape are on the <a href="/v1/reference/errors/">Errors</a> page. What you can meet here:</p>
+<ul>
+<li><strong>400</strong> — the refusals quoted above, each with its class name in <code>code</code> (<code>DisplayException</code>, <code>BadRequestHttpException</code>, or the allocation-specific classes).</li>
+<li><strong>401</strong> — <code>AuthenticationException</code>, <code>Unauthenticated.</code> Your key is missing or not valid.</li>
+<li><strong>403</strong> — <code>AccessDeniedHttpException</code>:
+<ul>
+<li><code>This action is unauthorized.</code> — your account lacks the endpoint&#39;s permission on this server.</li>
+<li><code>Custom domains are not enabled for this server.</code> — the server&#39;s flag is off and you are not a root admin.</li>
+</ul>
+</li>
+<li><strong>404</strong> — <code>NotFoundHttpException</code>. An unknown server answers <code>The requested resource does not exist on this server.</code>; an unknown allocation or domain answers <code>The requested resource could not be found on the server.</code> The second is also what another server&#39;s allocation or domain id looks like — the panel does not reveal whose it is.</li>
+<li><strong>409</strong> — <code>ServerStateConflictException</code>. The server is in a state that blocks the action — for example suspended, or its node is under maintenance. The detail names the state.</li>
+<li><strong>422</strong> — <code>ValidationException</code>. A body field broke its rule; <code>meta</code> carries the field and rule.</li>
+<li><strong>429</strong> — <code>ThrottleRequestsException</code>, <code>Too Many Attempts.</code> Either the account-wide rate limit or the add-allocation route&#39;s own 2-per-minute limit.</li>
+</ul>
+<p><strong>I get 400 &#34;limit has been reached&#34; but I deleted one first.</strong> Deleting an allocation returns it to the node&#39;s free pool, but the count that matters is how many the server holds, and it dropped only when the delete answered 204. Retry the delete, and check the panel&#39;s Network page, which shows &#34;You are currently using X of Y allowed allocations for this server.&#34;</p>
+<p><strong>My verify keeps failing.</strong> Read the detail text: it names the exact TXT record (<code>_zerobot</code> with your server&#39;s UUID) or CNAME to add. If your domain is behind Cloudflare&#39;s orange cloud, the CNAME cannot prove anything — the TXT record is the only way.</p>
+<p><strong>The domains list says <code>missing</code> though I added the record.</strong> The DNS answer is cached for ten minutes. Wait, then ask again.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">API overview</a> — client keys, the <code>Authorization</code> header, the envelope, and the account-wide rate limit.</li>
+<li><a href="/v1/panel/network/">Network</a> — the panel page that runs on these endpoints.</li>
+<li><a href="/v1/panel/domains/">Custom domains</a> — the DNS walkthrough in the panel, with the <code>_zerobot</code> TXT record.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body and every exception string.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every measured number in one table.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

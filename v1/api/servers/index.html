@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servers · ZeroBot Docs</title>
+<meta name="description" content="The servers endpoints list the servers your account can see and fetch oneserver&#39;s full record. Everything else in this API reference hangs off the{server} identifier these calls give you.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/servers/">
+<link rel="alternate" type="text/markdown" href="/v1/api/servers.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/" aria-current="page" class="current">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Servers</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The servers endpoints list the servers your account can see and fetch one
+server&#39;s full record. Everything else in this API reference hangs off the
+<code>{server}</code> identifier these calls give you.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>You need a server&#39;s UUID before you can call any of its other endpoints
+(files, backups, the agent relay, and the rest). You also need the list when
+you are building a tool that shows someone all of their servers at once.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Every request carries your client key the usual way — see
+<a href="/v1/api/overview/">the API overview</a>.</p>
+<h3 id="list-your-servers">List your servers</h3>
+<p><code>GET /api/client</code></p>
+<p>Yes — the server list sits at the root of the client API, not under
+<code>/api/client/servers</code>. Parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page</code></td>
+<td>Page number. Below 1 is treated as 1.</td>
+</tr>
+<tr>
+<td><code>per_page</code></td>
+<td>Items per page. Default <strong>50</strong>, capped at <strong>100</strong>.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>owner</code> = only servers you own. Default = servers you own <strong>plus</strong> servers shared with you. <code>admin</code> and <code>admin-all</code> are for root admins (every server they cannot already see / every server on the system); any other value behaves like the default.</td>
+</tr>
+<tr>
+<td><code>uuid</code>, <code>name</code>, <code>description</code>, <code>external_id</code>, <code>*</code></td>
+<td>Filters. Partial, case-insensitive; comma-lists mean OR. The <code>*</code> filter also matches an allocation IP or <code>:port</code>.</td>
+</tr>
+<tr>
+<td><code>filter[x]</code></td>
+<td>Not a real filter — an unknown filter name fails the request (see Errors).</td>
+</tr>
+</tbody>
+</table>
+<p>Your pinned servers come first. The response is the standard list envelope;
+there is no per-item meta, only the pagination block.</p>
+<pre><code class="language-sh">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; \
+  &#34;https://panel.zero-bot.net/api/client?per_page=50&#34;
+</code></pre>
+<pre><code class="language-sh">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; \
+  &#34;https://panel.zero-bot.net/api/client?type=owner&amp;name=telegram&#34;
+</code></pre>
+<p>The second call lists only servers you own whose name contains &#34;telegram&#34;.</p>
+<h3 id="get-one-server">Get one server</h3>
+<p><code>GET /api/client/servers/{server}</code></p>
+<p><code>{server}</code> is the full UUID or the 8-character short id. This endpoint is
+deliberately permissive: a suspended, installing or maintenance-locked server
+still answers <strong>200</strong> — the state is in the attributes, not the status code.</p>
+<p>What you get:</p>
+<ul>
+<li>the server object (<code>object: &#34;server&#34;</code>) with <code>meta.is_server_owner</code> and
+<code>meta.user_permissions</code>;</li>
+<li><code>egg</code> and <code>subusers</code> as includes — <code>subusers</code> needs the <code>user.read</code>
+permission and is a null resource without it;</li>
+<li>without <code>startup.read</code> the startup invocation shows <code>[hidden]</code> and the
+variables are null;</li>
+<li>without <code>allocation.read</code> you see only the primary allocation, with the
+notes removed.</li>
+</ul>
+<pre><code class="language-sh">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001&#34;
+</code></pre>
+<h3 id="is-this-server-headless">Is this server headless?</h3>
+<p><code>GET /api/client/servers/{server}/headless</code></p>
+<p>A bare object, <strong>not</strong> wrapped in the usual envelope:</p>
+<pre><code class="language-json">{&#34;headless&#34;: false, &#34;product&#34;: 0}
+</code></pre>
+<p>A headless server is one whose volume the panel does not read: files, file
+history, trash, backups, telegram backups and SFTP all answer 403 with the
+code <code>headless</code> and the detail &#34;Files are not available on this server.&#34;
+(a root admin bypasses this). The console, power, resources, logs, startup,
+environment and settings keep working. <code>product</code> is the hosted-product listing
+id, or 0 for a normal server.</p>
+<pre><code class="language-sh">curl -H &#34;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; \
+  &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/headless&#34;
+</code></pre>
+<h3 id="product-servers">Product servers</h3>
+<p>A server that runs a hosted product answers <strong>403</strong> with the code
+<code>product_server</code> and the detail &#34;This server runs a hosted product; that
+setting is managed for it.&#34; when you try to change its reinstall or Docker
+image. There is no root-admin exception for this.</p>
+<h2 id="examples">Examples</h2>
+<p>List your servers from JavaScript:</p>
+<pre><code class="language-js">const res = await fetch(&#34;https://panel.zero-bot.net/api/client?per_page=50&#34;, {
+  headers: { Authorization: &#34;Bearer &#34; + key },
+});
+const { data, meta } = await res.json();
+for (const s of data) console.log(s.attributes.identifier, s.attributes.name);
+// meta.pagination.current_page, meta.pagination.total_pages
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>The list shows pinned servers first.</li>
+<li><code>per_page</code> is capped at 100; the default is 50.</li>
+<li>A server your account has no relation to returns <strong>404</strong>, never 403 — it is
+not there as far as you are concerned.</li>
+<li>Suspended and installing servers still answer 200; read the attributes.</li>
+<li>All client routes share the <strong>256 requests/minute</strong> budget described in
+<a href="/v1/api/overview/">the overview</a>.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td><code>InvalidFilterQuery</code></td>
+<td>You passed an unknown filter. The detail names the allowed ones: &#34;Requested filter(s) <code>X</code> are not allowed. Allowed filter(s) are <code>uuid, name, description, external_id, *</code>.&#34;</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>AccessDeniedHttpException</code></td>
+<td>You can see the server but lack the permission for this call.</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>product_server</code></td>
+<td>The server runs a hosted product; the setting is managed for it.</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>NotFoundHttpException</code></td>
+<td>The <code>{server}</code> does not exist or is not visible to your account.</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>ThrottleRequestsException</code></td>
+<td>The shared rate limit. Detail: &#34;Too Many Attempts.&#34;</td>
+</tr>
+</tbody>
+</table>
+<p>A 404 you did not expect usually means a wrong UUID — check the list call and
+copy the exact identifier from it.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/api/overview/">The API overview</a> — auth, envelopes, errors</li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">The websocket</a></li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

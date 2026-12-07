@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File history · ZeroBot Docs</title>
+<meta name="description" content="The HTTP endpoints behind file history: the panel feature that keeps old versions of your server&#39;s files, and the files that were deleted. Seven routes live under the server. Four more live under your account, for the history of servers you deleted.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/file-history/">
+<link rel="alternate" type="text/markdown" href="/v1/api/file-history.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/" aria-current="page" class="current">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">File history</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The HTTP endpoints behind file history: the panel feature that keeps old versions of your server&#39;s files, and the files that were deleted. Seven routes live under the server. Four more live under your account, for the history of servers you deleted.</p>
+<p>The panel&#39;s History tab runs on these routes. The click-by-click view is on the <a href="/v1/panel/history/">File history</a> page.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use these routes when you want to:</p>
+<ul>
+<li>list, read or restore old versions of a file from a script or your own app;</li>
+<li>bring a deleted file back without opening the panel;</li>
+<li>see everything that changed on your server, in order (the timeline);</li>
+<li>reach the files of a server you deleted.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Every route answers JSON. Single things come as an object with <code>object</code> and <code>attributes</code>. Lists come as <code>object: &#34;list&#34;</code> with <code>data</code> and <code>meta</code>.</p>
+<p>Authenticate like every client API call: an <code>Authorization</code> header with your <code>ptlc_</code> client key. The rules are on the <a href="/v1/api/overview/">API overview</a> page. A subuser can call these routes when their permission list has the permission the route needs; each route names it below.</p>
+<p><strong>File history can be off.</strong> It is off or on per server. When it is off for a server, every route under that server, and the account routes below, answers 404:</p>
+<pre><code class="language-json">{&#34;errors&#34;:[{&#34;code&#34;:&#34;NotFoundHttpException&#34;,&#34;status&#34;:&#34;404&#34;,&#34;detail&#34;:&#34;File history is not enabled.&#34;}]}
+</code></pre>
+<p>There is no route that says &#34;it is off&#34; — the status route answers 404 too. None of the routes on this page turns it on. The panel&#39;s History tab shows the state (<a href="/v1/panel/history/">File history</a>).</p>
+<p>All examples below use an invented server UUID, an invented key and invented values. Put yours in.</p>
+<h3 id="the-servers-status">The server&#39;s status</h3>
+<pre><code>GET /api/client/servers/{server}/file-versions
+</code></pre>
+<p>One object with what is kept and the limits. Needs <code>file.read</code>. No parameters.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;file_versions_status&#34;,
+  &#34;attributes&#34;: {
+    &#34;enabled&#34;: true,
+    &#34;stored_bytes&#34;: 41234567,
+    &#34;quota_bytes&#34;: 1073741824,
+    &#34;files&#34;: 312,
+    &#34;deleted&#34;: 27,
+    &#34;versions&#34;: 1502,
+    &#34;last_change_at&#34;: &#34;2026-12-06T18:40:00+00:00&#34;,
+    &#34;snapshot_minutes&#34;: 15,
+    &#34;last_snapshot_at&#34;: &#34;2026-12-06T18:30:00+00:00&#34;,
+    &#34;max_age_days&#34;: 60,
+    &#34;deleted_keep_days&#34;: 14,
+    &#34;max_file_size&#34;: 268435456,
+    &#34;encrypted&#34;: true,
+    &#34;notices&#34;: {&#34;quota_full&#34;: false, &#34;daily_full&#34;: false, &#34;staging_full&#34;: false},
+    &#34;not_kept&#34;: []
+  }
+}
+</code></pre>
+<ul>
+<li><code>files</code>, <code>deleted</code>, <code>versions</code> — how many tracked files, deleted files and kept versions the server has.</li>
+<li><code>stored_bytes</code>, <code>quota_bytes</code> — how much the history holds, and its quota.</li>
+<li><code>snapshot_minutes</code>, <code>last_snapshot_at</code> — how often a snapshot runs, and when the last one ran (<code>null</code> before the first).</li>
+<li><code>max_age_days</code>, <code>deleted_keep_days</code> — how far back versions go, and how long a deleted file is kept.</li>
+<li><code>max_file_size</code> — files over this size are never kept.</li>
+<li><code>encrypted</code> — whether the stored history is encrypted.</li>
+<li><code>notices</code> — what keeps the history from being whole right now: <code>quota_full</code> (the quota is full; new changes are not kept), <code>daily_full</code> (today&#39;s snapshot limit is reached) and <code>staging_full</code> (the node had no room for a time). A key can be absent when the node has not reported it.</li>
+<li><code>not_kept</code> — the paths a snapshot never keeps. Your server&#39;s own list is shown in the panel&#39;s History tab.</li>
+</ul>
+<h3 id="one-files-versions">One file&#39;s versions</h3>
+<pre><code>GET /api/client/servers/{server}/file-versions/files?path=/config.json
+</code></pre>
+<p>Every kept version of one file, newest first. Needs <code>file.read</code>. One parameter: <code>path</code> — the file&#39;s path, with or without the leading slash. No paging; the answer holds the whole list.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions/files?path=/config.json&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;file_version&#34;,
+      &#34;attributes&#34;: {
+        &#34;id&#34;: 184,
+        &#34;path&#34;: &#34;/config.json&#34;,
+        &#34;sha256&#34;: &#34;6f4a2b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1&#34;,
+        &#34;size&#34;: 219,
+        &#34;mode&#34;: &#34;644&#34;,
+        &#34;modified_at&#34;: &#34;2026-12-06T18:02:00+00:00&#34;,
+        &#34;reason&#34;: &#34;…&#34;,
+        &#34;created_at&#34;: &#34;2026-12-06T18:30:12+00:00&#34;,
+        &#34;is_newest&#34;: true,
+        &#34;may_be_mid_write&#34;: false
+      }
+    }
+  ],
+  &#34;meta&#34;: {&#34;path&#34;: &#34;/config.json&#34;, &#34;tracked&#34;: true, &#34;deleted_at&#34;: null}
+}
+</code></pre>
+<ul>
+<li><code>mode</code> — the file&#39;s permissions, as an octal string.</li>
+<li><code>modified_at</code> — when the file was last written, as the snapshot saw it. <code>created_at</code> — when this version was recorded.</li>
+<li><code>reason</code> — why this version was kept.</li>
+<li><code>is_newest</code> — true for the newest version of a file that is not deleted. That is not always what the disk holds now: a process may have written the file since.</li>
+<li><code>may_be_mid_write</code> — true when the file is of a kind that is written often (a database file): the version may have been read while the server was writing it.</li>
+<li><code>meta</code> — the cleaned path, whether the file is tracked at all, and the time it was deleted (<code>null</code> while it exists).</li>
+</ul>
+<p>Without <code>path</code> the answer is 422: <code>The path field is required.</code></p>
+<h3 id="deleted-files">Deleted files</h3>
+<pre><code>GET /api/client/servers/{server}/file-versions/deleted
+</code></pre>
+<p>A page of the files that were deleted, most recently deleted first. Needs <code>file.read</code>.</p>
+<p>Parameters: <code>page</code> (from 1); <code>directory</code> — only paths under it; <code>search</code> — text that must appear in the path, any case, up to 255 characters. The page size is fixed at 50; there is no <code>per_page</code>.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions/deleted?search=config&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>Each entry is one path, with the newest version kept of it:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;file_version_path&#34;,
+  &#34;attributes&#34;: {
+    &#34;path&#34;: &#34;/old/config.yml&#34;,
+    &#34;name&#34;: &#34;config.yml&#34;,
+    &#34;deleted_at&#34;: &#34;2026-12-05T09:14:00+00:00&#34;,
+    &#34;last_change_at&#34;: &#34;2026-12-05T09:10:00+00:00&#34;,
+    &#34;versions&#34;: 3,
+    &#34;latest&#34;: {&#34;id&#34;: 172, &#34;size&#34;: 198, &#34;reason&#34;: &#34;…&#34;, &#34;created_at&#34;: &#34;2026-12-04T22:00:00+00:00&#34;}
+  }
+}
+</code></pre>
+<p><code>meta.pagination</code> carries <code>total</code>, <code>count</code>, <code>per_page</code> (50), <code>current_page</code> and <code>total_pages</code>.</p>
+<h3 id="recently-changed-files">Recently changed files</h3>
+<pre><code>GET /api/client/servers/{server}/file-versions/recent
+</code></pre>
+<p>The same answer shape and the same parameters as the deleted-files route, but every tracked file, most recently changed first. <code>deleted_at</code> is <code>null</code> for a file that still exists.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions/recent&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<h3 id="the-timeline">The timeline</h3>
+<pre><code>GET /api/client/servers/{server}/file-versions/timeline
+</code></pre>
+<p>The server&#39;s whole history as one list, newest first: every kept version and every deletion. Needs <code>file.read</code>. One parameter: <code>page</code>. The page size is fixed at 100.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions/timeline&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>A kept version:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;file_history_entry&#34;,
+  &#34;attributes&#34;: {
+    &#34;kind&#34;: &#34;put&#34;,
+    &#34;path&#34;: &#34;/config.json&#34;,
+    &#34;reason&#34;: &#34;…&#34;,
+    &#34;at&#34;: &#34;2026-12-06T18:30:12+00:00&#34;,
+    &#34;version&#34;: {&#34;id&#34;: 184, &#34;size&#34;: 219, &#34;sha256&#34;: &#34;…&#34;},
+    &#34;previous&#34;: {&#34;id&#34;: 171, &#34;size&#34;: 205}
+  }
+}
+</code></pre>
+<p>A deletion:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;file_history_entry&#34;,
+  &#34;attributes&#34;: {
+    &#34;kind&#34;: &#34;delete&#34;,
+    &#34;path&#34;: &#34;/old/config.yml&#34;,
+    &#34;reason&#34;: &#34;delete&#34;,
+    &#34;at&#34;: &#34;2026-12-05T09:14:00+00:00&#34;,
+    &#34;version&#34;: {&#34;id&#34;: 172},
+    &#34;previous&#34;: null
+  }
+}
+</code></pre>
+<ul>
+<li><code>kind</code> — <code>put</code> for a kept version, <code>delete</code> for a deletion.</li>
+<li><code>previous</code> — the version kept just before this one, for comparing.</li>
+<li>On a <code>delete</code> entry, <code>version.id</code> names the last version kept of the path. Restore that id to bring the file back.</li>
+</ul>
+<h3 id="one-versions-content">One version&#39;s content</h3>
+<pre><code>GET /api/client/servers/{server}/file-versions/versions/{version}/content
+</code></pre>
+<p>The stored bytes of one version, as plain text. Needs <code>file.read-content</code>. One path parameter: <code>version</code> — the id from a listing.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions/versions/184/content&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p>The answer is the file&#39;s content, not JSON. A version id that is not one of this server&#39;s, or not a number, answers 404: <code>That version does not exist on this server.</code></p>
+<h3 id="restoring-a-version">Restoring a version</h3>
+<pre><code>POST /api/client/servers/{server}/file-versions/restore
+</code></pre>
+<p>Writes a version&#39;s bytes back onto the server. Send the body as JSON:</p>
+<ul>
+<li><code>version</code> — required. The version id, a number.</li>
+<li><code>mode</code> — <code>replace</code> (the default) or <code>copy</code>.</li>
+<li><code>to</code> — where a copy goes. Used only with <code>mode: copy</code>. At most 4096 characters.</li>
+</ul>
+<p><strong>replace</strong> puts the content back at the file&#39;s original path. Needs <code>file.create</code> and <code>file.update</code>. A file that was deleted is not deleted any more after it.</p>
+<p><strong>copy</strong> never replaces a file. Needs <code>file.create</code>. Without <code>to</code>, the copy lands next to the original under a marked name — <code>config (restored 2026-12-04 22.00).json</code> — numbered from 2 when that name is taken. With <code>to</code>, it lands at your path, and a file already there is refused.</p>
+<pre><code class="language-sh">curl -X POST &#39;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions/restore&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;version&#34;:184}&#39;
+</code></pre>
+<pre><code class="language-json">{&#34;object&#34;: &#34;file_version_restore&#34;, &#34;attributes&#34;: {&#34;path&#34;: &#34;/config.json&#34;, &#34;version&#34;: 184, &#34;size&#34;: 219}}
+</code></pre>
+<p><code>path</code> is where the bytes went — the copy&#39;s path in copy mode.</p>
+<h3 id="deleted-servers-on-your-account">Deleted servers on your account</h3>
+<p>Four routes under <code>/api/client/account/file-history</code> hold the history of servers you deleted. <strong>Only the account that owned the server can call them</strong>: not its subusers, not another account. The account routes also answer 404 <code>File history is not enabled.</code> when the feature is off. A server that is not yours, or whose history is gone, answers 404: <code>There is no history of that server on this account.</code></p>
+<p><strong>List your deleted servers</strong></p>
+<pre><code>GET /api/client/account/file-history
+</code></pre>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/account/file-history&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;deleted_server_history&#34;,
+      &#34;attributes&#34;: {
+        &#34;uuid&#34;: &#34;a1b2c3d4-0000-4000-8000-000000000002&#34;,
+        &#34;name&#34;: &#34;my-old-bot&#34;,
+        &#34;deleted_at&#34;: &#34;2026-11-20T12:00:00+00:00&#34;,
+        &#34;kept_until&#34;: &#34;2026-12-04T12:00:00+00:00&#34;,
+        &#34;files&#34;: 214,
+        &#34;stored_bytes&#34;: 35120000
+      }
+    }
+  ]
+}
+</code></pre>
+<p><code>kept_until</code> is when that server&#39;s history falls off.</p>
+<p><strong>The files it held</strong></p>
+<pre><code>GET /api/client/account/file-history/{uuid}/files
+</code></pre>
+<p>A page of the files the server held when it was deleted, with the last version of each — the same entry shape as the deleted-files route, the same <code>page</code>, <code>directory</code> and <code>search</code> parameters, 50 per page, ordered by path.</p>
+<pre><code class="language-sh">curl &#39;https://panel.zero-bot.net/api/client/account/file-history/a1b2c3d4-0000-4000-8000-000000000002/files&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p><strong>One version&#39;s content</strong></p>
+<pre><code>GET /api/client/account/file-history/{uuid}/versions/{version}/content
+</code></pre>
+<p>The bytes of one version, as a download (an attachment, not plain text).</p>
+<pre><code class="language-sh">curl -OJ &#39;https://panel.zero-bot.net/api/client/account/file-history/a1b2c3d4-0000-4000-8000-000000000002/versions/172/content&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<p><strong>The whole server, as it was when it was deleted</strong></p>
+<pre><code>GET /api/client/account/file-history/{uuid}/download
+</code></pre>
+<p>One zip: the last version of every file the server held when it was deleted. A file whose content can no longer be read is named in <code>NOT-RESTORED.txt</code> inside the zip.</p>
+<pre><code class="language-sh">curl -OJ &#39;https://panel.zero-bot.net/api/client/account/file-history/a1b2c3d4-0000-4000-8000-000000000002/download&#39; \
+  -H &#39;Authorization: Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#39;
+</code></pre>
+<h2 id="examples">Examples</h2>
+<p>Bring a deleted file back, without opening the panel.</p>
+<pre><code class="language-sh">SERVER=a1b2c3d4-0000-4000-8000-000000000001
+KEY=ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d
+BASE=&#34;https://panel.zero-bot.net/api/client/servers/$SERVER/file-versions&#34;
+
+# 1. Find the deleted file.
+curl &#34;$BASE/deleted?search=config.json&#34; -H &#34;Authorization: Bearer $KEY&#34;
+
+# 2. Read its versions, newest first.
+curl &#34;$BASE/files?path=/config.json&#34; -H &#34;Authorization: Bearer $KEY&#34;
+
+# 3. Put the newest version back where it was.
+curl -X POST &#34;$BASE/restore&#34; -H &#34;Authorization: Bearer $KEY&#34; \
+  -H &#39;Content-Type: application/json&#39; -d &#39;{&#34;version&#34;:184}&#39;
+</code></pre>
+<p>The same three steps in JavaScript:</p>
+<pre><code class="language-js">const base = &#34;https://panel.zero-bot.net/api/client/servers/a1b2c3d4-0000-4000-8000-000000000001/file-versions&#34;;
+const auth = { Authorization: &#34;Bearer ptlc_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d&#34; };
+
+// 1. Find the deleted file.
+const list = await (await fetch(`${base}/deleted?search=config.json`, { headers: auth })).json();
+const path = list.data[0].attributes.path;
+
+// 2. Read its versions, newest first.
+const versions = await (await fetch(`${base}/files?path=${encodeURIComponent(path)}`, { headers: auth })).json();
+const version = versions.data[0].attributes.id;
+
+// 3. Put the newest version back where it was.
+const done = await (await fetch(`${base}/restore`, {
+  method: &#34;POST&#34;,
+  headers: { ...auth, &#34;Content-Type&#34;: &#34;application/json&#34; },
+  body: JSON.stringify({ version }),
+})).json();
+console.log(`restored ${done.attributes.path}`);
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Page sizes are fixed: 50 for the file lists (deleted, recent, account files) and 100 for the timeline. <code>page</code> is the only paging parameter.</li>
+<li><code>search</code> is at most 255 characters. <code>to</code> is at most 4096.</li>
+<li>Files over the server&#39;s <code>max_file_size</code> are never kept, and a kept version over it cannot be restored — restore answers with the unreadable error below.</li>
+<li>The history has a quota (<code>quota_bytes</code>). When <code>notices.quota_full</code> is true, new changes are not kept until older versions fall off.</li>
+<li>The permissions are the file manager&#39;s own: <code>file.read</code> for listings, <code>file.read-content</code> for content, <code>file.create</code> for restore, and <code>file.update</code> too when a restore replaces a file. A subuser needs them in their permission list.</li>
+<li>The account routes are owner-only. No permission list can widen them.</li>
+<li>The general client API limits apply: 256 requests per minute per user, and the body caps on the <a href="/v1/api/overview/">API overview</a> page.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>The exact texts, in the order a request meets them:</p>
+<ul>
+<li><strong>401</strong> — your client key is missing or not valid.</li>
+<li><strong>403</strong> — your account (or the subuser) lacks the permission the route needs.</li>
+<li><strong>404</strong> — <code>The requested resource does not exist on this server.</code> — the server does not exist, or your account has no relation to it. The panel does not tell those two apart. TODO-VERIFY: this detail string, which comes from the panel&#39;s shared error table and not from the file-versions sheets.</li>
+<li><strong>404</strong> — <code>File history is not enabled.</code> — history is off for the server, or the feature is off. Every route on this page answers it then.</li>
+<li><strong>422</strong> — <code>The path field is required.</code> — the versions-of-a-file route without <code>?path=</code>.</li>
+<li><strong>404</strong> — <code>That version does not exist on this server.</code> — the version id is not one of this server&#39;s, or not a number.</li>
+<li><strong>410</strong> — <code>The content of this version is no longer stored.</code> (<code>FileVersionGoneException</code>) — the version is recorded, but its bytes are gone. A restore of it answers 410 too.</li>
+<li><strong>500</strong> — <code>The stored content of this version could not be read.</code> (<code>FileVersionUnreadableException</code>) — the bytes are stored but unreadable; also the answer when a version is over the server&#39;s <code>max_file_size</code> and you try to restore it.</li>
+<li><strong>422</strong> — <code>The to field is not a valid path.</code></li>
+<li><strong>422</strong> — <code>A file is already at that path; a copy never replaces one. Choose another name.</code></li>
+<li><strong>404</strong> — <code>There is no history of that server on this account.</code> — on the account routes: wrong uuid, a server you did not own, or a history that has fallen off.</li>
+<li><strong>429</strong> — the per-user rate limit. See the <a href="/v1/api/overview/">API overview</a>.</li>
+</ul>
+<p>A 422 answer names the field in <code>meta.source_field</code>.</p>
+<p><strong>Every route answers 404 &#34;File history is not enabled.&#34;</strong> — history is off for that server. Look at the panel&#39;s History tab to confirm. None of these routes turns it on.</p>
+<p><strong>Content answers 410.</strong> — the version&#39;s record is kept, its bytes are not. Pick another version of the file; the listings still work.</p>
+<p><strong>Restore answers 403, but listings answer 200.</strong> — a replace needs <code>file.update</code> as well as <code>file.create</code>. A copy needs only <code>file.create</code>: switch to <code>&#34;mode&#34;:&#34;copy&#34;</code>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/panel/history/">File history</a> — the same feature in the panel: the diff view, the snapshot cadence and how long versions are kept, in plain words.</li>
+<li><a href="/v1/api/overview/">API overview</a> — client keys, the envelope, the rate limit and the body caps.</li>
+<li><a href="/v1/api/files/">Files</a> — the file routes these versions belong to.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

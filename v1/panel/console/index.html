@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console · ZeroBot Docs</title>
+<meta name="description" content="The Console tab is the first tab on your server&#39;s page in the panel. It holds the power buttons, your server&#39;s live terminal, and its live resource stats.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/panel/console/">
+<link rel="alternate" type="text/markdown" href="/v1/panel/console.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/" aria-current="page" class="current">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Console</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The Console tab is the first tab on your server&#39;s page in the panel. It holds the power buttons, your server&#39;s live terminal, and its live resource stats.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<p>Use this tab to:</p>
+<ul>
+<li>start, restart or stop your server;</li>
+<li>type a command straight into your server;</li>
+<li>watch your server&#39;s output as it happens;</li>
+<li>check CPU, memory, disk and network use;</li>
+<li>see why your server is not taking actions right now (maintenance, install, or a move to another node).</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Open the panel and click your server on the dashboard. You land on the Console tab. The top of the page shows your server&#39;s name and description.</p>
+<p>Everything on this tab — power, terminal output, commands, stats — travels over one live connection to the machine your server runs on (its <em>node</em>). The panel opens this connection with a token when the page loads, and replaces the token when it expires. If the connection drops, the page reconnects on its own.</p>
+<h3 id="the-power-buttons">The power buttons</h3>
+<p>Three buttons sit at the top of the page: <strong>Start</strong>, <strong>Restart</strong> and <strong>Stop</strong>. Each button needs its own permission on your account: Start needs <code>control.start</code>, Restart needs <code>control.restart</code>, Stop needs <code>control.stop</code>. You may see some buttons and not others.</p>
+<p>The buttons send the power command over the live connection, so the effect shows in the terminal at once.</p>
+<p>While your server is stopping, the Stop button becomes <strong>Kill</strong>. Kill does not wait for your server to shut down on its own; it ends the process at once. A dialog opens first, titled &#34;Forcibly Stop Process&#34;, with the warning &#34;Forcibly stopping a server can lead to data corruption.&#34; and a <strong>Continue</strong> button.</p>
+<h3 id="the-terminal">The terminal</h3>
+<p>Your server&#39;s output appears in the terminal area. The prompt line reads <code>container@zero-bot.net~</code>.</p>
+<p>Under the terminal is the command box, with the placeholder &#34;Type a command...&#34;. It shows only if your account has the <code>control.console</code> permission. Type a command and press <strong>Enter</strong>. The command goes to your server, and its output appears in the terminal. The box remembers your last 32 commands.</p>
+
+<h3 id="the-live-stats">The live stats</h3>
+<p>Seven stat blocks show your server&#39;s live numbers:</p>
+<ul>
+<li><strong>Address</strong> — the address and port your server listens on. Others use it to connect to your server.</li>
+<li><strong>Uptime</strong> — how long the server has been running. When the server is off, this block shows &#34;Offline&#34;.</li>
+<li><strong>CPU Load</strong> — the share of your server&#39;s CPU limit in use, as a percentage.</li>
+<li><strong>Memory</strong> — the RAM your server is using.</li>
+<li><strong>Disk</strong> — the disk space your server&#39;s files use.</li>
+<li><strong>Network (Inbound)</strong> — data your server has received.</li>
+<li><strong>Network (Outbound)</strong> — data your server has sent.</li>
+</ul>
+<p>Below the blocks are three line charts: CPU, Memory and Network use over time. All of these numbers are fed live over the same connection as the terminal.</p>
+
+<h3 id="the-warning-banners">The warning banners</h3>
+<p>A warning banner can appear at the top of the page. Only one banner shows at a time. The order is: node maintenance, then installing, then transferring.</p>
+<ul>
+<li><strong>Node maintenance</strong> — &#34;The node of this server is currently under maintenance and all actions are unavailable.&#34; The machine your server runs on is under maintenance. All actions are unavailable until it ends. There is nothing to fix on your side.</li>
+<li><strong>Installing</strong> — &#34;This server is currently running its installation process and most actions are unavailable.&#34; Your server is running its installation process. Stay on the page: when the install finishes, the page becomes usable again by itself, with no refresh needed.</li>
+<li><strong>Transferring</strong> — &#34;This server is currently being transferred to another node and all actions are unavailable.&#34; Your server is moving to another node. The page re-checks with the panel every 15 seconds during the move, so it updates by itself when the move completes.</li>
+</ul>
+
+<h2 id="examples">Examples</h2>
+<p><strong>Start your server</strong></p>
+<ol>
+<li>Open the panel and click your server.</li>
+<li>Click <strong>Start</strong>.</li>
+</ol>
+<p>The terminal shows your server starting up, and the stat blocks fill in as it runs.</p>
+<p><strong>Force a stuck server to stop</strong></p>
+<ol>
+<li>Click <strong>Stop</strong> and give your server a moment to stop.</li>
+<li>While it is stopping, the button reads <strong>Kill</strong>. Click <strong>Kill</strong>.</li>
+<li>The dialog &#34;Forcibly Stop Process&#34; opens. Read the warning: &#34;Forcibly stopping a server can lead to data corruption.&#34;</li>
+<li>Click <strong>Continue</strong>.</li>
+</ol>
+<p><strong>Run a command</strong></p>
+<ol>
+<li>Click the box under the terminal (&#34;Type a command...&#34;).</li>
+<li>Type your command and press <strong>Enter</strong>.</li>
+</ol>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li>Each power button has its own permission: <code>control.start</code>, <code>control.restart</code>, <code>control.stop</code>. The command box needs <code>control.console</code>.</li>
+<li>The command box keeps your last <strong>32</strong> commands.</li>
+<li>The panel may ask for a new connection token at most <strong>5 times a minute</strong>. When that limit is hit, the page waits 30 seconds before trying again.</li>
+<li>Only one warning banner shows at a time: node maintenance first, then installing, then transferring.</li>
+<li>Power, terminal, commands and stats all need the live connection. When it is down, nothing on this page works until it is back.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p><strong>The console is empty or nothing updates.</strong> Look for the red banner across the top of the page. &#34;We&#39;re having some trouble connecting to your server, please wait...&#34; means the panel is retrying on its own — first after 2 seconds, then doubling the wait up to 30 seconds. Wait it out. If the banner reads &#34;Failed to connect to websocket instance after multiple attempts: try refreshing the page.&#34;, &#34;There was an error validating the credentials provided for the websocket. Please refresh the page.&#34; or &#34;Failed to connect to the websocket. Please refresh the page.&#34; — refresh the page.</p>
+<p><strong>The command box is greyed out.</strong> The live connection is down. See the red banner above and wait or refresh.</p>
+<p><strong>The command box is not there at all.</strong> Your account does not have the <code>control.console</code> permission for this server.</p>
+<p><strong>Some or all power buttons are missing.</strong> Each button needs its own permission (<code>control.start</code>, <code>control.restart</code>, <code>control.stop</code>). Without the permission for a button, that button does not show.</p>
+<p><strong>The banner says the server is installing.</strong> Most actions are unavailable. Stay on the page; it becomes usable again by itself when the install finishes.</p>
+<p><strong>A move did not finish.</strong> A warning appears, titled &#34;Transfer did not finish&#34;: &#34;The move to the new node did not finish, and your server stays on its old node. If it does not start, contact support.&#34; Your server did not move; it is still on its old node. Try to start it, and contact support if it does not start.</p>
+<p><strong>The banner says the node is under maintenance.</strong> All actions are unavailable until the maintenance ends. Nothing is broken on your side; nothing needs a refresh.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a> — where the Console tab sits, and the panel layout.</li>
+<li><a href="/v1/api/power-and-console/">Power and console</a> — the same power and command actions over the client API.</li>
+<li><a href="/v1/api/websocket/">WebSocket</a> — the live connection behind the terminal and the stats.</li>
+<li><a href="/v1/ops/move-server/">When your server moves</a> — what a move between nodes means for you.</li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a> — what still works while a node is under maintenance.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>

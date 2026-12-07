@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · ZeroBot Docs</title>
+<meta name="description" content="The client API lets you control your servers from your own code, without the web panel. Every endpoint sits under one base URL: https://panel.zero-bot.net/api/client. The web panel itself runs on this same API — its pages call these routes for everything you click.">
+<link rel="canonical" href="https://docs.zero-bot.net/v1/api/overview/">
+<link rel="alternate" type="text/markdown" href="/v1/api/overview.md">
+<link rel="describedby" href="/v1/llms.txt">
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<link rel="stylesheet" href="/v1/assets/style.css">
+<script src="/v1/assets/theme-init.js"></script>
+</head>
+<body data-pagefind-filter="version:v1">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<a class="brand" href="/v1/">ZeroBot Docs</a>
+<nav class="topbar-links" aria-label="ZeroBot sites">
+<a href="https://zero-bot.net/pricing">Plans &amp; pricing</a>
+<a href="https://zero-bot.net/store">Store</a>
+<a href="https://panel.zero-bot.net/">Panel</a>
+</nav>
+<span class="topbar-spacer"></span>
+<pagefind-modal-trigger></pagefind-modal-trigger>
+<button type="button" id="theme-toggle" aria-pressed="false">Theme</button>
+</header>
+<div class="shell">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+<section class="nav-group">
+<h2>Getting started</h2>
+<ul>
+<li><a href="/v1/get-started/introduction/">What ZeroBot is</a></li>
+<li><a href="/v1/get-started/create-account/">Create an account</a></li>
+<li><a href="/v1/get-started/first-server/">Your first server</a></li>
+<li><a href="/v1/get-started/panel-tour/">A tour of the panel</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Panel guide</h2>
+<ul>
+<li><a href="/v1/panel/console/">Console</a></li>
+<li><a href="/v1/panel/files/">Files</a></li>
+<li><a href="/v1/panel/history/">File history</a></li>
+<li><a href="/v1/panel/trash/">Trash</a></li>
+<li><a href="/v1/panel/startup/">Startup</a></li>
+<li><a href="/v1/panel/network/">Network</a></li>
+<li><a href="/v1/panel/domains/">Custom domains</a></li>
+<li><a href="/v1/panel/backups/">Backups</a></li>
+<li><a href="/v1/panel/telegram-backups/">Telegram backups</a></li>
+<li><a href="/v1/panel/assistant/">Assistant</a></li>
+<li><a href="/v1/panel/environment/">Environment</a></li>
+<li><a href="/v1/panel/settings/">Settings</a></li>
+<li><a href="/v1/panel/activity/">Activity</a></li>
+<li><a href="/v1/panel/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Client API</h2>
+<ul>
+<li><a href="/v1/api/overview/" aria-current="page" class="current">Overview</a></li>
+<li><a href="/v1/api/servers/">Servers</a></li>
+<li><a href="/v1/api/power-and-console/">Power and console</a></li>
+<li><a href="/v1/api/websocket/">WebSocket</a></li>
+<li><a href="/v1/api/files/">Files</a></li>
+<li><a href="/v1/api/file-history/">File history</a></li>
+<li><a href="/v1/api/trash/">Trash</a></li>
+<li><a href="/v1/api/backups/">Backups</a></li>
+<li><a href="/v1/api/schedules/">Schedules</a></li>
+<li><a href="/v1/api/network/">Network</a></li>
+<li><a href="/v1/api/startup/">Startup</a></li>
+<li><a href="/v1/api/environment/">Environment</a></li>
+<li><a href="/v1/api/subusers/">Subusers</a></li>
+<li><a href="/v1/api/databases/">Databases</a></li>
+<li><a href="/v1/api/agent-relay/">Agent relay</a></li>
+<li><a href="/v1/api/account/">Account</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Billing</h2>
+<ul>
+<li><a href="/v1/billing/plans/">Plans</a></li>
+<li><a href="/v1/billing/payments/">Payments</a></li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
+<li><a href="/v1/billing/trial/">Trials</a></li>
+<li><a href="/v1/billing/reseller/">Resellers</a></li>
+<li><a href="/v1/billing/affiliate/">Affiliates</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Apps &amp; integrations</h2>
+<ul>
+<li><a href="/v1/apps/android/">The WaifuHost app</a></li>
+<li><a href="/v1/apps/agent-clients/">Building your own Assistant client</a></li>
+<li><a href="/v1/apps/telegram/">Telegram</a></li>
+<li><a href="/v1/apps/n8n/">n8n</a></li>
+<li><a href="/v1/apps/marketplace/">Marketplace</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Moves and maintenance</h2>
+<ul>
+<li><a href="/v1/ops/move-server/">When your server moves</a></li>
+<li><a href="/v1/ops/maintenance/">Maintenance</a></li>
+</ul>
+</section>
+<section class="nav-group">
+<h2>Reference</h2>
+<ul>
+<li><a href="/v1/reference/limits/">Limits</a></li>
+<li><a href="/v1/reference/errors/">Errors</a></li>
+<li><a href="/v1/reference/faq/">FAQ</a></li>
+<li><a href="/v1/reference/upstream/">Coming from Pterodactyl</a></li>
+<li><a href="/v1/reference/changelog/">Changelog</a></li>
+<li><a href="/v1/reference/versioning/">Versioning</a></li>
+</ul>
+</section>
+</nav>
+<main id="content" class="content">
+<article data-pagefind-body>
+<h1 class="page-title">Overview</h1>
+<h2 id="what-it-is">What it is</h2>
+<p>The client API lets you control your servers from your own code, without the web panel. Every endpoint sits under one base URL: <code>https://panel.zero-bot.net/api/client</code>. The web panel itself runs on this same API — its pages call these routes for everything you click.</p>
+<h2 id="when-you-need-it">When you need it</h2>
+<ul>
+<li>You write a script that manages your server: start it, fetch its stats, automate a backup.</li>
+<li>You use the WaifuHost Android app. It talks to the panel through this API.</li>
+<li>You build your own tool, bot or dashboard on top of your servers.</li>
+<li>You need something the web panel has no tab for. Subusers and databases have no tab in this panel&#39;s web UI — they are API-only.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="1-get-a-key">1. Get a key</h3>
+<p>Create an API key on your account page in the panel: see <a href="/v1/panel/account/">Your panel account</a>.</p>
+<p>A client key is one string: <code>ptlc_</code>, then 11 characters that name the key, then 32 secret characters. The first 16 characters (<code>ptlc_</code> plus the 11) identify the key; the rest is the secret. You can hold up to 25 keys on one account.</p>
+<h3 id="2-send-it-as-a-bearer-token">2. Send it as a bearer token</h3>
+<p>Put the whole key in one header on every request:</p>
+<pre><code>Authorization: Bearer ptlc_abcd1234efg0123456789abcdef0123456789abcdef
+</code></pre>
+<p>That key is invented; its shape is real. Application keys (they start with <code>ptla_</code>) do not work here — the client API answers 403 for them.</p>
+<h3 id="3-two-factor-authentication">3. Two-factor authentication</h3>
+<p>If the panel requires two-factor authentication (2FA) on your account and you have not turned it on yet, nearly every endpoint answers <code>400</code> with the code <code>TwoFactorAuthRequiredException</code>. Turn 2FA on from your account page and the same key then works. The only endpoints that skip this check are the ones that show your account details and the ones that manage 2FA itself.</p>
+<h3 id="4-every-response-is-wrapped">4. Every response is wrapped</h3>
+<p>One object comes back wrapped in <code>object</code> and <code>attributes</code>, with an optional <code>meta</code> block. Here is <code>GET /api/client/servers/a1b2c3d4</code>, shortened — the real response carries more fields:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;server&#34;,
+  &#34;attributes&#34;: {
+    &#34;server_owner&#34;: true,
+    &#34;identifier&#34;: &#34;a1b2c3d4&#34;,
+    &#34;internal_id&#34;: 1,
+    &#34;uuid&#34;: &#34;a1b2c3d4-0000-4000-8000-000000000001&#34;,
+    &#34;name&#34;: &#34;My example server&#34;,
+    &#34;node&#34;: &#34;example-node&#34;,
+    &#34;sftp_details&#34;: { &#34;ip&#34;: &#34;sftp.example.com&#34;, &#34;port&#34;: 2022 },
+    &#34;description&#34;: &#34;A server invented for this page.&#34;,
+    &#34;limits&#34;: {
+      &#34;memory&#34;: 1024,
+      &#34;swap&#34;: 0,
+      &#34;disk&#34;: 5120,
+      &#34;io&#34;: 500,
+      &#34;cpu&#34;: 100,
+      &#34;threads&#34;: null,
+      &#34;oom_disabled&#34;: false
+    },
+    &#34;status&#34;: null,
+    &#34;is_suspended&#34;: false,
+    &#34;is_installing&#34;: false,
+    &#34;is_transferring&#34;: false
+  },
+  &#34;meta&#34;: {
+    &#34;is_server_owner&#34;: true,
+    &#34;user_permissions&#34;: [&#34;*&#34;]
+  }
+}
+</code></pre>
+<p>A list is an <code>object</code> of <code>&#34;list&#34;</code> with a <code>data</code> array and a pagination block in <code>meta</code>:</p>
+<pre><code class="language-json">{
+  &#34;object&#34;: &#34;list&#34;,
+  &#34;data&#34;: [
+    {
+      &#34;object&#34;: &#34;server&#34;,
+      &#34;attributes&#34;: { &#34;identifier&#34;: &#34;a1b2c3d4&#34;, &#34;name&#34;: &#34;My example server&#34; }
+    }
+  ],
+  &#34;meta&#34;: {
+    &#34;pagination&#34;: {
+      &#34;total&#34;: 1,
+      &#34;count&#34;: 1,
+      &#34;per_page&#34;: 50,
+      &#34;current_page&#34;: 1,
+      &#34;total_pages&#34;: 1,
+      &#34;links&#34;: {}
+    }
+  }
+}
+</code></pre>
+<p>The <code>attributes</code> above are shortened too; the per-area pages show each response in full.</p>
+<h3 id="5-pagination">5. Pagination</h3>
+<p>List endpoints are paginated. Two query parameters control it: <code>per_page</code> and <code>page</code>, for example <code>?per_page=100&amp;page=2</code>. The default and the maximum depend on the endpoint:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Default per page</th>
+<th>Maximum per page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your servers (<code>GET /api/client</code>)</td>
+<td>50</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Activity (account and server)</td>
+<td>25</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Backups list</td>
+<td>20</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>Other list endpoints have their own numbers; the page for that area says them where they were measured.</p>
+<h3 id="6-errors-come-in-one-shape">6. Errors come in one shape</h3>
+<p>Every error is a JSON body with an <code>errors</code> array. Each entry has <code>code</code>, <code>status</code> and <code>detail</code>:</p>
+<pre><code class="language-json">{
+  &#34;errors&#34;: [
+    {
+      &#34;code&#34;: &#34;NotFoundHttpException&#34;,
+      &#34;status&#34;: &#34;404&#34;,
+      &#34;detail&#34;: &#34;The requested resource does not exist on this server.&#34;
+    }
+  ]
+}
+</code></pre>
+<p>A <code>422</code> adds a <code>meta</code> block naming the field and the rule that failed:</p>
+<pre><code class="language-json">{
+  &#34;errors&#34;: [
+    {
+      &#34;code&#34;: &#34;ValidationException&#34;,
+      &#34;status&#34;: &#34;422&#34;,
+      &#34;detail&#34;: &#34;The name field is required.&#34;,
+      &#34;meta&#34;: { &#34;source_field&#34;: &#34;name&#34;, &#34;rule&#34;: &#34;required&#34; }
+    }
+  ]
+}
+</code></pre>
+<h3 id="7-the-whole-api-in-one-file">7. The whole API in one file</h3>
+<p>Every endpoint is also described in one machine-readable file, the <a href="/v1/api/openapi.json">OpenAPI specification</a>. Point a code generator or an API client at it instead of writing calls by hand.</p>
+<h2 id="examples">Examples</h2>
+<p>List your servers with curl. The server list lives at <code>GET /api/client</code>:</p>
+<pre><code class="language-sh">curl -s \
+  -H &#34;Authorization: Bearer ptlc_abcd1234efg0123456789abcdef0123456789abcdef&#34; \
+  &#34;https://panel.zero-bot.net/api/client&#34;
+</code></pre>
+<p>Pick a page and a page size the same way:</p>
+<pre><code class="language-sh">curl -s \
+  -H &#34;Authorization: Bearer ptlc_abcd1234efg0123456789abcdef0123456789abcdef&#34; \
+  &#34;https://panel.zero-bot.net/api/client?per_page=100&amp;page=2&#34;
+</code></pre>
+<p>The same call in JavaScript, reading the list envelope:</p>
+<pre><code class="language-js">const key = &#34;ptlc_abcd1234efg0123456789abcdef0123456789abcdef&#34;; // invented
+
+const res = await fetch(&#34;https://panel.zero-bot.net/api/client&#34;, {
+  headers: { Authorization: `Bearer ${key}` },
+});
+if (!res.ok) throw new Error(`API answered ${res.status}`);
+
+const body = await res.json();
+for (const item of body.data) {
+  console.log(item.attributes.identifier, item.attributes.name);
+}
+</code></pre>
+<h2 id="limits-and-rules">Limits and rules</h2>
+<ul>
+<li><strong>Rate limit: 256 requests per minute</strong>, counted per account — all your keys share one bucket. This is the live production value, checked on 7 December 2026.</li>
+<li>Some endpoints add their own, smaller limits on top. The endpoint that mints a websocket token allows 5 requests a minute, counted per server.</li>
+<li><strong>Request body caps: 8 MiB in general, 64 MiB on endpoints whose body is a file&#39;s content.</strong> Over the cap the API answers <code>413</code> with the code <code>PostTooLargeException</code>.</li>
+<li><strong>Pagination:</strong> <code>per_page</code> and <code>page</code>; the defaults and caps per endpoint are in the table above.</li>
+<li><strong>Up to 25 API keys</strong> on one account.</li>
+<li>Every number in one place: see <a href="/v1/reference/limits/">Limits</a>.</li>
+</ul>
+<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
+<p>The error body is shown above under &#34;How it works&#34;. What the statuses mean here:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td><code>TwoFactorAuthRequiredException</code></td>
+<td>2FA is required on your account and you have not turned it on. See step 3 above.</td>
+</tr>
+<tr>
+<td>401</td>
+<td><code>AuthenticationException</code></td>
+<td>No key, or the key is wrong. The detail reads &#34;Unauthenticated.&#34;.</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>AccessDeniedHttpException</code></td>
+<td>The key is fine, but you may not do that: a missing permission on that server, or an action the panel does not allow.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>(with a <code>ptla_</code> key)</td>
+<td>You sent an application key. Client endpoints need a <code>ptlc_</code> client key; the detail says so.</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>product_server</code></td>
+<td>That server runs a hosted product bought through the billing app, and this setting is managed for you. See <a href="/v1/api/servers/">Servers</a>.</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>NotFoundHttpException</code></td>
+<td>The thing does not exist — or you have no access to it at all. The panel does not tell those two apart, so a server you were never given also answers 404.</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>ServerStateConflictException</code></td>
+<td>The server&#39;s state refuses the action: it is suspended, still installing, under restoration, being moved, or its node is under maintenance.</td>
+</tr>
+<tr>
+<td>413</td>
+<td><code>PostTooLargeException</code></td>
+<td>Your request body is over the 8 MiB (or 64 MiB) cap. Send less.</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>ValidationException</code></td>
+<td>The body failed validation. <code>meta.source_field</code> and <code>meta.rule</code> name the field and the rule.</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>ThrottleRequestsException</code></td>
+<td>You hit the 256-per-minute limit (or an endpoint&#39;s own limit). The detail reads &#34;Too Many Attempts.&#34;. Wait a minute, then slow down.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two different 429s.</strong> The rate limit&#39;s 429 has the standard body above. The agent relay has its own 429 with a different body: <code>{&#34;error&#34;: &#34;queue full&#34;, &#34;detail&#34;: &#34;the agent is offline and its queue is full&#34;}</code>. That one is not about your request rate — it means the assistant is offline and busy, so wait and try again. See <a href="/v1/api/agent-relay/">Agent relay</a>.</p>
+<p>Every error code in one table: see <a href="/v1/reference/errors/">Errors</a>.</p>
+<h2 id="see-also">See also</h2>
+<p>The rest of the API reference, by what you want to do:</p>
+<table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List servers, read one server&#39;s details</td>
+<td><a href="/v1/api/servers/">Servers</a></td>
+</tr>
+<tr>
+<td>Start, stop or restart; send a command to the console</td>
+<td><a href="/v1/api/power-and-console/">Power and console</a></td>
+</tr>
+<tr>
+<td>The live terminal and stats connection</td>
+<td><a href="/v1/api/websocket/">WebSocket</a></td>
+</tr>
+<tr>
+<td>Read, upload, rename or delete files</td>
+<td><a href="/v1/api/files/">Files</a></td>
+</tr>
+<tr>
+<td>Old versions of a file; restore one</td>
+<td><a href="/v1/api/file-history/">File history</a></td>
+</tr>
+<tr>
+<td>Deleted files: restore, or delete for good</td>
+<td><a href="/v1/api/trash/">Trash</a></td>
+</tr>
+<tr>
+<td>Make, list, download or delete backups</td>
+<td><a href="/v1/api/backups/">Backups</a></td>
+</tr>
+<tr>
+<td>Run tasks on a schedule</td>
+<td><a href="/v1/api/schedules/">Schedules</a></td>
+</tr>
+<tr>
+<td>IP and port allocations; custom domains</td>
+<td><a href="/v1/api/network/">Network</a></td>
+</tr>
+<tr>
+<td>Startup command, docker image, variables</td>
+<td><a href="/v1/api/startup/">Startup</a></td>
+</tr>
+<tr>
+<td>Environment values (<code>.env</code>)</td>
+<td><a href="/v1/api/environment/">Environment</a></td>
+</tr>
+<tr>
+<td>Give another account access to your server</td>
+<td><a href="/v1/api/subusers/">Subusers</a></td>
+</tr>
+<tr>
+<td>Server databases</td>
+<td><a href="/v1/api/databases/">Databases</a></td>
+</tr>
+<tr>
+<td>The AI Assistant chat from your own client</td>
+<td><a href="/v1/api/agent-relay/">Agent relay</a></td>
+</tr>
+<tr>
+<td>Your account, keys, SSH keys, pins, activity</td>
+<td><a href="/v1/api/account/">Account</a></td>
+</tr>
+<tr>
+<td>Every endpoint in machine-readable form</td>
+<td><a href="/v1/api/openapi.json">OpenAPI specification</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><a href="/v1/panel/account/">Your panel account</a> — where keys, 2FA and SSH keys live in the web panel.</li>
+<li><a href="/v1/reference/errors/">Errors</a> — the standard error body and every error code.</li>
+<li><a href="/v1/reference/limits/">Limits</a> — every number in one table.</li>
+</ul>
+
+</article>
+<footer class="page-footer">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></footer>
+</main>
+</div>
+<pagefind-modal></pagefind-modal>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/v1/assets/docs.js" defer></script>
+</body>
+</html>
