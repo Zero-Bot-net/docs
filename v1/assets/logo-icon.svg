@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+<!-- ZeroBot mark. Copied from https://zero-bot.net/images/logo-icon.svg so the
+     docs site carries the same logo; keep it in step with the main site. -->
+    <defs>
+      <linearGradient id="opt2-primary" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2dd4bf" />
+        <stop offset="100%" stop-color="#3b82f6" />
+      </linearGradient>
+      <linearGradient id="opt2-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a855f7" />
+        <stop offset="100%" stop-color="#ec4899" />
+      </linearGradient>
+      <filter id="opt2-blur">
+        <feGaussianBlur stdDeviation="6" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+    <path d="M128 32C74.98 32 32 74.98 32 128C32 181.02 74.98 224 128 224C181.02 224 224 181.02 224 128C224 74.98 181.02 32 128 32ZM128 192C92.65 192 64 163.35 64 128C64 92.65 92.65 64 128 64C163.35 64 192 92.65 192 128C192 163.35 163.35 192 128 192Z" fill="url(#opt2-primary)" opacity="0.2" />
+    <circle cx="128" cy="128" r="96" stroke="url(#opt2-primary)" stroke-width="12" stroke-dasharray="150 90" stroke-linecap="round" fill="none" transform="rotate(45 128 128)" filter="url(#opt2-blur)" />
+    <circle cx="128" cy="128" r="80" stroke="url(#opt2-accent)" stroke-width="6" stroke-dasharray="60 140" stroke-linecap="round" fill="none" transform="rotate(-30 128 128)" filter="url(#opt2-blur)" />
+    <path d="M100 100L156 100L100 156L156 156" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#opt2-blur)" />
+    <circle cx="128" cy="128" r="28" fill="white" opacity="0.1" />
+  </svg>
