@@ -52,6 +52,7 @@ ZeroBot hosts game and bot servers for customers in Bangladesh. These docs cover
 - [Invoices and renewals](billing/invoices.md)
 - [Trials](billing/trial.md)
 - [Resellers](billing/reseller.md)
+- [Reseller API](billing/reseller-api.md)
 - [Affiliates](billing/affiliate.md)
 
 ## Apps & integrations

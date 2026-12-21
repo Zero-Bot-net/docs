@@ -1,0 +1,1985 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Zero-Bot Reseller API",
+    "version": "1.0",
+    "description": "Build your own billing on top of Zero-Bot. Your system makes customers, buys and renews their servers from your wallet,\nand signs them in to the game panel; your customers never see Zero-Bot.\n\n**Authentication.** Make a key in the dashboard (Reseller → API) and send it on every request as\n`Authorization: Bearer zbr_…`. A key acts as you. Keep it on your server; never put it in a page or an app. Keys are made,\nlisted and removed only from the signed-in dashboard, and making one needs two-factor sign-in on your account.\n\n**Key scopes and addresses.** Every key reads. It changes only what its scopes name: `manage` (customers, suspending and\nunsuspending, brand, panel address, panel sign-in, webhook test and retry), `spend` (buy, renew, change plan,\nauto-renew) and `delete` (delete servers and customers). A key without the\nscope gets 403. Give your site's sign-in a `manage` key and keep `spend` and `delete` on the system that bills. A key can\nalso be limited to addresses (IPs or CIDR ranges); from anywhere else it gets 403.\n\n**Daily spending cap.** Set in the dashboard (`dailySpendCap`, 0 is none; a key cannot change it). Once what the API took\nfrom your wallet today (UTC, `spentToday` in `GET /me`) reaches the cap, buy, renew and plan change answer 403 until\n00:00 UTC, with a key or in the dashboard; auto-renewals are neither counted nor stopped. A charge larger than what\nis left of the cap is refused (403) before anything is taken, so a day takes at most the cap.\n\n**Money.** Every purchase and renewal is charged to your wallet at our list price. Your customers pay you, on your terms.\n\n**Mail.** We send your customers no mail. When you make a customer you get a set-password link; you only need it if your\ncustomers use the shop we host for you. With your own billing they never sign in to us.\n\n**Panel sign-in from your site.** Set your site in the dashboard (Brand → Your own billing site, or `PATCH /me` `siteUrl`).\n1. Give your customer the server's `customerPanelUrl` (from `GET /servers`).\n2. When he is not signed in to the panel, the panel sends his browser to `<your site>/sso/panel?state=…&panel=…`.\n3. Your site checks who he is (your own login), then calls `POST /customers/{id}/panel-sso` with the same `state` and `panel`.\n4. Redirect his browser to the `url` you get. It works once, within a minute.\n\n**Your panel address.** Optional: the panel on an address of yours (panel.your-shop.com) with your name and logo.\n`PUT /panel-domain`, add the CNAME it names, then `POST /panel-domain/verify`.\n\n**Webhooks.** Set an https address (`PUT /webhook`, from the dashboard) and we POST your events there instead of you\npolling: `server.installed`, `server.renewed` (auto-renew too), `server.auto_renew_failed` (your wallet was short),\n`server.expired` (switched off at the end of its term; `held: true` when it was already off for another reason; `afterShopSuspension: true` when your account's suspension is lifted: a server whose term ran out meanwhile has three days from then), `server.deleted` (three days after expiry, or by support),\n`server.plan_changed` (`oldPlanId`, `newPlanId`, `amount`, `upgrade`), `wallet.low_balance` (your wallet does not hold\nthe auto-renewals due in the next 7 days: `balance`, `needed`, `short`, `servers`, `until`; at most once a day while it\nstays short, and its `data` has no server fields), `server.suspended` / `server.unsuspended` (`by`:\n`support`, `you`, `panel` when found on the panel, `renewal` when a renewal switched it back on), and `ping` (`POST /webhook/test`). The body is\n`{\"id\", \"type\", \"createdAt\", \"data\"}`; `data` has `serverId`, `customerId`, `name`, `identifier`, `status`, `suspended`,\n`expiresAt` and what the event adds. Headers: `Webhook-Id` (the same on a retry; ignore one you have seen),\n`Webhook-Event`, and `Webhook-Signature: t=<unix seconds>,v1=<hex>`, where hex is HMAC-SHA256 of `<t>.<raw body>` with\nyour secret; compare it in constant time and refuse a `t` older than five minutes. Answer 2xx within 10 seconds;\nanything else is tried again after 1, 5, 15 and 60 minutes, then 3, 6 and 12 hours. Your events come one at a time in\nthe order they happened: while one waits for its retry, the ones after it wait too. `GET /webhook/deliveries` is the\nlog; delivered and failed events stay in it 30 days. A server held off (by you or support) whose term ends gets\n`server.expired` with `held: true` once, within four days of its expiry.\n\n**Versions.** This is v1, at `/api/reseller/v1`. A change that could break your code comes as v2 at its own address;\nv1 keeps working. The same routes also answer without `/v1`, for clients built before it.\n\n**Errors.** A failed request answers 4xx or 5xx with JSON that always has `\"error\": \"…\"` (some also carry the same text as\n`message`, for older clients; read `error`).\n401: bad or removed key. 403: not allowed (for example your reseller account is suspended: then only GET works).\n404: not yours or not there. 409: conflict. 429: more than 120 requests a minute for your shop; wait `Retry-After` seconds.\n502: the panel could not be reached; try again.\n"
+  },
+  "servers": [
+    {
+      "url": "https://zero-bot.net/api/reseller/v1"
+    }
+  ],
+  "security": [
+    {
+      "resellerKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Shop"
+    },
+    {
+      "name": "Customers"
+    },
+    {
+      "name": "Servers"
+    },
+    {
+      "name": "Catalog"
+    },
+    {
+      "name": "Panel address"
+    },
+    {
+      "name": "Webhooks"
+    }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "tags": [
+          "Shop"
+        ],
+        "summary": "Your shop and wallet",
+        "responses": {
+          "200": {
+            "description": "Your shop",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Shop"
+        ],
+        "summary": "Change your brand or site",
+        "description": "Send only the fields to change. Your panel address, if in use, shows the new brand at once.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "1 to 60 characters, no < > or line breaks",
+                    "example": "Moon Hosting"
+                  },
+                  "logoUrl": {
+                    "type": "string",
+                    "description": "https:// image link, or empty",
+                    "example": "https://cdn.moon.example/logo.png"
+                  },
+                  "accentColor": {
+                    "type": "string",
+                    "description": "#rrggbb, or empty",
+                    "example": "#2563eb"
+                  },
+                  "supportUrl": {
+                    "type": "string",
+                    "description": "https:// link, or empty",
+                    "example": "https://moon.example/help"
+                  },
+                  "siteUrl": {
+                    "type": "string",
+                    "description": "Your own billing site, an https origin with no path, or empty",
+                    "example": "https://billing.moon.example"
+                  },
+                  "dailySpendCap": {
+                    "type": "number",
+                    "description": "Dashboard only (403 with a key). Most the API may take from your wallet in a UTC day; 0 is none",
+                    "example": 50
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The shop as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shop"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/customers": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Your customers, newest first",
+        "description": "Without `limit` the whole list; with it, pages (see `X-Next-Before`).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/before"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Part of the email or username",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "suspended",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Customers",
+            "headers": {
+              "X-Next-Before": {
+                "description": "With limit: pass as before for the next page; absent on the last",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Customer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Make a customer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "username",
+                  "firstName",
+                  "lastName"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "sara@example.com"
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "3 to 30: a-z 0-9 - _, starting and ending with a letter or digit",
+                    "example": "sara"
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "example": "Sara"
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "example": "Khan"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The customer, with a set-password link for our hosted shop",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Customer"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SetPasswordLink"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/customers/{id}": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "One customer",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The customer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Customer"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Change a customer",
+        "description": "Send only what changes; the rules are those of creating one. A new username or name goes to his panel account first:\n502 when the panel cannot be reached, and nothing changes. Needs `manage`.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "firstName": {
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The customer as saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Customer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Delete a customer",
+        "description": "Refused (409) while he has a server that is not deleted.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/customers/{id}/suspend": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Suspend a customer",
+        "description": "Abuse, a chargeback: the customer cannot sign in or be signed in to the panel, and their servers go off. Only you (or\nsupport) lift it. A server the panel would not switch off stays on and the answer is 502 with `failed`; suspend again to\nretry. A customer suspended by support is 409. Their servers' terms still run: you may renew them (by hand, or\nauto-renew from your wallet) and they stay off until you lift the suspension. Needs `manage`.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/customers/{id}/unsuspend": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Lift your suspension of a customer",
+        "description": "Their servers come back on, except one whose term has run out (it waits for a renewal) and one you suspended yourself.\nOne the panel would not switch on stays off as yours: switch it on with `POST /servers/{id}/unsuspend`. Needs `manage`.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/customers/{id}/invite": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "New set-password link",
+        "description": "For customers who use the shop we host. The old link stops working.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetPasswordLink"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customers/{id}/panel-sso": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Sign a customer in to the panel",
+        "description": "Your site calls this from `<your site>/sso/panel`, after it knows the customer, with the `state` and `panel` the panel\nput in that address. Send the browser to `url`: it works once, within a minute.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "state"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "description": "From the query string, as is",
+                    "example": "Qm9vb29vb29vb29vb29vb29vb29vb29vb29vb29vb"
+                  },
+                  "panel": {
+                    "type": "string",
+                    "description": "From the query string, as is (present on your panel address)",
+                    "example": "https://panel.moon.example"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "example": "https://panel.zero-bot.net/auth/sso/callback?token=…"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/customers/{id}/servers": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Buy a server for a customer",
+        "description": "Charged to your wallet. Ids come from `/plans`, `/eggs` and `/nodes`. Send an `Idempotency-Key` header (or\n`idempotencyKey`) to retry safely: a repeat with the same key gives the first answer and charges once.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "planId",
+                  "eggId",
+                  "nodeId"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "sara-bot"
+                  },
+                  "planId": {
+                    "type": "integer",
+                    "example": 3
+                  },
+                  "eggId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "nodeId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "cycles": {
+                    "type": "integer",
+                    "description": "Billing cycles paid up front, default 1",
+                    "example": 1
+                  },
+                  "expectedTotal": {
+                    "type": "number",
+                    "description": "Refuse rather than charge more than this",
+                    "example": 100
+                  },
+                  "idempotencyKey": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The server; it installs for a minute or two (status installing, then running)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Server"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers": {
+      "get": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Your customers' servers, newest first",
+        "description": "Not deleted ones. Without `limit` the whole list; with it, pages (see `X-Next-Before`).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/before"
+          },
+          {
+            "name": "customerId",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "suspended",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Matches name, identifier, or the customer's username or email",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresBefore",
+            "in": "query",
+            "description": "RFC 3339; for a renewal run",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Servers",
+            "headers": {
+              "X-Next-Before": {
+                "description": "With limit: pass as before for the next page; absent on the last",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Server"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/{id}": {
+      "get": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "One server",
+        "description": "A deleted one too (`status` \"deleted\"), so your sync sees it go.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Server"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Delete a server",
+        "description": "Not refunded. Refused while it installs.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers/{id}/renew": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Renew a server",
+        "description": "Charged to your wallet. A server suspended for expiry is switched back on; one you suspended, or of a customer you\nsuspended, stays off. One support holds (or of a customer support suspended) is 409. Send an `Idempotency-Key` header to retry\nsafely: a repeat within a day gets the first answer (header `Idempotent-Replayed: true`) and charges once; while the\nfirst still runs a repeat gets 409; the same key on another request, or with another body, gets 422. A refused renew keeps no key. A key\nwhose first request was lost before its answer was saved is never run again: it gets 409 with `\"outcome\": \"unknown\"`\nfor the rest of the day, since that request may have been charged; check `GET /transactions`, and if nothing was\ntaken send it with a new key.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cycles": {
+                    "type": "integer",
+                    "description": "Default 1",
+                    "example": 1
+                  },
+                  "expectedTotal": {
+                    "type": "number",
+                    "description": "Refuse (409) rather than charge more; the server's renewalCost times cycles (a cent a cycle of rounding is allowed)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Renewed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "suspended": {
+                      "type": "boolean",
+                      "description": "Present and true when it stays off; message says why"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers/{id}/plan": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Change a server's plan",
+        "description": "Moves the server to another plan of the same tier and resizes it where it is; its expiry does not move. An upgrade\ncosts the difference in daily rate over the days left, from your wallet; a downgrade costs nothing and refunds\nnothing. A resource add-on bought on the old plan ends with it. Refused when the term has ended (renew first), when\nsupport holds the server or the customer, or when its node has no room (409). Send `expectedTotal` (what you showed)\nand a dearer change is refused with 409 and the new `expectedTotal` instead of charged. `Idempotency-Key` works as\nfor renew. Needs the `spend` scope.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "newPlanId"
+                ],
+                "properties": {
+                  "newPlanId": {
+                    "type": "integer"
+                  },
+                  "expectedTotal": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "oldPlan": {
+                      "type": "string"
+                    },
+                    "newPlan": {
+                      "type": "string"
+                    },
+                    "memory": {
+                      "type": "integer"
+                    },
+                    "cpu": {
+                      "type": "integer"
+                    },
+                    "disk": {
+                      "type": "integer"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "priceDifference": {
+                      "type": "number",
+                      "description": "What was charged; 0 for a downgrade"
+                    },
+                    "isUpgrade": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers/{id}/auto-renew": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Turn auto-renew on or off",
+        "description": "Auto-renew charges your wallet before the server expires.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "enabled"
+                ],
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "autoRenew": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers/{id}/suspend": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Switch a customer's server off",
+        "description": "For a customer who did not pay you. Only you switch it back on (`/unsuspend`); a renewal leaves it off. Its term still\nruns: with auto-renew on it renews from your wallet and stays off; one that expires and is not renewed is told\n(`server.expired`, with `held: true`) and deleted three days later, as any. A server already off for its expiry\nbecomes yours. Needs the `manage` scope.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers/{id}/unsuspend": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Switch on a server you suspended",
+        "description": "Only a server you suspended. If its term has run out it stays off until renewed, and if the customer's account is\nsuspended it stays off until the account is unsuspended; the answer then has `suspended: true`. Needs `manage`.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/servers/{id}/panel-access": {
+      "post": {
+        "tags": [
+          "Servers"
+        ],
+        "summary": "Open a customer's server from your own panel account",
+        "description": "Adds you to the server as a user (console, files, backups; not its users or settings).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transactions": {
+      "get": {
+        "tags": [
+          "Shop"
+        ],
+        "summary": "Your wallet history, newest first",
+        "description": "Every movement of your wallet: top-ups in, purchases and renewals out (`direction`), with the server when there is one.\nTo reconcile what we charged with what you billed. 100 a page unless `limit` says otherwise; see `X-Next-Before`.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/before"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "purchase_server, renew_server, add_fund, ...",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "RFC 3339",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Movements",
+            "headers": {
+              "X-Next-Before": {
+                "description": "Pass as before for the next page; absent on the last",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "example": "renew_server"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "in",
+                          "out"
+                        ]
+                      },
+                      "amount": {
+                        "type": "number",
+                        "example": 40
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "reference": {
+                        "type": "string",
+                        "example": "server_7"
+                      },
+                      "serverId": {
+                        "type": "integer",
+                        "description": "When the movement is for a server"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhook": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Your webhook",
+        "responses": {
+          "200": {
+            "description": "The webhook, never its secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Set the webhook address",
+        "description": "Dashboard only (403 with a key). The first time, the answer has `secret`, shown this once.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "example": "https://billing.moon.example/hooks/servers"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Remove the webhook",
+        "description": "Dashboard only. Events still waiting are given up.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Message"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/webhook/secret": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Make a new secret",
+        "description": "Dashboard only. The answer has `secret`, shown this once; events are signed with it from now on.",
+        "responses": {
+          "200": {
+            "description": "The new secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/webhook/test": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Send a test event",
+        "description": "Queues a `ping`, delivered within seconds. Needs `manage`.",
+        "responses": {
+          "202": {
+            "description": "Queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/webhook/deliveries": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "The delivery log, newest first",
+        "description": "100 a page unless `limit` says otherwise; see `X-Next-Before`. Delivered and failed events are kept 30 days; a\nwaiting one until it is delivered or given up.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/before"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "delivered",
+                "failed"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "example": "server.installed"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "pending",
+                          "delivered",
+                          "failed"
+                        ]
+                      },
+                      "attempts": {
+                        "type": "integer"
+                      },
+                      "lastStatus": {
+                        "type": "integer",
+                        "description": "Your last answer's HTTP status; 0 when none came"
+                      },
+                      "lastError": {
+                        "type": "string"
+                      },
+                      "nextAttemptAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "deliveredAt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhook/deliveries/{id}/retry": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Send an undelivered event again now",
+        "description": "A failed event goes now, for one try: if your address still fails it is failed again, and your later events are\nnot held behind it. One waiting for a retry goes now and keeps the retries it has left. 409 when it is due within\ntwo minutes (it may be on its way this moment; it goes by itself), or when it waits behind an earlier event of yours:\n`waitsFor` is that event's id, send that one again. Needs `manage`.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/Message"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/plans": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Plans on sale",
+        "description": "You can sell only the tiers in `/me` `tenant.allowedTiers` (empty is every tier).",
+        "responses": {
+          "200": {
+            "description": "Plans",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Plan"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nests": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Nests (groups of eggs)",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DataList"
+          }
+        }
+      }
+    },
+    "/eggs": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Eggs (what a server runs)",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DataList"
+          }
+        }
+      }
+    },
+    "/nodes": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Nodes open to new servers",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DataList"
+          }
+        }
+      }
+    },
+    "/panel-domain": {
+      "get": {
+        "tags": [
+          "Panel address"
+        ],
+        "summary": "Your panel address",
+        "responses": {
+          "200": {
+            "description": "Its state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelDomain"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Panel address"
+        ],
+        "summary": "Set your panel address",
+        "description": "Pending until you add `CNAME <host> → <cname>` and verify.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "host"
+                ],
+                "properties": {
+                  "host": {
+                    "type": "string",
+                    "example": "panel.moon.example"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved, pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelDomain"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Panel address"
+        ],
+        "summary": "Stop using your panel address",
+        "responses": {
+          "200": {
+            "description": "Removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelDomain"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panel-domain/verify": {
+      "post": {
+        "tags": [
+          "Panel address"
+        ],
+        "summary": "Check your panel address reaches us",
+        "responses": {
+          "200": {
+            "description": "Active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelDomain"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not reaching us yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "domain": {
+                      "$ref": "#/components/schemas/PanelDomain"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "resellerKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A reseller API key, zbr_…"
+      }
+    },
+    "parameters": {
+      "id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "1 to 500 rows a page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "before": {
+        "name": "before",
+        "in": "query",
+        "description": "Rows with a smaller id: the X-Next-Before of the page before",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Refused",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataList": {
+        "description": "The list, under data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Message": {
+        "description": "Done",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Shop": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "example": "Moon Hosting"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Fixed; goes in front of your customers' panel usernames",
+            "example": "moon"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended"
+            ]
+          },
+          "supportUrl": {
+            "type": "string"
+          },
+          "logoUrl": {
+            "type": "string"
+          },
+          "accentColor": {
+            "type": "string"
+          },
+          "allowedTiers": {
+            "type": "string",
+            "description": "Comma list of tiers you may sell; empty is every tier",
+            "example": "basic"
+          },
+          "siteUrl": {
+            "type": "string",
+            "example": "https://billing.moon.example"
+          },
+          "dailySpendCap": {
+            "type": "number",
+            "description": "0 is none",
+            "example": 50
+          },
+          "panelHost": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "panel.moon.example"
+          },
+          "panelHostStatus": {
+            "type": "string",
+            "enum": [
+              "",
+              "pending",
+              "active"
+            ]
+          }
+        }
+      },
+      "Webhook": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Empty when none"
+          },
+          "secretSet": {
+            "type": "boolean"
+          },
+          "secret": {
+            "type": "string",
+            "description": "Only in the answer that made it",
+            "example": "whsec_x7…"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Me": {
+        "type": "object",
+        "properties": {
+          "tenant": {
+            "$ref": "#/components/schemas/Shop"
+          },
+          "domains": {
+            "type": "array",
+            "description": "Addresses of the shop we host for you",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "host": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "credits": {
+            "type": "number",
+            "description": "Your wallet",
+            "example": 460
+          },
+          "customers": {
+            "type": "integer"
+          },
+          "servers": {
+            "type": "integer",
+            "description": "Servers not deleted"
+          },
+          "spentToday": {
+            "type": "number",
+            "description": "What the API took from your wallet today (UTC)",
+            "example": 12.5
+          }
+        }
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 5
+          },
+          "email": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "isVerified": {
+            "type": "boolean",
+            "description": "Has set a password on the hosted shop"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "suspendedBy": {
+            "type": "string",
+            "enum": [
+              "you",
+              "support"
+            ],
+            "description": "Present when suspended; you may lift only yours"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastActiveAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "servers": {
+            "type": "integer"
+          }
+        }
+      },
+      "SetPasswordLink": {
+        "type": "object",
+        "properties": {
+          "setPasswordLink": {
+            "type": "string",
+            "example": "https://shop.moon.example/auth/reset-password?token=…"
+          },
+          "setPasswordLinkExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Server": {
+        "type": "object",
+        "description": "More fields than listed may be present; rely on these.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 12
+          },
+          "identifier": {
+            "type": "string",
+            "description": "Short id on the panel",
+            "example": "3456d339"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "installing, running, suspended, deleted, …"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "suspendSource": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "expiry, admin (support), user (account suspended), reseller (your reseller account suspended) or shop (you suspended it)"
+          },
+          "userId": {
+            "type": "integer",
+            "description": "The customer"
+          },
+          "planId": {
+            "type": "integer"
+          },
+          "nodeId": {
+            "type": "integer"
+          },
+          "eggId": {
+            "type": "integer"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "memory": {
+            "type": "integer",
+            "description": "MB"
+          },
+          "disk": {
+            "type": "integer",
+            "description": "MB"
+          },
+          "cpu": {
+            "type": "integer",
+            "description": "% of one core"
+          },
+          "expiresAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "autoRenew": {
+            "type": "boolean"
+          },
+          "renewalPrice": {
+            "type": "number",
+            "description": "Its own price of one cycle; 0 when none is recorded (renewalCost is what is charged)"
+          },
+          "renewalCost": {
+            "type": "number",
+            "description": "What renewing one cycle takes from your wallet now: its renewal price (or its plan's price where it runs) plus the node's and its own surcharges. When its plan is retiring and this renewal moves it to the next plan, the next plan's price. Send it as the renewal's expectedTotal."
+          },
+          "panelUrl": {
+            "type": "string",
+            "description": "Opens it on the panel as you (after panel-access)"
+          },
+          "customerPanelUrl": {
+            "type": "string",
+            "description": "The link to give the customer (GET /servers)"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Plan": {
+        "type": "object",
+        "description": "More fields than listed may be present.",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "example": "basic"
+          },
+          "price": {
+            "type": "number",
+            "example": 100
+          },
+          "billingCycle": {
+            "type": "string",
+            "example": "monthly"
+          },
+          "memory": {
+            "type": "integer"
+          },
+          "disk": {
+            "type": "integer"
+          },
+          "cpu": {
+            "type": "integer"
+          },
+          "databases": {
+            "type": "integer"
+          },
+          "allocations": {
+            "type": "integer"
+          },
+          "backups": {
+            "type": "integer"
+          }
+        }
+      },
+      "PanelDomain": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "example": "panel.moon.example"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "",
+              "pending",
+              "active"
+            ]
+          },
+          "checkedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "cname": {
+            "type": "string",
+            "description": "Point your host here",
+            "example": "panels.zero-bot.net"
+          },
+          "proofUrl": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-source-commit": "4cae1b5",
+  "x-source-path": "BillingPanel backend/routes/reseller/openapi.yaml",
+  "x-source-sha256": "8114d57f81efa27be0766df929995efbb672d35da4a0db411300b1c078f1f463"
+}

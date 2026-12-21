@@ -66,7 +66,9 @@ Always-latest rule: resolve /docs-meta.json first — it names latest_version, l
 - [Invoices and renewals](billing/invoices.md): Invoices and renewals of the Billing section
 - [Trials](billing/trial.md): Trials of the Billing section
 - [Resellers](billing/reseller.md): Resellers of the Billing section
+- [Reseller API](billing/reseller-api.md): Reseller API of the Billing section
 - [Affiliates](billing/affiliate.md): Affiliates of the Billing section
+- [Reseller API specification](api/reseller-openapi.json): the raw machine-readable spec, not a readable page
 
 ## Apps & integrations
 

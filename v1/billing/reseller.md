@@ -2,72 +2,108 @@
 title: Resellers
 nav_section: billing
 nav_order: 5
-verified_against: ee87b1c
-verified_at: "2026-12-07"
+verified_against: 1f45f94
+verified_at: "2026-12-13"
 source_refs:
-  - report/docs-research/2026-12-07/billing-inventory.md
+  - docs/openapi/reseller-v1.json
+  - BillingPanel/backend/routes/reseller_routes.go
 ---
 
-The reseller program: run a hosting shop under your own brand on ZeroBot's machines. Who can join, what you manage, and how to call the reseller API.
+The reseller program: run a hosting shop under your own brand on ZeroBot's machines, and buy and manage your customers' servers from your own system through the reseller API.
 
 ## What it is
 
-The reseller program lets you sell hosting under your own brand. Your domain, your brand, your customers — we run the machines. Your customers see your name, not ours. You manage everything from your own dashboard, or through an API.
+You sell hosting under your brand — your domain, your customers, your prices. We run the machines and charge your wallet at our list price. Your customers pay you, on your terms, and they never see our name.
 
-## When you need it
+Two ways to run your shop: your own dashboard, or your own billing system calling the reseller API. This page covers getting in and getting a key; every endpoint is in the [Reseller API reference](/v1/billing/reseller-api/).
 
-- You want to sell hosting without buying or running servers yourself.
-- You want your customers to see your brand and your domain, not ours.
-- You want to manage your customers and their servers from one place, by hand or by API.
+## Who can join
 
-## How it works
+The program is invitation only. There is no signup page. Open a [support ticket](https://zero-bot.net/tickets) and ask; the team decides. Once you are in, your dashboard is at [zero-bot.net/reseller](https://zero-bot.net/reseller).
 
-1. **Get invited.** The program is by invitation only. There is no signup page. Open a [support ticket](https://zero-bot.net/tickets) and ask; the team decides. Once you are in, your dashboard is at [zero-bot.net/reseller](https://zero-bot.net/reseller).
-2. **Set your brand.** In your dashboard, set the brand your customers see. Whoever opens your domain sees your brand, not ours.
-3. **Set your panel domain.** You set the domain your panel runs on, you verify it, and you can remove it again.
-4. **Bring in customers.** Your shop has no open signup. Customers do not register themselves — you add them or invite them. You can also sign a customer straight into the panel.
-5. **Manage their servers.** Create a server, renew it, turn auto-renew on or off, delete it, and open its panel access.
-6. **See what you sell.** The catalog you sell from: plans, nests and eggs (the kinds of server you can offer), and the nodes (locations) they run on.
-7. **Make API keys.** Create reseller API keys in your dashboard for anything you want to automate. They start with `zbr_`.
+## Create a key
 
-## Examples
+Keys are made only from the signed-in dashboard — a key cannot make another key.
 
-**Create an API key**
+1. Turn on two-factor authentication (a TOTP app) on your account. Creating a key requires it.
+2. Sign in at [zero-bot.net/reseller](https://zero-bot.net/reseller) and open **API**.
+3. Create the key, choose its scopes and, if you want, the addresses it may be used from.
+4. Copy it now. It is shown once and never again; if you lose it, make a new one and delete the old.
 
-1. Sign in to your reseller dashboard.
-2. Open the API keys page. (TODO-VERIFY: the exact menu labels of the reseller dashboard pages.)
-3. Create a key. It starts with `zbr_`.
-4. Copy it and keep it secret. Keys are managed from the dashboard only.
+A key looks like `zbr_` followed by 32 random bytes. We keep only its SHA-256 hash — the dashboard shows the first characters so you can tell keys apart. Ten keys per shop.
 
-<!-- screenshot: the reseller dashboard page where API keys are created -->
+### Scopes
 
-**Call the reseller API**
+Every key reads. It changes only what its scopes name:
 
-Every call carries your key in the `Authorization` header:
+| Scope | Lets the key |
+|---|---|
+| `manage` | Change your brand and panel address, create and invite customers, suspend and unsuspend, sign a customer in to the panel, send a webhook test, retry a delivery |
+| `spend` | Buy a server, renew it, change its plan, turn auto-renew on or off — anything that takes money from your wallet |
+| `delete` | Delete a server or a customer |
 
-```sh
-# Replace <endpoint> with a path from the OpenAPI reference below.
-curl -H "Authorization: Bearer zbr_00000000000000000000000000000000" \
-  https://zero-bot.net/api/reseller/<endpoint>
+A key with no scopes is read-only. A call the key's scopes do not cover answers `403`.
+
+### IP allow-list
+
+Up to 20 entries, each an IP address or a CIDR range. Leave it empty to allow any address. A call from an address not on the list answers `403`.
+
+## Call the API
+
+```
+https://zero-bot.net/api/reseller
 ```
 
-The API lives at `https://zero-bot.net/api/reseller`. For the exact endpoints, use the machine-readable reference: an OpenAPI 3.1 document — a file that describes every endpoint in a form tools can read — at `GET /api/reseller-docs/openapi.json`. It is reachable by resellers. (TODO-VERIFY: whether that document endpoint accepts the Bearer key or only a signed-in dashboard session.)
+Every route also answers under `/v1`, so both of these are the same:
+
+```
+https://zero-bot.net/api/reseller/me
+https://zero-bot.net/api/reseller/v1/me
+```
+
+Send the key as a bearer token:
+
+```sh
+curl -s -H "Authorization: Bearer zbr_0000000000000000000000000000000000000000" \
+  https://zero-bot.net/api/reseller/me
+```
+
+`GET /me` is the first call: it returns your shop, wallet balance, `spentToday` (what the API took from your wallet today, UTC) and `dailySpendCap`. The full route list and every field is in the [reference](/v1/billing/reseller-api/), and as a machine-readable file at [api/reseller-openapi.json](/v1/api/reseller-openapi.json).
+
+## Spend cap and idempotency
+
+- **Daily spend cap.** Set `dailySpendCap` in the dashboard (a key cannot change it; `0` means none). Purchases, renewals and plan changes count against it for the UTC day. A request that would cross the cap is refused `403` before anything is taken, so a day takes at most the cap. Auto-renewals are never counted and never stopped by it.
+- **One purchase at a time.** A shop's purchases are serialised. A second one that arrives while the first is running answers `409` — retry it.
+- **Idempotency.** On the three routes that take money (`POST /customers/{id}/servers`, `POST /servers/{id}/renew`, `POST /servers/{id}/plan`), send `Idempotency-Key` (or `idempotencyKey` in the body), up to 100 characters. If the answer is lost, send it again with the same key: within 24 hours the first successful answer is replayed and the second call charges nothing.
+
+## Rate limit
+
+120 requests a minute per shop, shared by all your keys. Over it the API answers `429` with `Retry-After`.
+
+## Errors
+
+Every answer of `400` or above carries an `"error"` field. A `401` carries both fields: a missing key answers `{"message": "Unauthorized: No token provided"}`, a wrong one `{"message": "Unauthorized: invalid API key"}`, and the API copies `message` into `error`, so read either.
+
+| Status | What happened |
+|---|---|
+| `401` | No key, or the key is wrong |
+| `403` | The key's scopes do not cover this; the address is not on the allow-list; the daily cap would be crossed; the shop is suspended (every non-`GET`); or the route is dashboard-only |
+| `404` | Nothing with that id in your shop — or this shop has not been moved to v1 yet (ask support) |
+| `409` | Another purchase is running; an idempotent repeat of a request still running; a key reused for another route; the server's state refuses the action |
+| `422` | The body failed validation, or an `Idempotency-Key` was reused for a different route or body |
+| `429` | Over 120 requests a minute |
 
 ## Limits and rules
 
-- The program is by invitation only. The team decides who joins.
-- Your shop has no open signup. Your customers do not register themselves; you add or invite them.
-- On renewals you pay the list price; coupons do not apply.
-- Reseller API keys start with `zbr_` and are managed from the dashboard only.
-- The OpenAPI reference is for resellers only.
-
-## Errors and troubleshooting
-
-- **I cannot find the reseller signup page.** There isn't one. The program is by invitation only — open a [support ticket](https://zero-bot.net/tickets) and ask, and the team decides.
-- **My customers cannot register on my shop.** That is expected. Your shop has no open signup. Add or invite them from your dashboard instead.
+- Invitation only; the team decides who joins, and there is no signup page.
+- Your shop has no open signup. You add your customers or invite them.
+- On every purchase and renewal you pay our list price; coupons do not apply to resellers.
+- Keys are made, changed and deleted only from the signed-in dashboard. A key that calls a key route gets `403`.
+- Two-factor authentication is required to create a key.
+- Keep a `spend` or `delete` key on your server, never in a page or a mobile app.
 
 ## See also
 
-- [Plans](/v1/billing/plans/) — the catalog: plans, locations and billing cycles
-- [Invoices and renewals](/v1/billing/invoices/) — how renewals work
-- [What ZeroBot is](/v1/get-started/introduction/) — the big picture
+- [Reseller API reference](/v1/billing/reseller-api/) — every endpoint, the webhook events, paging and filters
+- [Plans](/v1/billing/plans/) — the catalog you sell from
+- [Invoices and renewals](/v1/billing/invoices/) — how renewals and expiry work

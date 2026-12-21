@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resellers · ZeroBot Docs</title>
-<meta name="description" content="The reseller program: run a hosting shop under your own brand on ZeroBot&#39;s machines. Who can join, what you manage, and how to call the reseller API.">
+<meta name="description" content="The reseller program: run a hosting shop under your own brand on ZeroBot&#39;s machines, and buy and manage your customers&#39; servers from your own system through the reseller API.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://docs.zero-bot.net/v1/billing/reseller/">
@@ -40,6 +40,7 @@
 <li><a href="/v1/billing/invoices/">Invoices and renewals</a></li>
 <li><a href="/v1/billing/trial/">Trials</a></li>
 <li><a href="/v1/billing/reseller/" aria-current="page" class="current">Resellers</a></li>
+<li><a href="/v1/billing/reseller-api/">Reseller API</a></li>
 <li><a href="/v1/billing/affiliate/">Affiliates</a></li>
 </ul>
 </section>
@@ -57,65 +58,124 @@
 <a href="/v1/reference/limits/">Reference</a>
 </nav>
 <h1 class="page-title">Resellers</h1>
-<p>The reseller program: run a hosting shop under your own brand on ZeroBot&#39;s machines. Who can join, what you manage, and how to call the reseller API.</p>
+<p>The reseller program: run a hosting shop under your own brand on ZeroBot&#39;s machines, and buy and manage your customers&#39; servers from your own system through the reseller API.</p>
 <h2 id="what-it-is">What it is</h2>
-<p>The reseller program lets you sell hosting under your own brand. Your domain, your brand, your customers — we run the machines. Your customers see your name, not ours. You manage everything from your own dashboard, or through an API.</p>
-<h2 id="when-you-need-it">When you need it</h2>
-<ul>
-<li>You want to sell hosting without buying or running servers yourself.</li>
-<li>You want your customers to see your brand and your domain, not ours.</li>
-<li>You want to manage your customers and their servers from one place, by hand or by API.</li>
-</ul>
-<h2 id="how-it-works">How it works</h2>
+<p>You sell hosting under your brand — your domain, your customers, your prices. We run the machines and charge your wallet at our list price. Your customers pay you, on your terms, and they never see our name.</p>
+<p>Two ways to run your shop: your own dashboard, or your own billing system calling the reseller API. This page covers getting in and getting a key; every endpoint is in the <a href="/v1/billing/reseller-api/">Reseller API reference</a>.</p>
+<h2 id="who-can-join">Who can join</h2>
+<p>The program is invitation only. There is no signup page. Open a <a href="https://zero-bot.net/tickets">support ticket</a> and ask; the team decides. Once you are in, your dashboard is at <a href="https://zero-bot.net/reseller">zero-bot.net/reseller</a>.</p>
+<h2 id="create-a-key">Create a key</h2>
+<p>Keys are made only from the signed-in dashboard — a key cannot make another key.</p>
 <ol>
-<li><strong>Get invited.</strong> The program is by invitation only. There is no signup page. Open a <a href="https://zero-bot.net/tickets">support ticket</a> and ask; the team decides. Once you are in, your dashboard is at <a href="https://zero-bot.net/reseller">zero-bot.net/reseller</a>.</li>
-<li><strong>Set your brand.</strong> In your dashboard, set the brand your customers see. Whoever opens your domain sees your brand, not ours.</li>
-<li><strong>Set your panel domain.</strong> You set the domain your panel runs on, you verify it, and you can remove it again.</li>
-<li><strong>Bring in customers.</strong> Your shop has no open signup. Customers do not register themselves — you add them or invite them. You can also sign a customer straight into the panel.</li>
-<li><strong>Manage their servers.</strong> Create a server, renew it, turn auto-renew on or off, delete it, and open its panel access.</li>
-<li><strong>See what you sell.</strong> The catalog you sell from: plans, nests and eggs (the kinds of server you can offer), and the nodes (locations) they run on.</li>
-<li><strong>Make API keys.</strong> Create reseller API keys in your dashboard for anything you want to automate. They start with <code>zbr_</code>.</li>
+<li>Turn on two-factor authentication (a TOTP app) on your account. Creating a key requires it.</li>
+<li>Sign in at <a href="https://zero-bot.net/reseller">zero-bot.net/reseller</a> and open <strong>API</strong>.</li>
+<li>Create the key, choose its scopes and, if you want, the addresses it may be used from.</li>
+<li>Copy it now. It is shown once and never again; if you lose it, make a new one and delete the old.</li>
 </ol>
-<h2 id="examples">Examples</h2>
-<p><strong>Create an API key</strong></p>
-<ol>
-<li>Sign in to your reseller dashboard.</li>
-<li>Open the API keys page. (TODO-VERIFY: the exact menu labels of the reseller dashboard pages.)</li>
-<li>Create a key. It starts with <code>zbr_</code>.</li>
-<li>Copy it and keep it secret. Keys are managed from the dashboard only.</li>
-</ol>
-
-<p><strong>Call the reseller API</strong></p>
-<p>Every call carries your key in the <code>Authorization</code> header:</p>
-<pre><code class="language-sh"># Replace &lt;endpoint&gt; with a path from the OpenAPI reference below.
-curl -H &#34;Authorization: Bearer zbr_00000000000000000000000000000000&#34; \
-  https://zero-bot.net/api/reseller/&lt;endpoint&gt;
+<p>A key looks like <code>zbr_</code> followed by 32 random bytes. We keep only its SHA-256 hash — the dashboard shows the first characters so you can tell keys apart. Ten keys per shop.</p>
+<h3 id="scopes">Scopes</h3>
+<p>Every key reads. It changes only what its scopes name:</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Lets the key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manage</code></td>
+<td>Change your brand and panel address, create and invite customers, suspend and unsuspend, sign a customer in to the panel, send a webhook test, retry a delivery</td>
+</tr>
+<tr>
+<td><code>spend</code></td>
+<td>Buy a server, renew it, change its plan, turn auto-renew on or off — anything that takes money from your wallet</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td>Delete a server or a customer</td>
+</tr>
+</tbody>
+</table>
+<p>A key with no scopes is read-only. A call the key&#39;s scopes do not cover answers <code>403</code>.</p>
+<h3 id="ip-allow-list">IP allow-list</h3>
+<p>Up to 20 entries, each an IP address or a CIDR range. Leave it empty to allow any address. A call from an address not on the list answers <code>403</code>.</p>
+<h2 id="call-the-api">Call the API</h2>
+<pre><code>https://zero-bot.net/api/reseller
 </code></pre>
-<p>The API lives at <code>https://zero-bot.net/api/reseller</code>. For the exact endpoints, use the machine-readable reference: an OpenAPI 3.1 document — a file that describes every endpoint in a form tools can read — at <code>GET /api/reseller-docs/openapi.json</code>. It is reachable by resellers. (TODO-VERIFY: whether that document endpoint accepts the Bearer key or only a signed-in dashboard session.)</p>
+<p>Every route also answers under <code>/v1</code>, so both of these are the same:</p>
+<pre><code>https://zero-bot.net/api/reseller/me
+https://zero-bot.net/api/reseller/v1/me
+</code></pre>
+<p>Send the key as a bearer token:</p>
+<pre><code class="language-sh">curl -s -H &#34;Authorization: Bearer zbr_0000000000000000000000000000000000000000&#34; \
+  https://zero-bot.net/api/reseller/me
+</code></pre>
+<p><code>GET /me</code> is the first call: it returns your shop, wallet balance, <code>spentToday</code> (what the API took from your wallet today, UTC) and <code>dailySpendCap</code>. The full route list and every field is in the <a href="/v1/billing/reseller-api/">reference</a>, and as a machine-readable file at <a href="/v1/api/reseller-openapi.json">api/reseller-openapi.json</a>.</p>
+<h2 id="spend-cap-and-idempotency">Spend cap and idempotency</h2>
+<ul>
+<li><strong>Daily spend cap.</strong> Set <code>dailySpendCap</code> in the dashboard (a key cannot change it; <code>0</code> means none). Purchases, renewals and plan changes count against it for the UTC day. A request that would cross the cap is refused <code>403</code> before anything is taken, so a day takes at most the cap. Auto-renewals are never counted and never stopped by it.</li>
+<li><strong>One purchase at a time.</strong> A shop&#39;s purchases are serialised. A second one that arrives while the first is running answers <code>409</code> — retry it.</li>
+<li><strong>Idempotency.</strong> On the three routes that take money (<code>POST /customers/{id}/servers</code>, <code>POST /servers/{id}/renew</code>, <code>POST /servers/{id}/plan</code>), send <code>Idempotency-Key</code> (or <code>idempotencyKey</code> in the body), up to 100 characters. If the answer is lost, send it again with the same key: within 24 hours the first successful answer is replayed and the second call charges nothing.</li>
+</ul>
+<h2 id="rate-limit">Rate limit</h2>
+<p>120 requests a minute per shop, shared by all your keys. Over it the API answers <code>429</code> with <code>Retry-After</code>.</p>
+<h2 id="errors">Errors</h2>
+<p>Every answer of <code>400</code> or above carries an <code>&#34;error&#34;</code> field. A <code>401</code> carries both fields: a missing key answers <code>{&#34;message&#34;: &#34;Unauthorized: No token provided&#34;}</code>, a wrong one <code>{&#34;message&#34;: &#34;Unauthorized: invalid API key&#34;}</code>, and the API copies <code>message</code> into <code>error</code>, so read either.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>401</code></td>
+<td>No key, or the key is wrong</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>The key&#39;s scopes do not cover this; the address is not on the allow-list; the daily cap would be crossed; the shop is suspended (every non-<code>GET</code>); or the route is dashboard-only</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>Nothing with that id in your shop — or this shop has not been moved to v1 yet (ask support)</td>
+</tr>
+<tr>
+<td><code>409</code></td>
+<td>Another purchase is running; an idempotent repeat of a request still running; a key reused for another route; the server&#39;s state refuses the action</td>
+</tr>
+<tr>
+<td><code>422</code></td>
+<td>The body failed validation, or an <code>Idempotency-Key</code> was reused for a different route or body</td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td>Over 120 requests a minute</td>
+</tr>
+</tbody>
+</table>
 <h2 id="limits-and-rules">Limits and rules</h2>
 <ul>
-<li>The program is by invitation only. The team decides who joins.</li>
-<li>Your shop has no open signup. Your customers do not register themselves; you add or invite them.</li>
-<li>On renewals you pay the list price; coupons do not apply.</li>
-<li>Reseller API keys start with <code>zbr_</code> and are managed from the dashboard only.</li>
-<li>The OpenAPI reference is for resellers only.</li>
-</ul>
-<h2 id="errors-and-troubleshooting">Errors and troubleshooting</h2>
-<ul>
-<li><strong>I cannot find the reseller signup page.</strong> There isn&#39;t one. The program is by invitation only — open a <a href="https://zero-bot.net/tickets">support ticket</a> and ask, and the team decides.</li>
-<li><strong>My customers cannot register on my shop.</strong> That is expected. Your shop has no open signup. Add or invite them from your dashboard instead.</li>
+<li>Invitation only; the team decides who joins, and there is no signup page.</li>
+<li>Your shop has no open signup. You add your customers or invite them.</li>
+<li>On every purchase and renewal you pay our list price; coupons do not apply to resellers.</li>
+<li>Keys are made, changed and deleted only from the signed-in dashboard. A key that calls a key route gets <code>403</code>.</li>
+<li>Two-factor authentication is required to create a key.</li>
+<li>Keep a <code>spend</code> or <code>delete</code> key on your server, never in a page or a mobile app.</li>
 </ul>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="/v1/billing/plans/">Plans</a> — the catalog: plans, locations and billing cycles</li>
-<li><a href="/v1/billing/invoices/">Invoices and renewals</a> — how renewals work</li>
-<li><a href="/v1/get-started/introduction/">What ZeroBot is</a> — the big picture</li>
+<li><a href="/v1/billing/reseller-api/">Reseller API reference</a> — every endpoint, the webhook events, paging and filters</li>
+<li><a href="/v1/billing/plans/">Plans</a> — the catalog you sell from</li>
+<li><a href="/v1/billing/invoices/">Invoices and renewals</a> — how renewals and expiry work</li>
 </ul>
 
 </article>
 <nav class="pager" aria-label="Previous and next page">
 <a class="pager-link pager-prev" href="/v1/billing/trial/"><span class="pager-label">Previous</span><span class="pager-title">Trials</span></a>
-<a class="pager-link pager-next" href="/v1/billing/affiliate/"><span class="pager-label">Next</span><span class="pager-title">Affiliates</span></a>
+<a class="pager-link pager-next" href="/v1/billing/reseller-api/"><span class="pager-label">Next</span><span class="pager-title">Reseller API</span></a>
 </nav>
 <p class="page-actions"><a class="md-link" href="/v1/billing/reseller.md">Copy this page as Markdown</a></p>
 </main>
@@ -124,11 +184,15 @@ curl -H &#34;Authorization: Bearer zbr_00000000000000000000000000000000&#34; \
 <p class="toc-title">Contents</p>
 <ul>
 <li class="toc-depth-2"><a href="#what-it-is">What it is</a></li>
-<li class="toc-depth-2"><a href="#when-you-need-it">When you need it</a></li>
-<li class="toc-depth-2"><a href="#how-it-works">How it works</a></li>
-<li class="toc-depth-2"><a href="#examples">Examples</a></li>
+<li class="toc-depth-2"><a href="#who-can-join">Who can join</a></li>
+<li class="toc-depth-2"><a href="#create-a-key">Create a key</a></li>
+<li class="toc-depth-3"><a href="#scopes">Scopes</a></li>
+<li class="toc-depth-3"><a href="#ip-allow-list">IP allow-list</a></li>
+<li class="toc-depth-2"><a href="#call-the-api">Call the API</a></li>
+<li class="toc-depth-2"><a href="#spend-cap-and-idempotency">Spend cap and idempotency</a></li>
+<li class="toc-depth-2"><a href="#rate-limit">Rate limit</a></li>
+<li class="toc-depth-2"><a href="#errors">Errors</a></li>
 <li class="toc-depth-2"><a href="#limits-and-rules">Limits and rules</a></li>
-<li class="toc-depth-2"><a href="#errors-and-troubleshooting">Errors and troubleshooting</a></li>
 <li class="toc-depth-2"><a href="#see-also">See also</a></li>
 </ul>
 </aside>
@@ -162,7 +226,7 @@ curl -H &#34;Authorization: Bearer zbr_00000000000000000000000000000000&#34; \
 </ul>
 </section>
 </div>
-<p class="footer-meta">ZeroBot Docs · v1 · verified against ee87b1c on 2026-12-07 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></p>
+<p class="footer-meta">ZeroBot Docs · v1 · verified against 1f45f94 on 2026-12-13 · <a href="/v1/reference/changelog/">Changelog</a><br>Store: <a href="https://zero-bot.net/pricing">plans and pricing</a> · <a href="https://zero-bot.net/recharge">add funds</a> · <a href="https://zero-bot.net/tickets">support</a> · <a href="https://zero-bot.net/terms">terms</a> · <a href="https://panel.zero-bot.net/">panel</a></p>
 </footer>
 <pagefind-modal></pagefind-modal>
 <script src="/pagefind/pagefind-component-ui.js" type="module"></script>

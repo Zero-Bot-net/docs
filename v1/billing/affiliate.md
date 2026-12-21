@@ -1,7 +1,7 @@
 ---
 title: Affiliates
 nav_section: billing
-nav_order: 6
+nav_order: 7
 verified_against: ee87b1c
 verified_at: "2026-12-07"
 source_refs:
