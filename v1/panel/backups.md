@@ -132,7 +132,7 @@ Make your first backup (manual mode):
 3. Type a name, for example `before-the-update`.
 4. Press **Start backup**.
 
-<!-- screenshot: the Backups tab in manual mode, showing the "{n} of {limit} backups kept" line, the Create backup button, and the "What backups leave out" box -->
+![ZeroBot panel Backups tab showing the backup status and the What backups leave out box with the folder tree](/v1/images/zerobot-panel-backups.webp "The Backups tab and the What backups leave out box with the folder tree.")
 
 Put a backup back without deleting files first:
 

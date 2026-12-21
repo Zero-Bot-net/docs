@@ -36,7 +36,7 @@ Your account is ready. Next step: [Your first server](/v1/get-started/first-serv
 
 The whole flow as one click path:
 
-<!-- screenshot: the sign-up page on zero-bot.net, with the username, Gmail address and password fields -->
+![ZeroBot sign-up page at zero-bot.net with first name, username, Gmail address and password fields](/v1/images/zerobot-create-account-sign-up.webp "The sign-up page at zero-bot.net: username, Gmail address and password.")
 
 1. [zero-bot.net/register](https://zero-bot.net/register) → sign-up page.
 2. Username, Gmail address, password → send the form.
@@ -44,7 +44,7 @@ The whole flow as one click path:
 4. Back at [zero-bot.net/login](https://zero-bot.net/login) → sign in with your email and password.
 5. Account settings → turn on MFA.
 
-<!-- screenshot: the sign-in page on zero-bot.net, with the Google option shown when Google sign-in is enabled -->
+![ZeroBot sign-in page at zero-bot.net with email, password and a Google sign-in button](/v1/images/zerobot-sign-in-login.webp "The sign-in page at zero-bot.net; the Google option appears when Google sign-in is enabled.")
 
 ## Limits and rules
 

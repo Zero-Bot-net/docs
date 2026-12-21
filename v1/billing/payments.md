@@ -40,7 +40,7 @@ Your wallet is the credit in your ZeroBot account. You add money once, it lands 
 5. Pay with bKash, Nagad or Rocket through EPS.
 6. Return to the site. Your wallet is credited after the gateway confirms the payment.
 
-<!-- screenshot: the wallet top-up page with the amount field, the 2% fee and the total -->
+![ZeroBot Add Funds wallet top-up page with the amount field, 2% fee and ৳510 total](/v1/images/zerobot-wallet-add-funds.webp "The wallet top-up page: choose an amount, read the 2% gateway fee and pay the total.")
 <!-- screenshot: the gateway payment page with the bKash, Nagad and Rocket choices -->
 
 ## Limits and rules

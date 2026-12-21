@@ -43,7 +43,7 @@ Your server's output appears in the terminal area. The prompt line reads `contai
 
 Under the terminal is the command box, with the placeholder "Type a command...". It shows only if your account has the `control.console` permission. Type a command and press **Enter**. The command goes to your server, and its output appears in the terminal. The box remembers your last 32 commands.
 
-<!-- screenshot: the terminal with the container@zero-bot.net~ prompt and the "Type a command..." box under it -->
+![ZeroBot panel Console tab with a live Telegram bot log, the Type a command box and live resource stats](/v1/images/zerobot-panel-console.webp "The Console tab: power buttons, live terminal output, the command box and live stats.")
 
 ### The live stats
 

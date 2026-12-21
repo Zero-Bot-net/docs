@@ -36,7 +36,7 @@ The dashboard is the first page you see. Its address is `/`, and it lists your s
 
 Each row has a **star**. Click it to keep that server at the top of the list (its tooltip reads "Pin to the top"). Click it again to unpin ("Unpin from the top"). You can reorder pinned servers by dragging, or with the arrow buttons. The panel saves your pins and their order to your account, so they follow you to another browser.
 
-<!-- screenshot: the dashboard at / — the server list, one row per server, the pin star on a row -->
+![ZeroBot game panel dashboard showing one server row with its pin star, address and live resource use](/v1/images/zerobot-panel-dashboard.webp "The dashboard at /: one row per server, with its pin star, address and resource use.")
 
 <!-- TODO-VERIFY: what else a dashboard row shows (status pill, resource use, icons) — not stated in ui-inventory.md §1/§3; extend the sheet, then fill this in -->
 
@@ -44,7 +44,7 @@ Each row has a **star**. Click it to keep that server at the top of the list (it
 
 Open a server and the address changes to `/server/<server id>`. A row of tabs appears under the top bar, always in this order: **Console, Files, Startup, Network, Backups, Assistant, Environment, Settings, Activity**.
 
-<!-- screenshot: a server page — the tab bar reading Console, Files, Startup, Network, Backups, Assistant, Environment, Settings, Activity -->
+![ZeroBot game panel server page tab bar: Console, Files, Startup, Network, Backups, Assistant, Environment, Settings and Activity](/v1/images/zerobot-panel-console.webp "A server page: the tab bar runs Console, Files, Startup, Network, Backups, Assistant, Environment, Settings and Activity.")
 
 One line per tab:
 

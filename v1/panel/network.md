@@ -43,7 +43,7 @@ Below the allocations you may also see a **Custom domains** box. It has its own 
 
 ## Examples
 
-<!-- screenshot: the Network tab with allocation rows — one row with the greyed-out Primary button, another with Make Primary and Delete, and the Notes boxes -->
+![ZeroBot panel Network tab showing the server's allocation hostname, port, notes field and Primary button](/v1/images/zerobot-panel-network.webp "The Network tab: the server's allocation with its hostname, port and notes.")
 
 **Find the address for your bot.**
 

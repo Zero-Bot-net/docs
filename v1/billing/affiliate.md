@@ -36,7 +36,7 @@ You get an affiliate link. When someone you brought in — a referral — rechar
 2. Open the [Affiliates page](https://zero-bot.net/earn-with-us/affiliates).
 3. Read your stats there: what your referrals recharged, and the rewards you earned.
 
-<!-- screenshot: the Affiliates page showing referral stats and rewards -->
+![ZeroBot Affiliate Program page showing the referral link, 5% commission and referral statistics](/v1/images/zerobot-affiliate-program.webp "The Affiliate Program page: your referral link, commission and stats.")
 
 **Your link**
 

@@ -56,7 +56,7 @@ There is no Save button. The panel saves every change by itself, about half a se
 
 ## Examples
 
-<!-- screenshot: the Startup tab open — the Startup Command box on the left, the Docker Image box with a drop-down list on the right, variable boxes below -->
+![ZeroBot panel Startup tab showing the Startup Command box, the Docker Image drop-down set to Nodejs 25 and startup variables](/v1/images/zerobot-panel-startup.webp "The Startup tab: startup command, Docker image and variables.")
 
 To change a variable:
 

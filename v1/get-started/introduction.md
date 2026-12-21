@@ -66,7 +66,7 @@ Every page stands on its own, so read in any order. Use the search box at the to
 
 **Example: a Telegram bot that must never sleep.** You wrote a bot in Python. It should answer users at 3 a.m. too. You create an account, top up your wallet, and buy a plan. A short time later the server appears on the panel. You upload the bot's files, put the bot token in the startup variables, and press Start. The console shows the bot connecting. You close your laptop. The bot keeps running.
 
-<!-- screenshot: the panel console tab with a bot's log output -->
+![ZeroBot game panel Console tab with a Node.js Telegram bot's live terminal output and resource stats](/v1/images/zerobot-panel-console.webp "The Console tab in the game panel: a Telegram bot's live logs, power buttons and resource stats.")
 
 ## Limits and rules
 

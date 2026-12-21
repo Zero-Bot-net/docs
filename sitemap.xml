@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://docs.zero-bot.net/v1/</loc>
     <lastmod>2026-12-21</lastmod>
@@ -7,26 +7,71 @@
   <url>
     <loc>https://docs.zero-bot.net/v1/get-started/introduction/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-console.webp</image:loc>
+      <image:caption>The Console tab in the game panel: a Telegram bot&#39;s live logs, power buttons and resource stats.</image:caption>
+      <image:title>ZeroBot game panel Console tab with a Node.js Telegram bot&#39;s live terminal output and resource stats</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/get-started/create-account/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-create-account-sign-up.webp</image:loc>
+      <image:caption>The sign-up page at zero-bot.net: username, Gmail address and password.</image:caption>
+      <image:title>ZeroBot sign-up page at zero-bot.net with first name, username, Gmail address and password fields</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-sign-in-login.webp</image:loc>
+      <image:caption>The sign-in page at zero-bot.net; the Google option appears when Google sign-in is enabled.</image:caption>
+      <image:title>ZeroBot sign-in page at zero-bot.net with email, password and a Google sign-in button</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/get-started/first-server/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-wallet-add-funds.webp</image:loc>
+      <image:caption>The wallet top-up page at zero-bot.net: amount, the 2% gateway fee and the total before paying.</image:caption>
+      <image:title>ZeroBot Add Funds wallet top-up page showing a ৳500 amount, the 2% gateway fee and a ৳510 total</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-dashboard.webp</image:loc>
+      <image:caption>The game panel dashboard, reached through SSO from the billing dashboard, with one server.</image:caption>
+      <image:title>ZeroBot game panel dashboard at panel.zero-bot.net showing a running telegram-bot server with CPU, memory and disk use</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/get-started/panel-tour/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-dashboard.webp</image:loc>
+      <image:caption>The dashboard at /: one row per server, with its pin star, address and resource use.</image:caption>
+      <image:title>ZeroBot game panel dashboard showing one server row with its pin star, address and live resource use</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-console.webp</image:loc>
+      <image:caption>A server page: the tab bar runs Console, Files, Startup, Network, Backups, Assistant, Environment, Settings and Activity.</image:caption>
+      <image:title>ZeroBot game panel server page tab bar: Console, Files, Startup, Network, Backups, Assistant, Environment, Settings and Activity</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/console/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-console.webp</image:loc>
+      <image:caption>The Console tab: power buttons, live terminal output, the command box and live stats.</image:caption>
+      <image:title>ZeroBot panel Console tab with a live Telegram bot log, the Type a command box and live resource stats</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/files/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-files.webp</image:loc>
+      <image:caption>The Files tab: breadcrumbs and actions above the file list.</image:caption>
+      <image:title>ZeroBot panel Files tab showing files and folders in /home/container with Create Directory, Upload and New File</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/history/</loc>
@@ -39,10 +84,20 @@
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/startup/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-startup.webp</image:loc>
+      <image:caption>The Startup tab: startup command, Docker image and variables.</image:caption>
+      <image:title>ZeroBot panel Startup tab showing the Startup Command box, the Docker Image drop-down set to Nodejs 25 and startup variables</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/network/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-network.webp</image:loc>
+      <image:caption>The Network tab: the server&#39;s allocation with its hostname, port and notes.</image:caption>
+      <image:title>ZeroBot panel Network tab showing the server&#39;s allocation hostname, port, notes field and Primary button</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/domains/</loc>
@@ -51,6 +106,11 @@
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/backups/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-panel-backups.webp</image:loc>
+      <image:caption>The Backups tab and the What backups leave out box with the folder tree.</image:caption>
+      <image:title>ZeroBot panel Backups tab showing the backup status and the What backups leave out box with the folder tree</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/panel/telegram-backups/</loc>
@@ -143,10 +203,20 @@
   <url>
     <loc>https://docs.zero-bot.net/v1/billing/plans/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-store-hosting-plans.webp</image:loc>
+      <image:caption>The store at zero-bot.net lists every plan with its monthly price in BDT.</image:caption>
+      <image:title>ZeroBot Hosting Plans store page with bot hosting plans and monthly prices in BDT</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/billing/payments/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-wallet-add-funds.webp</image:loc>
+      <image:caption>The wallet top-up page: choose an amount, read the 2% gateway fee and pay the total.</image:caption>
+      <image:title>ZeroBot Add Funds wallet top-up page with the amount field, 2% fee and ৳510 total</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/billing/invoices/</loc>
@@ -167,6 +237,11 @@
   <url>
     <loc>https://docs.zero-bot.net/v1/billing/affiliate/</loc>
     <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://docs.zero-bot.net/v1/images/zerobot-affiliate-program.webp</image:loc>
+      <image:caption>The Affiliate Program page: your referral link, commission and stats.</image:caption>
+      <image:title>ZeroBot Affiliate Program page showing the referral link, 5% commission and referral statistics</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://docs.zero-bot.net/v1/apps/android/</loc>

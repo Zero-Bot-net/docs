@@ -36,7 +36,7 @@ When more than 250 files match, the list shows only the first 250 rows, with a n
 
 An empty directory shows: This directory seems to be empty.
 
-<!-- screenshot: the Files tab with breadcrumbs, the filter box, and the yellow 250-file note -->
+![ZeroBot panel Files tab showing files and folders in /home/container with Create Directory, Upload and New File](/v1/images/zerobot-panel-files.webp "The Files tab: breadcrumbs and actions above the file list.")
 
 ### Upload
 

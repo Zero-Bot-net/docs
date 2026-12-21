@@ -64,7 +64,7 @@ Every page stands on its own, so read in any order. Use the search box at the to
 
 **Example: a Telegram bot that must never sleep.** You wrote a bot in Python. It should answer users at 3 a.m. too. You create an account, top up your wallet, and buy a plan. A short time later the server appears on the panel. You upload the bot's files, put the bot token in the startup variables, and press Start. The console shows the bot connecting. You close your laptop. The bot keeps running.
 
-<!-- screenshot: the panel console tab with a bot's log output -->
+![ZeroBot game panel Console tab with a Node.js Telegram bot's live terminal output and resource stats](/v1/images/zerobot-panel-console.webp "The Console tab in the game panel: a Telegram bot's live logs, power buttons and resource stats.")
 
 ## Limits and rules
 
@@ -129,7 +129,7 @@ Your account is ready. Next step: [Your first server](/v1/get-started/first-serv
 
 The whole flow as one click path:
 
-<!-- screenshot: the sign-up page on zero-bot.net, with the username, Gmail address and password fields -->
+![ZeroBot sign-up page at zero-bot.net with first name, username, Gmail address and password fields](/v1/images/zerobot-create-account-sign-up.webp "The sign-up page at zero-bot.net: username, Gmail address and password.")
 
 1. [zero-bot.net/register](https://zero-bot.net/register) → sign-up page.
 2. Username, Gmail address, password → send the form.
@@ -137,7 +137,7 @@ The whole flow as one click path:
 4. Back at [zero-bot.net/login](https://zero-bot.net/login) → sign in with your email and password.
 5. Account settings → turn on MFA.
 
-<!-- screenshot: the sign-in page on zero-bot.net, with the Google option shown when Google sign-in is enabled -->
+![ZeroBot sign-in page at zero-bot.net with email, password and a Google sign-in button](/v1/images/zerobot-sign-in-login.webp "The sign-in page at zero-bot.net; the Google option appears when Google sign-in is enabled.")
 
 ## Limits and rules
 
@@ -207,7 +207,7 @@ Want to look before you pay? We sometimes grant trials on request; [ask support]
 5. Pay with bKash, Nagad or Rocket through EPS.
 6. Return to the payment page. The wallet updates after the gateway confirms.
 
-<!-- screenshot: the wallet top-up page with the amount field, the 2% fee and the total -->
+![ZeroBot Add Funds wallet top-up page showing a ৳500 amount, the 2% gateway fee and a ৳510 total](/v1/images/zerobot-wallet-add-funds.webp "The wallet top-up page at zero-bot.net: amount, the 2% gateway fee and the total before paying.")
 
 **Buy a server**
 
@@ -216,8 +216,8 @@ Want to look before you pay? We sometimes grant trials on request; [ask support]
 3. Confirm at checkout and buy.
 4. The server appears in your server list. A "server deployed" email arrives.
 
-<!-- screenshot: the store page with a plan card and the cycle choices -->
-<!-- screenshot: the billing dashboard server list with the new server in it -->
+![ZeroBot Hosting Plans store page with bot hosting plan cards, including Mini-v1 at ৳100 per month](/v1/images/zerobot-store-hosting-plans.webp "The Hosting Plans store page at zero-bot.net — pick a plan and a billing cycle.")
+![ZeroBot billing dashboard with a running telegram-bot server in the server list and wallet balance](/v1/images/zerobot-billing-dashboard.webp "The billing dashboard: wallet balance, Panel Access and your server list.")
 
 **Open the panel and start the server**
 
@@ -225,7 +225,7 @@ Want to look before you pay? We sometimes grant trials on request; [ask support]
 2. [panel.zero-bot.net](https://panel.zero-bot.net/) opens with you signed in.
 3. Open the server and press Start on the Console tab.
 
-<!-- screenshot: the panel dashboard server list, reached through SSO, with one server -->
+![ZeroBot game panel dashboard at panel.zero-bot.net showing a running telegram-bot server with CPU, memory and disk use](/v1/images/zerobot-panel-dashboard.webp "The game panel dashboard, reached through SSO from the billing dashboard, with one server.")
 
 ## Limits and rules
 
@@ -290,7 +290,7 @@ The dashboard is the first page you see. Its address is `/`, and it lists your s
 
 Each row has a **star**. Click it to keep that server at the top of the list (its tooltip reads "Pin to the top"). Click it again to unpin ("Unpin from the top"). You can reorder pinned servers by dragging, or with the arrow buttons. The panel saves your pins and their order to your account, so they follow you to another browser.
 
-<!-- screenshot: the dashboard at / — the server list, one row per server, the pin star on a row -->
+![ZeroBot game panel dashboard showing one server row with its pin star, address and live resource use](/v1/images/zerobot-panel-dashboard.webp "The dashboard at /: one row per server, with its pin star, address and resource use.")
 
 <!-- TODO-VERIFY: what else a dashboard row shows (status pill, resource use, icons) — not stated in ui-inventory.md §1/§3; extend the sheet, then fill this in -->
 
@@ -298,7 +298,7 @@ Each row has a **star**. Click it to keep that server at the top of the list (it
 
 Open a server and the address changes to `/server/<server id>`. A row of tabs appears under the top bar, always in this order: **Console, Files, Startup, Network, Backups, Assistant, Environment, Settings, Activity**.
 
-<!-- screenshot: a server page — the tab bar reading Console, Files, Startup, Network, Backups, Assistant, Environment, Settings, Activity -->
+![ZeroBot game panel server page tab bar: Console, Files, Startup, Network, Backups, Assistant, Environment, Settings and Activity](/v1/images/zerobot-panel-console.webp "A server page: the tab bar runs Console, Files, Startup, Network, Backups, Assistant, Environment, Settings and Activity.")
 
 One line per tab:
 
@@ -432,7 +432,7 @@ Your server's output appears in the terminal area. The prompt line reads `contai
 
 Under the terminal is the command box, with the placeholder "Type a command...". It shows only if your account has the `control.console` permission. Type a command and press **Enter**. The command goes to your server, and its output appears in the terminal. The box remembers your last 32 commands.
 
-<!-- screenshot: the terminal with the container@zero-bot.net~ prompt and the "Type a command..." box under it -->
+![ZeroBot panel Console tab with a live Telegram bot log, the Type a command box and live resource stats](/v1/images/zerobot-panel-console.webp "The Console tab: power buttons, live terminal output, the command box and live stats.")
 
 ### The live stats
 
@@ -550,7 +550,7 @@ When more than 250 files match, the list shows only the first 250 rows, with a n
 
 An empty directory shows: This directory seems to be empty.
 
-<!-- screenshot: the Files tab with breadcrumbs, the filter box, and the yellow 250-file note -->
+![ZeroBot panel Files tab showing files and folders in /home/container with Create Directory, Upload and New File](/v1/images/zerobot-panel-files.webp "The Files tab: breadcrumbs and actions above the file list.")
 
 ### Upload
 
@@ -974,7 +974,7 @@ There is no Save button. The panel saves every change by itself, about half a se
 
 ## Examples
 
-<!-- screenshot: the Startup tab open — the Startup Command box on the left, the Docker Image box with a drop-down list on the right, variable boxes below -->
+![ZeroBot panel Startup tab showing the Startup Command box, the Docker Image drop-down set to Nodejs 25 and startup variables](/v1/images/zerobot-panel-startup.webp "The Startup tab: startup command, Docker image and variables.")
 
 To change a variable:
 
@@ -1063,7 +1063,7 @@ Below the allocations you may also see a **Custom domains** box. It has its own 
 
 ## Examples
 
-<!-- screenshot: the Network tab with allocation rows — one row with the greyed-out Primary button, another with Make Primary and Delete, and the Notes boxes -->
+![ZeroBot panel Network tab showing the server's allocation hostname, port, notes field and Primary button](/v1/images/zerobot-panel-network.webp "The Network tab: the server's allocation with its hostname, port and notes.")
 
 **Find the address for your bot.**
 
@@ -1353,7 +1353,7 @@ Make your first backup (manual mode):
 3. Type a name, for example `before-the-update`.
 4. Press **Start backup**.
 
-<!-- screenshot: the Backups tab in manual mode, showing the "{n} of {limit} backups kept" line, the Create backup button, and the "What backups leave out" box -->
+![ZeroBot panel Backups tab showing the backup status and the What backups leave out box with the folder tree](/v1/images/zerobot-panel-backups.webp "The Backups tab and the What backups leave out box with the folder tree.")
 
 Put a backup back without deleting files first:
 
@@ -6713,7 +6713,7 @@ Plans start from ৳100 per month. That is where pricing starts today — not a 
 3. Open a plan.
 4. Read the location list: what each location costs, and whether it is in stock. (TODO-VERIFY: the exact labels the store uses for the location list and stock.)
 
-<!-- screenshot: a plan in the store with its location list — per-location prices and stock -->
+![ZeroBot Hosting Plans store page with bot hosting plans and monthly prices in BDT](/v1/images/zerobot-store-hosting-plans.webp "The store at zero-bot.net lists every plan with its monthly price in BDT.")
 
 ## Limits and rules
 
@@ -6778,7 +6778,7 @@ Your wallet is the credit in your ZeroBot account. You add money once, it lands 
 5. Pay with bKash, Nagad or Rocket through EPS.
 6. Return to the site. Your wallet is credited after the gateway confirms the payment.
 
-<!-- screenshot: the wallet top-up page with the amount field, the 2% fee and the total -->
+![ZeroBot Add Funds wallet top-up page with the amount field, 2% fee and ৳510 total](/v1/images/zerobot-wallet-add-funds.webp "The wallet top-up page: choose an amount, read the 2% gateway fee and pay the total.")
 <!-- screenshot: the gateway payment page with the bKash, Nagad and Rocket choices -->
 
 ## Limits and rules
@@ -7324,7 +7324,7 @@ You get an affiliate link. When someone you brought in — a referral — rechar
 2. Open the [Affiliates page](https://zero-bot.net/earn-with-us/affiliates).
 3. Read your stats there: what your referrals recharged, and the rewards you earned.
 
-<!-- screenshot: the Affiliates page showing referral stats and rewards -->
+![ZeroBot Affiliate Program page showing the referral link, 5% commission and referral statistics](/v1/images/zerobot-affiliate-program.webp "The Affiliate Program page: your referral link, commission and stats.")
 
 **Your link**
 

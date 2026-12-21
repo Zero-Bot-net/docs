@@ -44,7 +44,7 @@ Want to look before you pay? We sometimes grant trials on request; [ask support]
 5. Pay with bKash, Nagad or Rocket through EPS.
 6. Return to the payment page. The wallet updates after the gateway confirms.
 
-<!-- screenshot: the wallet top-up page with the amount field, the 2% fee and the total -->
+![ZeroBot Add Funds wallet top-up page showing a ৳500 amount, the 2% gateway fee and a ৳510 total](/v1/images/zerobot-wallet-add-funds.webp "The wallet top-up page at zero-bot.net: amount, the 2% gateway fee and the total before paying.")
 
 **Buy a server**
 
@@ -53,8 +53,8 @@ Want to look before you pay? We sometimes grant trials on request; [ask support]
 3. Confirm at checkout and buy.
 4. The server appears in your server list. A "server deployed" email arrives.
 
-<!-- screenshot: the store page with a plan card and the cycle choices -->
-<!-- screenshot: the billing dashboard server list with the new server in it -->
+![ZeroBot Hosting Plans store page with bot hosting plan cards, including Mini-v1 at ৳100 per month](/v1/images/zerobot-store-hosting-plans.webp "The Hosting Plans store page at zero-bot.net — pick a plan and a billing cycle.")
+![ZeroBot billing dashboard with a running telegram-bot server in the server list and wallet balance](/v1/images/zerobot-billing-dashboard.webp "The billing dashboard: wallet balance, Panel Access and your server list.")
 
 **Open the panel and start the server**
 
@@ -62,7 +62,7 @@ Want to look before you pay? We sometimes grant trials on request; [ask support]
 2. [panel.zero-bot.net](https://panel.zero-bot.net/) opens with you signed in.
 3. Open the server and press Start on the Console tab.
 
-<!-- screenshot: the panel dashboard server list, reached through SSO, with one server -->
+![ZeroBot game panel dashboard at panel.zero-bot.net showing a running telegram-bot server with CPU, memory and disk use](/v1/images/zerobot-panel-dashboard.webp "The game panel dashboard, reached through SSO from the billing dashboard, with one server.")
 
 ## Limits and rules
 

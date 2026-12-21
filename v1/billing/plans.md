@@ -68,7 +68,7 @@ Plans start from ৳100 per month. That is where pricing starts today — not a 
 3. Open a plan.
 4. Read the location list: what each location costs, and whether it is in stock. (TODO-VERIFY: the exact labels the store uses for the location list and stock.)
 
-<!-- screenshot: a plan in the store with its location list — per-location prices and stock -->
+![ZeroBot Hosting Plans store page with bot hosting plans and monthly prices in BDT](/v1/images/zerobot-store-hosting-plans.webp "The store at zero-bot.net lists every plan with its monthly price in BDT.")
 
 ## Limits and rules
 

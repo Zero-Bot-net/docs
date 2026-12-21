@@ -404,6 +404,21 @@ article th, article td {
 article thead th { background: var(--bg-subtle); font-weight: 600; }
 
 article img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+article figure.screenshot {
+  margin: 1.4rem 0;
+}
+article figure.screenshot img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+article figure.screenshot figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
 article hr { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
 article li input[type="checkbox"] { margin-right: 0.45em; }
 
